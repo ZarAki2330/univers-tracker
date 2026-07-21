@@ -1,0 +1,3 @@
+# Normalise les fins de ligne : LF dans le dépôt, quel que soit le système.
+# Fait disparaître l'avertissement « LF will be replaced by CRLF » sous Windows.
+* text=auto eol=lf

@@ -2,7 +2,7 @@
 
 Liste des fonctionnalités à faire et des améliorations.
 
-**Progression : 15 / 23 — 65 %**
+**Progression : 16 / 24 — 67 %**
 
 `█████████████░░░░░░░`
 
@@ -10,7 +10,7 @@ Liste des fonctionnalités à faire et des améliorations.
 
 _Estimations approximatives, en heures de travail équivalent développeur (pas le temps réel de nos échanges). À réévaluer à chaque mise à jour de la feuille de route._
 
-- **Réalisé** (15 tâches) : **~8 h** — l'essentiel : les deux frises chronologiques (Marvel et Star Wars, films + séries), leur fusion en un hub unique à onglets thémé, la sauvegarde d'avancement, les logos, les polices et le dépôt git.
+- **Réalisé** (16 tâches) : **~8 h** — l'essentiel : les deux frises chronologiques (Marvel et Star Wars, films + séries), leur fusion en un hub unique à onglets thémé, la sauvegarde d'avancement, les logos, les polices et le dépôt git.
 - **Restant** (8 tâches) : **~7 h**.
 - **Total projet** : **~15 h**.
 
@@ -69,3 +69,4 @@ _(rien en attente)_
 - [x] **Sauvegarde du projet sur le disque** — dossier `C:\Claude-Workspace\univers-tracker` créé avec `univers-tracker.html`, `README.md` et `.gitignore`.
 - [x] **Dépôt git local initialisé** — `git init` + premier commit sur la branche `main`.
 - [x] **Artefact Cowork persistant** — « mes-frises-cinema » enregistré dans la galerie pour rouvrir la frise sans repasser par la conversation.
+- [x] **Fichier `.gitattributes`** — normalise les fins de ligne (LF dans le dépôt, `* text=auto eol=lf`) pour un rendu cohérent multiplateforme et pour faire disparaître l'avertissement « LF will be replaced by CRLF » sous Windows.
