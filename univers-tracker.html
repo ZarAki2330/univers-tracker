@@ -6,7 +6,7 @@
 <title>Mes frises cinéma — Marvel · Star Wars</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Cinzel:wght@600;700;900&family=Orbitron:wght@600;700;900&family=Teko:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Cinzel:wght@600;700;900&family=Orbitron:wght@600;700;900&family=Teko:wght@600;700&family=Bungee&family=Playfair+Display:wght@700;900&family=Cormorant+Garamond:wght@600;700&family=Archivo+Black&family=IM+Fell+English&display=swap" rel="stylesheet">
 <style>
   :root{
     --bg:#08090e; --bg2:#0f1219; --card:#151925; --card-done:#12241c;
@@ -35,6 +35,36 @@
     --serie:#79c0ff; --anime:#c6a0f0; --special:#c6a0f0;
     --onA1:#06171d; --glow:#0a1a20; --stars:0;
     --font-display:'Teko','Arial Narrow',sans-serif; --display-ls:1px;
+  }
+  body[data-theme="jurassic"]{
+    --a1:#d99a2b; --a2:#c62d20; --hot:#e0a636; --danger:#e8543a;
+    --serie:#79c0ff; --anime:#c6a0f0; --special:#c6a0f0;
+    --onA1:#1c1204; --glow:#16100a; --stars:0;
+    --font-display:'Bungee','Arial Black',sans-serif; --display-ls:.5px;
+  }
+  body[data-theme="jamesbond"]{
+    --a1:#cdd2da; --a2:#c23a2c; --hot:#dbe0e7; --danger:#e0604a;
+    --serie:#79c0ff; --anime:#c6a0f0; --special:#c6a0f0;
+    --onA1:#14161a; --glow:#0f1115; --stars:0;
+    --font-display:'Playfair Display','Georgia',serif; --display-ls:.5px;
+  }
+  body[data-theme="harrypotter"]{
+    --a1:#d9b64a; --a2:#b8bec8; --hot:#e0bd52; --danger:#d95c5c;
+    --serie:#79c0ff; --anime:#c6a0f0; --special:#c6a0f0;
+    --onA1:#1a1508; --glow:#14110a; --stars:0;
+    --font-display:'Cormorant Garamond','Georgia',serif; --display-ls:1px;
+  }
+  body[data-theme="dc"]{
+    --a1:#2b82e6; --a2:#7ec8ff; --hot:#5aa8f5; --danger:#e0604a;
+    --serie:#8fb3ff; --anime:#c6a0f0; --special:#c6a0f0;
+    --onA1:#ffffff; --glow:#0a1420; --stars:0;
+    --font-display:'Archivo Black','Arial Black',sans-serif; --display-ls:.5px;
+  }
+  body[data-theme="conjuring"]{
+    --a1:#9e2f2f; --a2:#cbb9a0; --hot:#b0483f; --danger:#c85a4a;
+    --serie:#a9b4c0; --anime:#c6a0f0; --special:#c6a0f0;
+    --onA1:#ffffff; --glow:#160b0b; --stars:0;
+    --font-display:'IM Fell English','Georgia',serif; --display-ls:1px;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
@@ -82,6 +112,23 @@
   body[data-theme="lotr"] .logo{width:min(500px,90vw)}
   body[data-theme="monsterverse"] .logo{width:min(560px,92vw)}
   body[data-theme="monsterverse"] .logo svg,body[data-theme="monsterverse"] .logo-img{filter:drop-shadow(0 0 16px rgba(52,201,230,.4))}
+  body[data-theme="jurassic"] .logo{width:min(440px,86vw)}
+  body[data-theme="jurassic"] .logo svg,body[data-theme="jurassic"] .logo-img{filter:drop-shadow(0 4px 18px rgba(224,165,58,.4))}
+  body[data-theme="jamesbond"] .logo{width:min(420px,82vw)}
+  body[data-theme="jamesbond"] .logo svg{filter:drop-shadow(0 4px 18px rgba(219,224,231,.25))}
+  /* logo 007 monochrome forcé en blanc pour ressortir sur le fond sombre */
+  body[data-theme="jamesbond"] .logo-img{filter:brightness(0) invert(1) drop-shadow(0 2px 12px rgba(0,0,0,.55))}
+  body[data-theme="harrypotter"] .logo{width:min(440px,86vw)}
+  body[data-theme="harrypotter"] .logo svg{filter:drop-shadow(0 4px 18px rgba(217,182,74,.3))}
+  /* logo Wizarding World doré (fond noir éventuel) : mix-blend-mode screen le fait ressortir */
+  body[data-theme="harrypotter"] .logo-img{mix-blend-mode:screen}
+  body[data-theme="dc"] .logo{width:min(340px,74vw)}
+  body[data-theme="dc"] .logo svg{filter:drop-shadow(0 0 16px rgba(43,130,230,.4))}
+  body[data-theme="dc"] .logo-img{filter:drop-shadow(0 2px 14px rgba(0,0,0,.55))}
+  body[data-theme="conjuring"] .logo{width:min(620px,94vw)}
+  body[data-theme="conjuring"] .logo svg{filter:drop-shadow(0 0 22px rgba(158,47,47,.5))}
+  /* logo Conjuring : screen enlève le fond noir, et on recadre le vide vertical de l'image */
+  body[data-theme="conjuring"] .logo-img{mix-blend-mode:screen;aspect-ratio:2.6/1;object-fit:cover;object-position:center 42%}
   /* titre + barre de progression en or (le dégradé vert par défaut jurait avec le thème LOTR) */
   body[data-theme="lotr"] header h1{background:linear-gradient(90deg,#f4dd94,#c9a227);-webkit-background-clip:text;background-clip:text}
   body[data-theme="lotr"] .bar>i{background:linear-gradient(90deg,#c9a227,#f4dd94)}
@@ -179,6 +226,11 @@ const LOGO_URLS = {
   marvel:"https://commons.wikimedia.org/wiki/Special:FilePath/Marvel_Logo.svg",
   starwars:"https://commons.wikimedia.org/wiki/Special:FilePath/Star_Wars_Yellow_One_Line_Logo.svg",
   lotr:"https://fr.wikipedia.org/wiki/Special:FilePath/Le_Seigneur_des_Anneaux_logo.png",
+  jurassic:"https://upload.wikimedia.org/wikipedia/fr/4/46/Jurassic_Park_Logo.png",
+  jamesbond:"https://upload.wikimedia.org/wikipedia/commons/thumb/1/1b/James_Bond_Logo_%28cropped%29.svg/3840px-James_Bond_Logo_%28cropped%29.svg.png",
+  harrypotter:"https://static.wikia.nocookie.net/harrypotter/images/b/be/Logo_Wizarding_World_-_2.png/revision/latest?cb=20200617070716&path-prefix=fr",
+  dc:"https://upload.wikimedia.org/wikipedia/commons/3/36/DC_Studios_logo.svg",
+  conjuring:"https://mir-s3-cdn-cf.behance.net/projects/404/5253f8234016693.Y3JvcCwxMDEzLDc5Myw0NTQsMA.png",
 };
 const FALLBACK_LOGOS = {
   marvel:`<svg viewBox="0 0 1000 400" role="img" xmlns="http://www.w3.org/2000/svg" class="fbsvg">
@@ -202,6 +254,35 @@ const FALLBACK_LOGOS = {
     <defs><linearGradient id="mvgrad" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#34c9e6"/><stop offset="1" stop-color="#ff7a3c"/></linearGradient></defs>
     <text x="500" y="150" text-anchor="middle" fill="url(#mvgrad)" textLength="970" lengthAdjust="spacingAndGlyphs"
       font-family="'Teko','Arial Narrow',sans-serif" font-weight="700" font-size="175" letter-spacing="2">MONSTERVERSE</text>
+  </svg>`,
+  jurassic:`<svg viewBox="0 0 1000 340" role="img" xmlns="http://www.w3.org/2000/svg" class="fbsvg">
+    <defs><linearGradient id="jpgrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e6a838"/><stop offset="1" stop-color="#c62d20"/></linearGradient></defs>
+    <text x="500" y="150" text-anchor="middle" fill="url(#jpgrad)" textLength="880" lengthAdjust="spacingAndGlyphs"
+      font-family="'Bungee','Arial Black',sans-serif" font-weight="700" font-size="150">JURASSIC</text>
+    <text x="500" y="300" text-anchor="middle" fill="url(#jpgrad)" textLength="440" lengthAdjust="spacingAndGlyphs"
+      font-family="'Bungee','Arial Black',sans-serif" font-weight="700" font-size="140">PARK</text>
+  </svg>`,
+  jamesbond:`<svg viewBox="0 0 1000 300" role="img" xmlns="http://www.w3.org/2000/svg" class="fbsvg">
+    <defs><linearGradient id="jbgrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef1f5"/><stop offset="1" stop-color="#a7adb8"/></linearGradient></defs>
+    <text x="500" y="185" text-anchor="middle" fill="url(#jbgrad)" font-family="'Playfair Display',Georgia,serif" font-weight="900" font-size="215" letter-spacing="4">007</text>
+    <text x="500" y="272" text-anchor="middle" fill="url(#jbgrad)" textLength="600" lengthAdjust="spacingAndGlyphs" font-family="'Playfair Display',Georgia,serif" font-weight="700" font-size="68" letter-spacing="6">JAMES BOND</text>
+  </svg>`,
+  harrypotter:`<svg viewBox="0 0 1000 320" role="img" xmlns="http://www.w3.org/2000/svg" class="fbsvg">
+    <defs><linearGradient id="hpgrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2e2a0"/><stop offset="1" stop-color="#c49a25"/></linearGradient></defs>
+    <text x="500" y="140" text-anchor="middle" fill="url(#hpgrad)" textLength="900" lengthAdjust="spacingAndGlyphs"
+      font-family="'Cormorant Garamond',Georgia,serif" font-weight="700" font-size="140" letter-spacing="4">WIZARDING</text>
+    <text x="500" y="290" text-anchor="middle" fill="url(#hpgrad)" textLength="520" lengthAdjust="spacingAndGlyphs"
+      font-family="'Cormorant Garamond',Georgia,serif" font-weight="700" font-size="140" letter-spacing="10">WORLD</text>
+  </svg>`,
+  dc:`<svg viewBox="0 0 1000 300" role="img" xmlns="http://www.w3.org/2000/svg" class="fbsvg">
+    <defs><linearGradient id="dcgrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fd0ff"/><stop offset="1" stop-color="#1f6fd0"/></linearGradient></defs>
+    <text x="500" y="220" text-anchor="middle" fill="url(#dcgrad)" font-family="'Archivo Black',Arial,sans-serif" font-weight="900" font-size="235" letter-spacing="6">DC</text>
+    <text x="500" y="282" text-anchor="middle" fill="url(#dcgrad)" textLength="560" lengthAdjust="spacingAndGlyphs" font-family="'Archivo Black',Arial,sans-serif" font-weight="900" font-size="54" letter-spacing="8">UNIVERSE</text>
+  </svg>`,
+  conjuring:`<svg viewBox="0 0 1000 300" role="img" xmlns="http://www.w3.org/2000/svg" class="fbsvg">
+    <defs><linearGradient id="cjgrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d86a6a"/><stop offset="1" stop-color="#8a2020"/></linearGradient></defs>
+    <text x="500" y="92" text-anchor="middle" fill="url(#cjgrad)" font-family="'IM Fell English',Georgia,serif" font-weight="700" font-size="74" letter-spacing="18">THE</text>
+    <text x="500" y="255" text-anchor="middle" fill="url(#cjgrad)" textLength="900" lengthAdjust="spacingAndGlyphs" font-family="'IM Fell English',Georgia,serif" font-weight="700" font-size="160">CONJURING</text>
   </svg>`,
 };
 function logoMarkup(uid){
@@ -283,6 +364,20 @@ const UNIVERSES = [
         {t:"X-Men: Le Commencement", s:"l'amitié Xavier / Magneto", era:"2011"},
         {t:"X-Men: Days of Future Past", s:"voyage temporel — thème proche du MCU", era:"2014"},
         {t:"Logan", s:"la fin d'une ère, essentiel thématiquement", era:"2017"},
+      ]},
+      {saga:"SPIDER-MAN — La trilogie de Sam Raimi (hors MCU)", desc:"Le Spider-Man de Tobey Maguire.", items:[
+        {t:"Spider-Man", s:"Le film fondateur (2002)", era:"2002", type:"film"},
+        {t:"Spider-Man 2", era:"2004", type:"film"},
+        {t:"Spider-Man 3", era:"2007", type:"film"},
+      ]},
+      {saga:"THE AMAZING SPIDER-MAN (hors MCU)", desc:"Le Spider-Man d'Andrew Garfield.", items:[
+        {t:"The Amazing Spider-Man", era:"2012", type:"film"},
+        {t:"The Amazing Spider-Man : Le Destin d'un héros", era:"2014", type:"film"},
+      ]},
+      {saga:"SPIDER-VERSE (animation)", desc:"Le multivers animé de Miles Morales.", items:[
+        {t:"Spider-Man : New Generation", s:"Into the Spider-Verse", era:"2018", type:"anime"},
+        {t:"Spider-Man : Across the Spider-Verse", era:"2023", type:"anime"},
+        {t:"Spider-Man : Beyond the Spider-Verse", s:"À venir au cinéma", era:"à venir", type:"anime"},
       ]},
     ],
   },
@@ -380,6 +475,167 @@ const UNIVERSES = [
       ]},
     ],
   },
+  {
+    id:"jurassic", name:"Jurassic Park", color:"#e0a53a",
+    subtitle:'Ordre chronologique · Dernier film : <b>Jurassic World : Renaissance</b> (2025)',
+    countdown:{label:"Statut de la saga", date:null, note:"Renaissance (2025) — à jour 🦕"},
+    footer:'Les deux séries animées (<i>La Colo du Crétacé</i>, <i>La Théorie du chaos</i>) se déroulent en parallèle puis après la trilogie Jurassic World.',
+    data:[
+      {saga:"L'ÈRE JURASSIC PARK", desc:"Le rêve d'InGen tourne au cauchemar sur les îles d'Isla Nublar et Isla Sorna.", items:[
+        {t:"Jurassic Park", s:"Le parc de tous les dangers (1993)", era:"1993", type:"film", key:true},
+        {t:"Le Monde perdu : Jurassic Park", s:"Retour sur Isla Sorna", era:"1997", type:"film"},
+        {t:"Jurassic Park III", era:"2001", type:"film"},
+      ]},
+      {saga:"L'ÈRE JURASSIC WORLD", desc:"Le parc rouvre… puis les dinosaures gagnent le monde.", items:[
+        {t:"Jurassic World", s:"22 ans après le premier parc", era:"2015", type:"film", key:true},
+        {t:"Jurassic World : La Colo du Crétacé", s:"Série animée · en parallèle de Jurassic World", era:"2015-16", type:"anime"},
+        {t:"Jurassic World : Fallen Kingdom", s:"L'éruption d'Isla Nublar", era:"2018", type:"film"},
+        {t:"Jurassic World : Le Monde d'après", s:"Dinosaures et humains cohabitent", era:"2022", type:"film", key:true},
+        {t:"Jurassic World : La Théorie du chaos", s:"Série animée · les ados devenus adultes, après Le Monde d'après", era:"après 2022", type:"anime"},
+      ]},
+      {saga:"LE MONDE D'APRÈS", desc:"Une nouvelle ère de la saga.", items:[
+        {t:"Jurassic World : Renaissance", s:"Le dernier film en date (2025)", era:"2025", type:"film", key:true},
+      ]},
+    ],
+  },
+  {
+    id:"jamesbond", name:"James Bond", color:"#c9a94a",
+    subtitle:'Ordre chronologique (par ère / acteur) · Dernier film : <b>Mourir peut attendre</b> (2021)',
+    countdown:{label:"Statut de la saga", date:null, note:"Bond 26 en développement 🕴️"},
+    footer:'Les James Bond sont surtout des aventures indépendantes : l\'ordre chronologique suit l\'ordre de sortie, regroupé par acteur ayant incarné 007. Seule l\'ère Daniel Craig (2006-2021) forme un récit continu.',
+    data:[
+      {saga:"L'ÈRE SEAN CONNERY", desc:"Les débuts de 007 au cinéma, avec le plus iconique des Bond.", items:[
+        {t:"James Bond 007 contre Dr No", s:"Le tout premier film", era:"1962", type:"film", key:true},
+        {t:"Bons baisers de Russie", era:"1963", type:"film"},
+        {t:"Goldfinger", s:"Le Bond de référence", era:"1964", type:"film", key:true},
+        {t:"Opération Tonnerre", era:"1965", type:"film"},
+        {t:"On ne vit que deux fois", era:"1967", type:"film"},
+      ]},
+      {saga:"L'INTERMÈDE GEORGE LAZENBY", desc:"Un seul film, mais l'un des plus appréciés de la saga.", items:[
+        {t:"Au service secret de Sa Majesté", s:"Bond tombe amoureux", era:"1969", type:"film", key:true},
+      ]},
+      {saga:"LE RETOUR DE SEAN CONNERY", desc:"Connery reprend le rôle une dernière fois dans la série officielle.", items:[
+        {t:"Les diamants sont éternels", era:"1971", type:"film"},
+      ]},
+      {saga:"L'ÈRE ROGER MOORE", desc:"Le Bond le plus léger et le plus fantaisiste.", items:[
+        {t:"Vivre et laisser mourir", era:"1973", type:"film"},
+        {t:"L'Homme au pistolet d'or", era:"1974", type:"film"},
+        {t:"L'Espion qui m'aimait", era:"1977", type:"film", key:true},
+        {t:"Moonraker", s:"Bond dans l'espace", era:"1979", type:"film"},
+        {t:"Rien que pour vos yeux", era:"1981", type:"film"},
+        {t:"Octopussy", era:"1983", type:"film"},
+        {t:"Dangereusement vôtre", era:"1985", type:"film"},
+      ]},
+      {saga:"L'ÈRE TIMOTHY DALTON", desc:"Un Bond plus sombre et réaliste.", items:[
+        {t:"Tuer n'est pas jouer", era:"1987", type:"film"},
+        {t:"Permis de tuer", era:"1989", type:"film"},
+      ]},
+      {saga:"L'ÈRE PIERCE BROSNAN", desc:"Le retour de 007 après six ans d'absence.", items:[
+        {t:"GoldenEye", s:"Le grand retour de Bond", era:"1995", type:"film", key:true},
+        {t:"Demain ne meurt jamais", era:"1997", type:"film"},
+        {t:"Le monde ne suffit pas", era:"1999", type:"film"},
+        {t:"Meurs un autre jour", era:"2002", type:"film"},
+      ]},
+      {saga:"L'ÈRE DANIEL CRAIG", desc:"Un reboot en un récit continu, de la première mission de Bond à sa conclusion.", items:[
+        {t:"Casino Royale", s:"Bond gagne son matricule 00", era:"2006", type:"film", key:true},
+        {t:"Quantum of Solace", era:"2008", type:"film"},
+        {t:"Skyfall", s:"Un sommet de la saga", era:"2012", type:"film", key:true},
+        {t:"Spectre", era:"2015", type:"film"},
+        {t:"Mourir peut attendre", s:"La fin de l'ère Craig", era:"2021", type:"film", key:true},
+      ]},
+      {saga:"À VENIR — Au cinéma", desc:"Le prochain chapitre de 007.", items:[
+        {t:"James Bond 26", s:"En développement · Denis Villeneuve à la réalisation", era:"à venir", type:"film", key:true},
+      ]},
+    ],
+  },
+  {
+    id:"harrypotter", name:"Wizarding World", color:"#d9b64a",
+    subtitle:'Ordre chronologique (monde des sorciers) · Prochainement : <b>la série HBO Harry Potter</b> (2027)',
+    countdown:{label:"Prochainement", date:null, note:"Série HBO — 2027 ⚡"},
+    footer:'La saga se regarde des <i>Animaux Fantastiques</i> (années 1920-30) aux <i>Harry Potter</i> (années 1990). La série HBO à venir reboote entièrement l\'histoire des sept livres.',
+    data:[
+      {saga:"L'ÈRE DES ANIMAUX FANTASTIQUES", desc:"Les aventures de Norbert Dragonneau et la montée de Grindelwald, des décennies avant Harry.", items:[
+        {t:"Les Animaux fantastiques", s:"Norbert Dragonneau à New York", era:"1926", type:"film", key:true},
+        {t:"Les Animaux fantastiques : Les Crimes de Grindelwald", era:"1927", type:"film"},
+        {t:"Les Animaux fantastiques : Les Secrets de Dumbledore", era:"1932", type:"film"},
+      ]},
+      {saga:"HARRY POTTER À POUDLARD", desc:"Les sept années de Harry à l'école de sorcellerie, face à Voldemort.", items:[
+        {t:"Harry Potter à l'école des sorciers", s:"La découverte de Poudlard", era:"1991", type:"film", key:true},
+        {t:"Harry Potter et la Chambre des secrets", era:"1992", type:"film"},
+        {t:"Harry Potter et le Prisonnier d'Azkaban", era:"1993", type:"film", key:true},
+        {t:"Harry Potter et la Coupe de feu", era:"1994", type:"film"},
+        {t:"Harry Potter et l'Ordre du Phénix", era:"1995", type:"film"},
+        {t:"Harry Potter et le Prince de sang-mêlé", era:"1996", type:"film"},
+        {t:"Harry Potter et les Reliques de la Mort — 1ʳᵉ partie", era:"1997", type:"film", key:true},
+        {t:"Harry Potter et les Reliques de la Mort — 2ᵉ partie", s:"La bataille finale de Poudlard", era:"1998", type:"film", key:true},
+      ]},
+      {saga:"À VENIR — La série", desc:"Le monde des sorciers renaît sur petit écran.", items:[
+        {t:"Harry Potter (série HBO)", s:"Reboot des 7 livres · une saison par tome, dès 2027", era:"2027", type:"serie", key:true},
+      ]},
+    ],
+  },
+  {
+    id:"dc", name:"DC", color:"#2b82e6",
+    subtitle:'Par continuité (DC n\'est pas une seule chronologie) · Prochain film : <b>Clayface</b> (sept. 2026)',
+    countdown:{label:"Sortie Clayface", date:"2026-09-11"},
+    footer:'DC regroupe plusieurs continuités séparées : le nouveau <b>DCU</b> de James Gunn (depuis 2024, en ordre de sortie), l\'ancien univers partagé <b>DCEU</b> (2013-2023), et des films <b>indépendants</b> comme <i>Joker</i> et <i>The Batman</i>.',
+    data:[
+      {saga:"LE DCU — CHAPITRE 1 : GODS AND MONSTERS", desc:"Le nouvel univers DC de James Gunn (depuis 2024), à regarder en ordre de sortie.", items:[
+        {t:"Creature Commandos", s:"Série animée · la première pièce du DCU", era:"2024", type:"anime"},
+        {t:"Superman", s:"Le film fondateur du nouveau DCU", era:"2025", type:"film", key:true},
+        {t:"Peacemaker (Saison 2)", s:"Série · désormais canon DCU", era:"2025", type:"serie"},
+        {t:"Supergirl", era:"2026", type:"film"},
+        {t:"Clayface", s:"Au cinéma en septembre 2026", era:"2026", type:"film", key:true},
+        {t:"Lanterns", s:"Série · les Green Lanterns", era:"2026", type:"serie"},
+        {t:"Superman: Man of Tomorrow", s:"Suite de Superman, à venir", era:"2027", type:"film"},
+      ]},
+      {saga:"L'ANCIEN UNIVERS DC (DCEU, 2013-2023)", desc:"L'univers partagé précédent, de Man of Steel à Aquaman 2.", items:[
+        {t:"Man of Steel", era:"2013", type:"film", key:true},
+        {t:"Batman v Superman : L'Aube de la Justice", era:"2016", type:"film"},
+        {t:"Suicide Squad", era:"2016", type:"film"},
+        {t:"Wonder Woman", era:"2017", type:"film", key:true},
+        {t:"Justice League", era:"2017", type:"film"},
+        {t:"Aquaman", era:"2018", type:"film"},
+        {t:"Shazam!", era:"2019", type:"film"},
+        {t:"Birds of Prey", era:"2020", type:"film"},
+        {t:"Wonder Woman 1984", era:"2020", type:"film"},
+        {t:"The Suicide Squad", era:"2021", type:"film"},
+        {t:"Black Adam", era:"2022", type:"film"},
+        {t:"Shazam! La Rage des Dieux", era:"2023", type:"film"},
+        {t:"The Flash", era:"2023", type:"film"},
+        {t:"Blue Beetle", era:"2023", type:"film"},
+        {t:"Aquaman et le Royaume perdu", era:"2023", type:"film"},
+      ]},
+      {saga:"ELSEWORLDS & FILMS INDÉPENDANTS", desc:"Des continuités séparées, hors univers partagé.", items:[
+        {t:"Joker", s:"L'origine du clown, par Todd Phillips", era:"2019", type:"film", key:true},
+        {t:"The Batman", s:"Le Batman de Matt Reeves", era:"2022", type:"film", key:true},
+        {t:"Joker: Folie à Deux", era:"2024", type:"film"},
+        {t:"The Batman – Part II", s:"Au cinéma en 2027", era:"2027", type:"film"},
+      ]},
+    ],
+  },
+  {
+    id:"conjuring", name:"Conjuring", color:"#9e2f2f",
+    subtitle:'Ordre chronologique (Univers Conjuring) · Dernier film : <b>Conjuring : Les Derniers Rites</b> (2025)',
+    countdown:{label:"Statut de la saga", date:null, note:"Les Derniers Rites (2025) — fin de la saga des Warren 🕯️"},
+    footer:'Les films de l\'univers Conjuring sortent dans le désordre : ils se regardent dans l\'ordre des années où ils se déroulent. Une série HBO Max est en développement (date et place dans la chronologie encore inconnues).',
+    data:[
+      {saga:"LES ORIGINES DU MAL (1952-1967)", desc:"Les entités démoniaques (la Nonne, Annabelle) bien avant les grandes affaires des Warren.", items:[
+        {t:"La Nonne", s:"L'origine du démon Valak", era:"1952", type:"film"},
+        {t:"Annabelle : La Création du mal", s:"La naissance de la poupée maudite", era:"1943-55", type:"film"},
+        {t:"La Nonne 2", era:"1956", type:"film"},
+        {t:"Annabelle", era:"1967", type:"film"},
+      ]},
+      {saga:"LES DOSSIERS WARREN (1971-1986)", desc:"Les enquêtes paranormales d'Ed et Lorraine Warren.", items:[
+        {t:"Conjuring : Les Dossiers Warren", s:"La première affaire au cinéma", era:"1971", type:"film", key:true},
+        {t:"Annabelle : La Maison du mal", era:"1972", type:"film"},
+        {t:"La Malédiction de la Dame blanche", s:"Rattachement à l'univers plus lâche", era:"1973", type:"film"},
+        {t:"Conjuring 2 : Le Cas Enfield", era:"1977", type:"film", key:true},
+        {t:"Conjuring : Sous l'emprise du Diable", era:"1981", type:"film"},
+        {t:"Conjuring : Les Derniers Rites", s:"Le dernier film de la saga des Warren (2025)", era:"1986", type:"film", key:true},
+      ]},
+    ],
+  },
 ];
 
 const TYPE_LABELS = {film:"Films", serie:"Séries", anime:"Animés", special:"Spéciaux"};
@@ -452,8 +708,7 @@ function render(){
         : type==='special'?'<span class="badge special">SPÉCIAL</span>':'';
       const badgeHTML = typeBadge
         + (it.saga?'<span class="badge core">SAGA</span>':'')
-        + (it.doom?'<span class="badge doom">DOOMSDAY</span>':'')
-        + (it.key?'<span class="badge key">ESSENTIEL</span>':'');
+        + (it.doom?'<span class="badge doom">DOOMSDAY</span>':'');
       const el=document.createElement('div');
       el.className='item'+(done?' done':'');
       el.dataset.id=id; el.dataset.key=it.key?'1':'0'; el.dataset.type=type;
@@ -496,7 +751,6 @@ function buildControls(U,typesPresent){
   };
   controls.appendChild(mk("Tout","all"));
   TYPE_ORDER.forEach(t=>{ if(typesPresent.has(t)) controls.appendChild(mk(TYPE_LABELS[t],t)); });
-  controls.appendChild(mk("Essentiels","key"));
   controls.appendChild(mk("À voir","todo"));
   const reset=document.createElement('button');
   reset.className='ctrl'; reset.style.marginLeft='auto'; reset.textContent='↺ Réinitialiser';
@@ -544,9 +798,10 @@ function updateStats(){
 /* ============ COUNTDOWN ============ */
 function tickCountdown(){
   const U=UNIVERSES.find(u=>u.id===activeId);
+  const cd=document.getElementById('cd');
+  if(!U.countdown.date){ cd.textContent=U.countdown.note||"—"; return; }
   const target=new Date(U.countdown.date+'T00:00:00');
   const diff=target-new Date();
-  const cd=document.getElementById('cd');
   if(diff<=0){ cd.textContent="C'est sorti ! 🎬"; return; }
   cd.textContent=Math.floor(diff/86400000)+' jours';
 }

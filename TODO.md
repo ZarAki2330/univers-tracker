@@ -2,7 +2,7 @@
 
 Liste des fonctionnalités à faire et des améliorations.
 
-**Progression : 20 / 27 — 74 %**
+**Progression : 27 / 34 — 79 %**
 
 `███████████████░░░░░`
 
@@ -10,7 +10,7 @@ Liste des fonctionnalités à faire et des améliorations.
 
 _Estimations approximatives, en heures de travail équivalent développeur (pas le temps réel de nos échanges). À réévaluer à chaque mise à jour de la feuille de route._
 
-- **Réalisé** (20 tâches) : **~10 h** — l'essentiel : les quatre frises chronologiques (Marvel, Star Wars, Le Seigneur des Anneaux et MonsterVerse, films + séries), leur hub unique à onglets thémé, la sauvegarde d'avancement, les logos, les polices, le dépôt git et sa mise en ligne sur GitHub.
+- **Réalisé** (27 tâches) : **~13 h** — l'essentiel : les neuf frises chronologiques (Marvel, Star Wars, Le Seigneur des Anneaux, MonsterVerse, Jurassic Park, James Bond, Wizarding World, DC et Conjuring, films + séries), leur hub unique à onglets thémé, la sauvegarde d'avancement, les logos, les polices, le dépôt git et sa mise en ligne sur GitHub.
 - **Restant** (7 tâches) : **~5,5 h** (hors la tâche récurrente « ajouter un nouvel univers », au temps variable).
 - **Total projet** : **~15 h**.
 
@@ -41,7 +41,7 @@ _Aucun bug en attente. 🎉_
 
 ## Nouvelles fonctionnalités
 
-- [ ] **Ajouter un nouvel univers** _(tâche récurrente)_ — enrichir régulièrement le tracker avec de nouvelles sagas (DC, Harry Potter, Jurassic Park, Alien, James Bond, Le Trône de Fer…). Une entrée dans le tableau `UNIVERSES` (nom, couleur, URL du logo, sagas/films, date du prochain film) suffit : l'onglet, le thème et le compte à rebours apparaissent automatiquement. _Déjà ajoutés : Marvel, Star Wars, Le Seigneur des Anneaux, MonsterVerse._
+- [ ] **Ajouter un nouvel univers** _(tâche récurrente)_ — enrichir régulièrement le tracker avec de nouvelles sagas (Alien, Mission: Impossible, La Planète des singes, Le Trône de Fer…). Une entrée dans le tableau `UNIVERSES` (nom, couleur, URL du logo, sagas/films, date du prochain film) suffit : l'onglet, le thème et le compte à rebours apparaissent automatiquement. _Déjà ajoutés : Marvel, Star Wars, Le Seigneur des Anneaux, MonsterVerse, Jurassic Park, James Bond, Wizarding World, DC, Conjuring._
 - [ ] **Export / import de l'avancement** — bouton pour sauvegarder sa progression dans un fichier `.json` et la recharger. Utile car le stockage local est lié à un seul navigateur : sans ça, on perd son avancement en changeant d'appareil ou de navigateur.
 - [ ] **Liens « où regarder » par titre** — ajouter, sur chaque film/série, un lien vers la plateforme de streaming (Disney+…) pour lancer le visionnage directement depuis la frise.
 - [ ] **Bouton « cocher toute une saga »** — permettre de marquer d'un coup tous les titres d'une section (ex. toute la Saga de l'Infini, toute la Prélogie) comme vus, plutôt qu'un par un.
@@ -72,3 +72,10 @@ _(rien en attente)_
 - [x] **Peaufinage de la page GitHub** — README d'accueil enrichi (badges, captures d'écran Marvel & Star Wars, fonctionnalités, utilisation, tableau des prochaines sorties, lien vers la feuille de route) + description et topics proposés pour le dépôt.
 - [x] **Ajout d'un 3ᵉ univers : Le Seigneur des Anneaux** — Terre du Milieu en ordre chronologique (Les Anneaux de Pouvoir → La Guerre des Rohirrim → trilogie Le Hobbit → Le Chasseur de Gollum → trilogie Le Seigneur des Anneaux), dates en 2ᵉ Âge / T.A., thème vert & or, police Cinzel, logo dédié et compte à rebours vers *Le Chasseur de Gollum* (déc. 2027).
 - [x] **Ajout d'un 4ᵉ univers : MonsterVerse** — Godzilla × Kong en ordre chronologique (Kong: Skull Island → Skull Island → Godzilla → Monarch: Legacy of Monsters → King of the Monsters → Godzilla vs. Kong → The New Empire), thème cyan atomique & orange, police Teko, logo dégradé et compte à rebours vers *Godzilla x Kong: Supernova* (mars 2027).
+- [x] **Ajout d'un 5ᵉ univers : Jurassic Park** — la saga des dinosaures en ordre chronologique (Jurassic Park → Le Monde perdu → Jurassic Park III → Jurassic World → La Colo du Crétacé → Fallen Kingdom → Le Monde d'après → La Théorie du chaos → Renaissance), thème ambre & rouge (repris des couleurs du logo du film), police Bungee, logo officiel du film chargé depuis Wikimedia. Pas de film à venir daté : affichage « dernier film sorti » au lieu du compte à rebours (nouvelle gestion des univers sans prochaine sortie).
+- [x] **Ajout d'un 6ᵉ univers : James Bond** — les 25 films de 007 regroupés par ère/acteur (Connery → Lazenby → Moore → Dalton → Brosnan → Craig) + Bond 26 à venir, thème argent & rouge (façon « gun barrel », d'après le logo officiel), police Playfair Display, logo officiel 007 chargé depuis Wikimedia (forcé en blanc). Statut « Bond 26 en développement » (Denis Villeneuve à la réalisation, pas encore daté).
+- [x] **Ajout d'un 7ᵉ univers : Wizarding World** — le monde des sorciers en ordre chronologique (les 3 Animaux Fantastiques, années 1920-30, puis les 8 Harry Potter, années 1990) + la série HBO à venir (2027). Thème **or lumineux & argent** et police serif (Cormorant Garamond) repris de l'identité officielle Wizarding World (agence Pentagram : l'or complète l'argent du logo Harry Potter), logo officiel Wizarding World chargé depuis le wiki.
+- [x] **Retrait du badge ESSENTIEL** — le badge (et son filtre) mélangeait deux logiques incohérentes selon les univers (« indispensable à l'intrigue » vs « les meilleurs films »). Supprimé de tous les univers pour éviter la confusion ; les badges SAGA, SÉRIE et ANIMÉ sont conservés.
+- [x] **Ajout d'un 8ᵉ univers : DC** — organisé par continuité (DC n'est pas une seule chronologie) : le nouveau **DCU** de James Gunn en ordre de sortie (Creature Commandos, Superman, Peacemaker S2, Supergirl, Clayface, Lanterns…), l'ancien **DCEU** (2013-2023, de Man of Steel à Aquaman 2) et les films **indépendants** (Joker, The Batman). Thème bleu DC (couleur de marque du logo « DC Bullet »), police Archivo Black, compte à rebours vers *Clayface* (sept. 2026).
+- [x] **Ajout d'un 9ᵉ univers : Conjuring** — l'univers des Warren en ordre chronologique (par année où se déroulent les films : La Nonne 1952 → … → Les Derniers Rites 1986), thème horreur noir & rouge sang et police serif ancienne (IM Fell English) d'après la charte des films. Statut « dernier film sorti » (série HBO Max en développement, non datée).
+- [x] **Ajout des Spider-Man (hors MCU) à l'onglet Marvel** — la trilogie de Sam Raimi (2002-2007), The Amazing Spider-Man (2012-2014) et le Spider-Verse animé (New Generation, Across, Beyond), en sections bonus (Marvel passe à 66 titres).
