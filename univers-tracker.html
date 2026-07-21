@@ -6,7 +6,7 @@
 <title>Mes frises cinéma — Marvel · Star Wars</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Cinzel:wght@600;700;900&family=Orbitron:wght@600;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Cinzel:wght@600;700;900&family=Orbitron:wght@600;700;900&family=Teko:wght@600;700&display=swap" rel="stylesheet">
 <style>
   :root{
     --bg:#08090e; --bg2:#0f1219; --card:#151925; --card-done:#12241c;
@@ -29,6 +29,12 @@
     --serie:#79c0ff; --anime:#c6a0f0; --special:#c6a0f0;
     --onA1:#1a1508; --glow:#141a10; --stars:0;
     --font-display:'Cinzel','Times New Roman',serif; --display-ls:1.5px;
+  }
+  body[data-theme="monsterverse"]{
+    --a1:#34c9e6; --a2:#ff7a3c; --hot:#ff9a3c; --danger:#ff6b6b;
+    --serie:#79c0ff; --anime:#c6a0f0; --special:#c6a0f0;
+    --onA1:#06171d; --glow:#0a1a20; --stars:0;
+    --font-display:'Teko','Arial Narrow',sans-serif; --display-ls:1px;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
@@ -70,8 +76,16 @@
   body[data-theme="starwars"] .logo svg{filter:drop-shadow(0 0 14px rgba(255,232,31,.45))}
   body[data-theme="starwars"] .logo-img{filter:drop-shadow(0 0 12px rgba(255,232,31,.4))}
   body[data-theme="lotr"] .logo svg{filter:drop-shadow(0 4px 18px rgba(212,175,55,.4))}
-  body[data-theme="lotr"] .logo-img{filter:drop-shadow(0 4px 18px rgba(212,175,55,.4))}
+  /* le logo LOTR (PNG) a un fond noir : mix-blend-mode screen le fait disparaître sur le fond sombre */
+  body[data-theme="lotr"] .logo-img{mix-blend-mode:screen}
   body[data-theme="starwars"] .logo{width:min(580px,92vw)}
+  body[data-theme="lotr"] .logo{width:min(500px,90vw)}
+  body[data-theme="monsterverse"] .logo{width:min(560px,92vw)}
+  body[data-theme="monsterverse"] .logo svg,body[data-theme="monsterverse"] .logo-img{filter:drop-shadow(0 0 16px rgba(52,201,230,.4))}
+  /* titre + barre de progression en or (le dégradé vert par défaut jurait avec le thème LOTR) */
+  body[data-theme="lotr"] header h1{background:linear-gradient(90deg,#f4dd94,#c9a227);-webkit-background-clip:text;background-clip:text}
+  body[data-theme="lotr"] .bar>i{background:linear-gradient(90deg,#c9a227,#f4dd94)}
+  body[data-theme="lotr"] .stat b.b{color:var(--hot)}
   header h1{font-family:var(--font-display);font-size:clamp(26px,5.5vw,42px);font-weight:900;letter-spacing:var(--display-ls);text-transform:uppercase;
     background:linear-gradient(90deg,var(--a1),var(--a2));-webkit-background-clip:text;background-clip:text;color:transparent}
   header p{color:var(--muted);margin-top:8px;font-size:15px}
@@ -184,8 +198,14 @@ const FALLBACK_LOGOS = {
     <text x="500" y="270" text-anchor="middle" fill="#d4af37" textLength="720" lengthAdjust="spacingAndGlyphs"
       font-family="'Cinzel','Times New Roman',serif" font-weight="700" font-size="130">THE RINGS</text>
   </svg>`,
+  monsterverse:`<svg viewBox="0 0 1000 200" role="img" xmlns="http://www.w3.org/2000/svg" class="fbsvg">
+    <defs><linearGradient id="mvgrad" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#34c9e6"/><stop offset="1" stop-color="#ff7a3c"/></linearGradient></defs>
+    <text x="500" y="150" text-anchor="middle" fill="url(#mvgrad)" textLength="970" lengthAdjust="spacingAndGlyphs"
+      font-family="'Teko','Arial Narrow',sans-serif" font-weight="700" font-size="175" letter-spacing="2">MONSTERVERSE</text>
+  </svg>`,
 };
 function logoMarkup(uid){
+  if(!LOGO_URLS[uid]) return FALLBACK_LOGOS[uid]||"";
   return `<img class="logo-img" src="${LOGO_URLS[uid]}" alt="${uid}" `+
     `onerror="this.onerror=null;this.parentNode.innerHTML=FALLBACK_LOGOS['${uid}'];">`;
 }
@@ -333,6 +353,30 @@ const UNIVERSES = [
         {t:"Le Seigneur des Anneaux : La Communauté de l'Anneau", era:"T.A. 3018", type:"film", saga:true, key:true},
         {t:"Le Seigneur des Anneaux : Les Deux Tours", era:"T.A. 3019", type:"film", saga:true, key:true},
         {t:"Le Seigneur des Anneaux : Le Retour du Roi", s:"L'aboutissement de la saga", era:"T.A. 3019", type:"film", saga:true, key:true},
+      ]},
+    ],
+  },
+  {
+    id:"monsterverse", name:"MonsterVerse", color:"#34c9e6",
+    subtitle:'Ordre chronologique · Prochain film : <b>Godzilla x Kong: Supernova</b> (mars 2027)',
+    countdown:{label:"Sortie Supernova", date:"2027-03-26"},
+    footer:'Chronologie complexe : la série <b>Monarch: Legacy of Monsters</b> s\'étend sur plusieurs décennies (années 1950 à 2015) et se regarde entre <i>Godzilla</i> (2014) et <i>King of the Monsters</i>.',
+    data:[
+      {saga:"LES ORIGINES DE MONARCH", desc:"L'organisation secrète Monarch traque les Titans, longtemps avant leur retour.", items:[
+        {t:"Kong: Skull Island", s:"Expédition sur l'île du Crâne", era:"1973", type:"film", key:true},
+        {t:"Skull Island", s:"Série animée · des naufragés sur l'île", era:"années 90", type:"anime"},
+      ]},
+      {saga:"L'ÉVEIL DES TITANS", desc:"Godzilla resurgit et le monde découvre les Titans.", items:[
+        {t:"Godzilla", s:"Le réveil du roi des monstres (prologue en 1954)", era:"2014", type:"film", key:true},
+        {t:"Monarch: Legacy of Monsters", s:"Série · l'histoire de Monarch, des années 1950 à 2015", era:"1952 · 2015", type:"serie", key:true},
+        {t:"Godzilla: King of the Monsters", s:"Le réveil de Ghidorah, Mothra et Rodan", era:"2019", type:"film", key:true},
+      ]},
+      {saga:"L'ÈRE GODZILLA × KONG", desc:"Les deux titans alpha s'affrontent, puis s'allient.", items:[
+        {t:"Godzilla vs. Kong", s:"Le grand duel", era:"2024", type:"film", key:true},
+        {t:"Godzilla x Kong: The New Empire", s:"Une menace venue de la Terre creuse", era:"2024", type:"film"},
+      ]},
+      {saga:"À VENIR — Au cinéma", desc:"La suite de la saga sur grand écran.", items:[
+        {t:"Godzilla x Kong: Supernova", s:"Au cinéma en mars 2027", era:"2027", type:"film", key:true},
       ]},
     ],
   },

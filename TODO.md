@@ -2,17 +2,17 @@
 
 Liste des fonctionnalités à faire et des améliorations.
 
-**Progression : 18 / 25 — 72 %**
+**Progression : 20 / 27 — 74 %**
 
-`██████████████░░░░░░`
+`███████████████░░░░░`
 
 ## Estimation du temps de travail
 
 _Estimations approximatives, en heures de travail équivalent développeur (pas le temps réel de nos échanges). À réévaluer à chaque mise à jour de la feuille de route._
 
-- **Réalisé** (18 tâches) : **~9 h** — l'essentiel : les deux frises chronologiques (Marvel et Star Wars, films + séries), leur fusion en un hub unique à onglets thémé, la sauvegarde d'avancement, les logos, les polices, le dépôt git et sa mise en ligne sur GitHub.
-- **Restant** (7 tâches) : **~6,5 h**.
-- **Total projet** : **~15,5 h**.
+- **Réalisé** (20 tâches) : **~10 h** — l'essentiel : les quatre frises chronologiques (Marvel, Star Wars, Le Seigneur des Anneaux et MonsterVerse, films + séries), leur hub unique à onglets thémé, la sauvegarde d'avancement, les logos, les polices, le dépôt git et sa mise en ligne sur GitHub.
+- **Restant** (7 tâches) : **~5,5 h** (hors la tâche récurrente « ajouter un nouvel univers », au temps variable).
+- **Total projet** : **~15 h**.
 
 Détail des tâches restantes :
 
@@ -21,7 +21,7 @@ Détail des tâches restantes :
 | Vérifier le rendu des vrais logos | ~0,5 h |
 | Logos + polices intégrés en local | ~1 h |
 | Vérifier l'affichage sur mobile | ~1 h |
-| Ajouter un 3ᵉ univers | ~1 h |
+| Ajouter un nouvel univers (récurrent) | variable |
 | Export / import de l'avancement | ~1 h |
 | Liens « où regarder » par titre | ~1,5 h |
 | Bouton « cocher toute une saga » | ~0,5 h |
@@ -41,7 +41,7 @@ _Aucun bug en attente. 🎉_
 
 ## Nouvelles fonctionnalités
 
-- [ ] **Ajouter un 3ᵉ univers** _(active l'onglet « + Bientôt »)_ — DC, Harry Potter, Le Seigneur des Anneaux… Il suffit d'ajouter une entrée au tableau `UNIVERSES` (nom, couleur, URL du logo, sagas/films, date du prochain film) : l'onglet, le thème et le compte à rebours apparaissent automatiquement.
+- [ ] **Ajouter un nouvel univers** _(tâche récurrente)_ — enrichir régulièrement le tracker avec de nouvelles sagas (DC, Harry Potter, Jurassic Park, Alien, James Bond, Le Trône de Fer…). Une entrée dans le tableau `UNIVERSES` (nom, couleur, URL du logo, sagas/films, date du prochain film) suffit : l'onglet, le thème et le compte à rebours apparaissent automatiquement. _Déjà ajoutés : Marvel, Star Wars, Le Seigneur des Anneaux, MonsterVerse._
 - [ ] **Export / import de l'avancement** — bouton pour sauvegarder sa progression dans un fichier `.json` et la recharger. Utile car le stockage local est lié à un seul navigateur : sans ça, on perd son avancement en changeant d'appareil ou de navigateur.
 - [ ] **Liens « où regarder » par titre** — ajouter, sur chaque film/série, un lien vers la plateforme de streaming (Disney+…) pour lancer le visionnage directement depuis la frise.
 - [ ] **Bouton « cocher toute une saga »** — permettre de marquer d'un coup tous les titres d'une section (ex. toute la Saga de l'Infini, toute la Prélogie) comme vus, plutôt qu'un par un.
@@ -70,3 +70,5 @@ _(rien en attente)_
 - [x] **Fichier `.gitattributes`** — normalise les fins de ligne (LF dans le dépôt, `* text=auto eol=lf`) pour un rendu cohérent multiplateforme et pour faire disparaître l'avertissement « LF will be replaced by CRLF » sous Windows.
 - [x] **Mise en ligne sur GitHub** — dépôt distant `origin` configuré (`github.com/ZarAki2330/univers-tracker`) et code poussé sur la branche `main`.
 - [x] **Peaufinage de la page GitHub** — README d'accueil enrichi (badges, captures d'écran Marvel & Star Wars, fonctionnalités, utilisation, tableau des prochaines sorties, lien vers la feuille de route) + description et topics proposés pour le dépôt.
+- [x] **Ajout d'un 3ᵉ univers : Le Seigneur des Anneaux** — Terre du Milieu en ordre chronologique (Les Anneaux de Pouvoir → La Guerre des Rohirrim → trilogie Le Hobbit → Le Chasseur de Gollum → trilogie Le Seigneur des Anneaux), dates en 2ᵉ Âge / T.A., thème vert & or, police Cinzel, logo dédié et compte à rebours vers *Le Chasseur de Gollum* (déc. 2027).
+- [x] **Ajout d'un 4ᵉ univers : MonsterVerse** — Godzilla × Kong en ordre chronologique (Kong: Skull Island → Skull Island → Godzilla → Monarch: Legacy of Monsters → King of the Monsters → Godzilla vs. Kong → The New Empire), thème cyan atomique & orange, police Teko, logo dégradé et compte à rebours vers *Godzilla x Kong: Supernova* (mars 2027).
