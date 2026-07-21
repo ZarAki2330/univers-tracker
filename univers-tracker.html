@@ -70,8 +70,7 @@
   body[data-theme="starwars"] .logo svg{filter:drop-shadow(0 0 14px rgba(255,232,31,.45))}
   body[data-theme="starwars"] .logo-img{filter:drop-shadow(0 0 12px rgba(255,232,31,.4))}
   body[data-theme="lotr"] .logo svg{filter:drop-shadow(0 4px 18px rgba(212,175,55,.4))}
-  /* le vrai logo LOTR est noir : on le dore pour qu'il ressorte sur le fond sombre */
-  body[data-theme="lotr"] .logo-img{filter:brightness(0) saturate(100%) invert(72%) sepia(55%) saturate(500%) hue-rotate(358deg) brightness(95%) contrast(88%) drop-shadow(0 4px 18px rgba(212,175,55,.4))}
+  body[data-theme="lotr"] .logo-img{filter:drop-shadow(0 4px 18px rgba(212,175,55,.4))}
   body[data-theme="starwars"] .logo{width:min(580px,92vw)}
   header h1{font-family:var(--font-display);font-size:clamp(26px,5.5vw,42px);font-weight:900;letter-spacing:var(--display-ls);text-transform:uppercase;
     background:linear-gradient(90deg,var(--a1),var(--a2));-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -165,7 +164,7 @@
 const LOGO_URLS = {
   marvel:"https://commons.wikimedia.org/wiki/Special:FilePath/Marvel_Logo.svg",
   starwars:"https://commons.wikimedia.org/wiki/Special:FilePath/Star_Wars_Yellow_One_Line_Logo.svg",
-  lotr:"https://commons.wikimedia.org/wiki/Special:FilePath/The_Lord_of_the_Rings_logo.svg",
+  lotr:"https://fr.wikipedia.org/wiki/Special:FilePath/Le_Seigneur_des_Anneaux_logo.png",
 };
 const FALLBACK_LOGOS = {
   marvel:`<svg viewBox="0 0 1000 400" role="img" xmlns="http://www.w3.org/2000/svg" class="fbsvg">
