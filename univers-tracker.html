@@ -6,7 +6,7 @@
 <title>Mes frises cinéma — Marvel · Star Wars</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Orbitron:wght@600;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Cinzel:wght@600;700;900&family=Orbitron:wght@600;700;900&display=swap" rel="stylesheet">
 <style>
   :root{
     --bg:#08090e; --bg2:#0f1219; --card:#151925; --card-done:#12241c;
@@ -23,6 +23,12 @@
     --serie:#4bd5ff; --anime:#c6a0f0; --special:#c6a0f0;
     --onA1:#141414; --glow:#0e1526; --stars:.5;
     --font-display:'Orbitron','Segoe UI',sans-serif; --display-ls:1px;
+  }
+  body[data-theme="lotr"]{
+    --a1:#d4af37; --a2:#7fae5a; --hot:#e0b84a; --danger:#e0754a;
+    --serie:#79c0ff; --anime:#c6a0f0; --special:#c6a0f0;
+    --onA1:#1a1508; --glow:#141a10; --stars:0;
+    --font-display:'Cinzel','Times New Roman',serif; --display-ls:1.5px;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
@@ -63,6 +69,10 @@
   body[data-theme="marvel"] .logo svg,body[data-theme="marvel"] .logo-img{filter:drop-shadow(0 10px 30px rgba(236,29,36,.35))}
   body[data-theme="starwars"] .logo svg{filter:drop-shadow(0 0 14px rgba(255,232,31,.45))}
   body[data-theme="starwars"] .logo-img{filter:drop-shadow(0 0 12px rgba(255,232,31,.4))}
+  body[data-theme="lotr"] .logo svg{filter:drop-shadow(0 4px 18px rgba(212,175,55,.4))}
+  /* le vrai logo LOTR est noir : on le dore pour qu'il ressorte sur le fond sombre */
+  body[data-theme="lotr"] .logo-img{filter:brightness(0) saturate(100%) invert(72%) sepia(55%) saturate(500%) hue-rotate(358deg) brightness(95%) contrast(88%) drop-shadow(0 4px 18px rgba(212,175,55,.4))}
+  body[data-theme="starwars"] .logo{width:min(580px,92vw)}
   header h1{font-family:var(--font-display);font-size:clamp(26px,5.5vw,42px);font-weight:900;letter-spacing:var(--display-ls);text-transform:uppercase;
     background:linear-gradient(90deg,var(--a1),var(--a2));-webkit-background-clip:text;background-clip:text;color:transparent}
   header p{color:var(--muted);margin-top:8px;font-size:15px}
@@ -155,6 +165,7 @@
 const LOGO_URLS = {
   marvel:"https://commons.wikimedia.org/wiki/Special:FilePath/Marvel_Logo.svg",
   starwars:"https://commons.wikimedia.org/wiki/Special:FilePath/Star_Wars_Yellow_One_Line_Logo.svg",
+  lotr:"https://commons.wikimedia.org/wiki/Special:FilePath/The_Lord_of_the_Rings_logo.svg",
 };
 const FALLBACK_LOGOS = {
   marvel:`<svg viewBox="0 0 1000 400" role="img" xmlns="http://www.w3.org/2000/svg" class="fbsvg">
@@ -167,6 +178,12 @@ const FALLBACK_LOGOS = {
       font-family="'Arial Black',Arial,Helvetica,sans-serif" font-weight="900" font-size="250">STAR</text>
     <text x="500" y="470" text-anchor="middle" textLength="940" lengthAdjust="spacingAndGlyphs" fill="none" stroke="#FFE81F" stroke-width="6" stroke-linejoin="round"
       font-family="'Arial Black',Arial,Helvetica,sans-serif" font-weight="900" font-size="250">WARS</text>
+  </svg>`,
+  lotr:`<svg viewBox="0 0 1000 300" role="img" xmlns="http://www.w3.org/2000/svg" class="fbsvg">
+    <text x="500" y="130" text-anchor="middle" fill="#d4af37" textLength="900" lengthAdjust="spacingAndGlyphs"
+      font-family="'Cinzel','Times New Roman',serif" font-weight="700" font-size="130">THE LORD OF</text>
+    <text x="500" y="270" text-anchor="middle" fill="#d4af37" textLength="720" lengthAdjust="spacingAndGlyphs"
+      font-family="'Cinzel','Times New Roman',serif" font-weight="700" font-size="130">THE RINGS</text>
   </svg>`,
 };
 function logoMarkup(uid){
@@ -294,6 +311,29 @@ const UNIVERSES = [
       ]},
       {saga:"L'AVENIR — Au cinéma", desc:"La nouvelle ère post-Skywalker.", items:[
         {t:"Star Wars: Starfighter", s:"nouveau film (Ryan Gosling) · ~5 ans après l'Épisode IX", era:"~40 ap.", type:"film", key:true},
+      ]},
+    ],
+  },
+  {
+    id:"lotr", name:"Le Seigneur des Anneaux", color:"#d4af37",
+    subtitle:'Ordre chronologique (Terre du Milieu) · Prochain film : <b>Le Chasseur de Gollum</b> (déc. 2027)',
+    countdown:{label:"Sortie Le Chasseur de Gollum", date:"2027-12-17"},
+    footer:'Dates : <b>2ᵉ Âge</b> puis <b>T.A.</b> (Troisième Âge), les grandes ères de la Terre du Milieu. Le point culminant est la Guerre de l\'Anneau (T.A. 3018-3019).',
+    data:[
+      {saga:"LE DEUXIÈME ÂGE — La forge des Anneaux", desc:"Des millénaires avant Frodon, à l'âge des Elfes et de la montée de Sauron.", items:[
+        {t:"Les Anneaux de Pouvoir", s:"Série · la forge des Anneaux et l'ascension de Sauron", era:"2ᵉ Âge", type:"serie", key:true},
+      ]},
+      {saga:"LE TROISIÈME ÂGE — Avant la quête", desc:"La Terre du Milieu bascule peu à peu vers l'ombre.", items:[
+        {t:"La Guerre des Rohirrim", s:"Film d'animation · ~183 ans avant Le Hobbit", era:"T.A. 2758", type:"anime"},
+        {t:"Le Hobbit : Un voyage inattendu", s:"Bilbon et la quête d'Erebor", era:"T.A. 2941", type:"film", key:true},
+        {t:"Le Hobbit : La Désolation de Smaug", era:"T.A. 2941", type:"film"},
+        {t:"Le Hobbit : La Bataille des Cinq Armées", era:"T.A. 2942", type:"film"},
+        {t:"Le Chasseur de Gollum", s:"Au cinéma en décembre 2027 · entre Le Hobbit et Le Seigneur des Anneaux", era:"~T.A. 3009", type:"film"},
+      ]},
+      {saga:"LE TROISIÈME ÂGE — La Guerre de l'Anneau", desc:"La quête pour détruire l'Anneau Unique.", items:[
+        {t:"Le Seigneur des Anneaux : La Communauté de l'Anneau", era:"T.A. 3018", type:"film", saga:true, key:true},
+        {t:"Le Seigneur des Anneaux : Les Deux Tours", era:"T.A. 3019", type:"film", saga:true, key:true},
+        {t:"Le Seigneur des Anneaux : Le Retour du Roi", s:"L'aboutissement de la saga", era:"T.A. 3019", type:"film", saga:true, key:true},
       ]},
     ],
   },
