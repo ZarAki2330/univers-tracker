@@ -2,7 +2,7 @@
 
 Liste des fonctionnalités à faire et des améliorations.
 
-**Progression : 53 / 58 — 91 %**
+**Progression : 54 / 58 — 93 %**
 
 `██████████████████░░`
 
@@ -10,8 +10,8 @@ Liste des fonctionnalités à faire et des améliorations.
 
 _Estimations approximatives, en heures de travail équivalent développeur (pas le temps réel de nos échanges). À réévaluer à chaque mise à jour de la feuille de route._
 
-- **Réalisé** (53 tâches) : **~35 h** — l'essentiel : les vingt-huit frises chronologiques (Marvel, Star Wars, Le Seigneur des Anneaux, MonsterVerse, Jurassic Park, James Bond, Wizarding World, DC, Conjuring, Fast & Furious, Mission: Impossible, Alien / Predator, Scream, Rocky / Creed, Pirates des Caraïbes, Terminator, La Planète des Singes, Transformers, Dune, Indiana Jones, Hunger Games, Twilight, Saw, Matrix, Star Trek, American Pie, Astérix et Obélix et Taxi, films + séries), leur hub unique thémé, la refonte de l'interface (navbar horizontale), le logo + favicon du site, une police par univers dans la navbar, les notes des films et les liens « où regarder », la sauvegarde d'avancement, les logos, les polices, le dépôt git et sa mise en ligne sur GitHub.
-- **Restant** (5 tâches) : **~2 h** (hors la tâche récurrente « ajouter un nouvel univers », au temps variable).
+- **Réalisé** (54 tâches) : **~36 h** — l'essentiel : les vingt-huit frises chronologiques (Marvel, Star Wars, Le Seigneur des Anneaux, MonsterVerse, Jurassic Park, James Bond, Wizarding World, DC, Conjuring, Fast & Furious, Mission: Impossible, Alien / Predator, Scream, Rocky / Creed, Pirates des Caraïbes, Terminator, La Planète des Singes, Transformers, Dune, Indiana Jones, Hunger Games, Twilight, Saw, Matrix, Star Trek, American Pie, Astérix et Obélix et Taxi, films + séries), leur hub unique thémé, la refonte de l'interface (navbar horizontale), le logo + favicon du site, une police par univers dans la navbar, les notes des films et les liens « où regarder », l'export / import de l'avancement, la sauvegarde d'avancement, les logos, les polices, le dépôt git et sa mise en ligne sur GitHub.
+- **Restant** (4 tâches) : **~1 h** (hors la tâche récurrente « ajouter un nouvel univers », au temps variable).
 - **Total projet** : **~37 h**.
 
 Détail des tâches restantes :
@@ -22,7 +22,6 @@ Détail des tâches restantes :
 | Logos + polices intégrés en local | ~1 h |
 | Vérifier l'affichage sur mobile | ~1 h |
 | Ajouter un nouvel univers (récurrent) | variable |
-| Export / import de l'avancement | ~1 h |
 
 ## Bugs à corriger
 
@@ -40,7 +39,6 @@ _Aucun bug en attente. 🎉_
 ## Nouvelles fonctionnalités
 
 - [ ] **Ajouter un nouvel univers** _(tâche récurrente)_ — enrichir régulièrement le tracker avec de nouvelles sagas (Alien, Mission: Impossible, La Planète des singes, Le Trône de Fer…). Une entrée dans le tableau `UNIVERSES` (nom, couleur, URL du logo, sagas/films, date du prochain film) suffit : l'onglet, le thème et le compte à rebours apparaissent automatiquement. _Déjà ajoutés : Marvel, Star Wars, Le Seigneur des Anneaux, MonsterVerse, Jurassic Park, James Bond, Wizarding World, DC, Conjuring, Fast & Furious, Mission: Impossible, Alien / Predator, Scream, Rocky / Creed, Pirates des Caraïbes, Terminator, La Planète des Singes, Transformers, Dune, Indiana Jones, Hunger Games, Twilight, Saw, Matrix, Star Trek, American Pie, Astérix et Obélix, Taxi._
-- [ ] **Export / import de l'avancement** — bouton pour sauvegarder sa progression dans un fichier `.json` et la recharger. Utile car le stockage local est lié à un seul navigateur : sans ça, on perd son avancement en changeant d'appareil ou de navigateur.
 
 ## En attente
 
@@ -101,3 +99,4 @@ _(rien en attente)_
 - [x] **Ajout d'un 28ᵉ univers : Taxi** — les 5 films de la saga marseillaise de Luc Besson (1998-2018). Thème jaune taxi & noir, police Bebas Neue.
 - [x] **Afficher les notes des films** — une note (★, échelle /10) sur chaque titre, **intégrée en local** dans le tracker (table `RATINGS` dans `data.js`) : aucune connexion ni clé API, les notes s'affichent instantanément et hors ligne. Les films homonymes (les deux *Scream*, les deux *Dune*, les deux *Planète des singes*) sont distingués par leur date. Facilement modifiable.
 - [x] **Liens « où regarder » par titre** — un bouton ▶ sur chaque titre ouvre **JustWatch** (France) pour ce film/série, qui liste toutes les plateformes où le voir (Disney+, Netflix, Prime Video…), toujours à jour. Le clic sur le lien n'affecte pas la case « vu ».
+- [x] **Export / import de l'avancement** — dans le bloc « Sauvegarde », un bouton **Exporter** télécharge toute la progression (tous les univers) dans un fichier `.json`, et **Importer** la recharge depuis ce fichier. Idéal pour transférer son avancement sur un autre navigateur ou appareil. (Le repli des logos a aussi été sécurisé au passage.)

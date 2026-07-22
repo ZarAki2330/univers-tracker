@@ -217,9 +217,51 @@ function tickCountdown(){
   cd.textContent=Math.floor(diff/86400000)+' jours';
 }
 
-document.getElementById('saveNote').innerHTML=
-  '<b>💾 Sauvegarde :</b> ton avancement (séparé pour chaque univers) est mémorisé automatiquement quand tu ouvres ce fichier dans ton navigateur — télécharge-le et garde-le en favori. '+
-  'Dans l\'aperçu de la conversation, les coches fonctionnent mais peuvent ne pas être conservées d\'une session à l\'autre.';
+/* ============ EXPORT / IMPORT DE L'AVANCEMENT ============ */
+function exportProgress(){
+  const data={};
+  UNIVERSES.forEach(u=>{
+    try{ const v=localStorage_get('tracker_'+u.id); if(v){ const o=JSON.parse(v); if(o && Object.keys(o).length) data[u.id]=o; } }catch(e){}
+  });
+  const payload={app:'univers-tracker', version:1, date:new Date().toISOString(), data:data};
+  const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+  a.href=url; a.download='univers-tracker-avancement.json';
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+function importProgress(file){
+  const reader=new FileReader();
+  reader.onload=()=>{
+    let payload;
+    try{ payload=JSON.parse(reader.result); }catch(e){ alert('Fichier illisible : ce n\'est pas un JSON valide.'); return; }
+    const data=(payload && payload.data) ? payload.data : payload;
+    if(!data || typeof data!=='object'){ alert('Fichier invalide : avancement introuvable.'); return; }
+    const ids=Object.keys(data).filter(id=>UNIVERSES.some(u=>u.id===id));
+    if(!ids.length){ alert('Aucun avancement reconnu dans ce fichier.'); return; }
+    if(!confirm('Importer cet avancement ?\nCela remplacera ta progression actuelle pour '+ids.length+' univers.')) return;
+    ids.forEach(id=>{ try{ saveStore(id, data[id]||{}); }catch(e){} });
+    render();
+    alert('Avancement importé ✔  ('+ids.length+' univers).');
+  };
+  reader.onerror=()=>alert('Impossible de lire le fichier.');
+  reader.readAsText(file);
+}
+
+const saveNote=document.getElementById('saveNote');
+saveNote.innerHTML=
+  '<b>💾 Sauvegarde :</b> ton avancement (séparé pour chaque univers) est mémorisé automatiquement dans ce navigateur. '+
+  'Pour le transférer sur un autre appareil ou navigateur, exporte-le puis importe le fichier.'+
+  '<div class="io-row">'+
+    '<button class="io-btn" id="exportBtn">⬇️ Exporter (.json)</button>'+
+    '<button class="io-btn" id="importBtn">⬆️ Importer</button>'+
+    '<input type="file" id="importFile" accept="application/json,.json" hidden>'+
+  '</div>';
+document.getElementById('exportBtn').addEventListener('click',exportProgress);
+const importFileEl=document.getElementById('importFile');
+document.getElementById('importBtn').addEventListener('click',()=>importFileEl.click());
+importFileEl.addEventListener('change',e=>{ const f=e.target.files[0]; if(f) importProgress(f); e.target.value=''; });
 
 render();
 tickCountdown();

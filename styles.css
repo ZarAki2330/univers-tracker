@@ -380,6 +380,9 @@ button.ctrl[style*="margin-left"]:hover{border-color:var(--danger);color:var(--d
 .item.done .tt{color:var(--muted);text-decoration:line-through;text-decoration-color:color-mix(in srgb,var(--muted) 60%,transparent)}
 .note{background:var(--bg2);border:1px solid var(--line);border-left:3px solid var(--accent-line);border-radius:10px;padding:14px 16px;margin:22px 0;font-size:13.5px;color:var(--txt)}
 .note b{color:var(--accent-text)}
+.io-row{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}
+.io-btn{background:transparent;border:1px solid var(--line);color:var(--txt);padding:8px 14px;border-radius:8px;cursor:pointer;font-size:12.5px;font-weight:600;transition:.15s}
+.io-btn:hover{border-color:var(--accent-line);color:var(--accent-text);background:color-mix(in srgb,var(--a1) 10%,transparent)}
 footer{text-align:center;color:var(--muted);font-size:12px;margin-top:40px}
 
 /* ---------- Responsive ---------- */

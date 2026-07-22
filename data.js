@@ -172,7 +172,7 @@ const FALLBACK_LOGOS = {
 function logoMarkup(uid){
   if(!LOGO_URLS[uid]) return FALLBACK_LOGOS[uid]||"";
   return `<img class="logo-img" src="${LOGO_URLS[uid]}" alt="${uid}" `+
-    `onerror="this.onerror=null;this.parentNode.innerHTML=FALLBACK_LOGOS['${uid}'];">`;
+    `onerror="this.onerror=null;var p=this.parentNode;if(p)p.innerHTML=FALLBACK_LOGOS['${uid}'];">`;
 }
 
 /* ============ NOTES DES FILMS ============ */
@@ -241,8 +241,8 @@ const RATINGS = {
   "Conjuring : Les Dossiers Warren":"7.5","Annabelle : La Maison du mal":"6.3","La Malédiction de la Dame blanche":"5.3",
   "Conjuring 2 : Le Cas Enfield":"7.3","Conjuring : Sous l'emprise du Diable":"6.3",
   /* Fast & Furious */
-  "Fast and Furious":"6.8","2 Fast 2 Furious":"5.9","Fast & Furious":"6.6","Fast Five":"7.3","Fast & Furious 6":"7.0",
-  "Fast & Furious: Tokyo Drift":"6.0","Furious 7":"7.1","Fast & Furious 8":"6.6","Fast & Furious 9":"5.2","Fast X":"5.8","Hobbs & Shaw":"6.4",
+  "Fast and Furious 1":"6.8","Fast and Furious 2":"5.9","Fast and Furious 3":"6.0","Fast and Furious 4":"6.6","Fast and Furious 5":"7.3",
+  "Fast and Furious 6":"7.0","Fast and Furious 7":"7.1","Fast and Furious 8":"6.6","Fast and Furious 9":"5.2","Fast and Furious 10":"5.8","Hobbs & Shaw":"6.4",
   /* Mission: Impossible */
   "Mission: Impossible":"7.1","Mission: Impossible 2":"6.1","Mission: Impossible III":"6.9",
   "Mission: Impossible – Protocole fantôme":"7.4","Mission: Impossible – Rogue Nation":"7.4","Mission: Impossible – Fallout":"7.7",
@@ -658,28 +658,28 @@ const UNIVERSES = [
     footer:'La saga se regarde presque dans l\'ordre de sortie, à une exception près : <i>Tokyo Drift</i> (2006) se déroule en réalité bien plus tard, après <i>Fast & Furious 6</i>, à cause de l\'arc de Han. Le spin-off <i>Hobbs & Shaw</i> se déroule en parallèle.',
     data:[
       {saga:"LES ORIGINES — Courses de rue", desc:"Los Angeles, Miami : l'asphalte et les quarts de mile.", items:[
-        {t:"Fast and Furious", s:"The Fast and the Furious (2001)", era:"2001", type:"film", key:true},
-        {t:"2 Fast 2 Furious", s:"Brian à Miami", era:"2003", type:"film"},
+        {t:"Fast and Furious 1", s:"The Fast and the Furious (2001)", era:"2001", type:"film", key:true},
+        {t:"Fast and Furious 2", s:"2 Fast 2 Furious (2003) · Brian à Miami", era:"2003", type:"film"},
       ]},
       {saga:"LA FAMILLE TORETTO — Les braquages", desc:"Dom, Brian et l'équipe passent au grand banditisme.", items:[
-        {t:"Fast & Furious", s:"réunion de l'équipe d'origine", era:"2009", type:"film", key:true},
-        {t:"Fast Five", s:"le braquage de Rio — virage action", era:"2011", type:"film", key:true},
-        {t:"Fast & Furious 6", s:"face à Owen Shaw", era:"2013", type:"film", key:true},
+        {t:"Fast and Furious 4", s:"Fast & Furious (2009) · réunion de l'équipe d'origine", era:"2009", type:"film", key:true},
+        {t:"Fast and Furious 5", s:"Fast Five (2011) · le braquage de Rio", era:"2011", type:"film", key:true},
+        {t:"Fast and Furious 6", s:"face à Owen Shaw (2013)", era:"2013", type:"film", key:true},
       ]},
       {saga:"L'ARC DE HAN — Tokyo & au-delà", desc:"Tokyo Drift se replace ici dans la chronologie interne.", items:[
-        {t:"Fast & Furious: Tokyo Drift", s:"se déroule après Fast 6 (arc de Han)", era:"après 2013", type:"film"},
-        {t:"Furious 7", s:"l'adieu à Brian", era:"2015", type:"film", key:true},
+        {t:"Fast and Furious 3", s:"Tokyo Drift (2006) · se déroule après le 6 (arc de Han)", era:"après 2013", type:"film"},
+        {t:"Fast and Furious 7", s:"Furious 7 (2015) · l'adieu à Brian", era:"2015", type:"film", key:true},
       ]},
       {saga:"LA SAGA MONDIALE", desc:"Menaces planétaires et cyberterrorisme.", items:[
-        {t:"Fast & Furious 8", s:"The Fate of the Furious", era:"2017", type:"film"},
-        {t:"Fast & Furious 9", era:"2021", type:"film"},
-        {t:"Fast X", s:"l'arrivée de Dante Reyes", era:"2023", type:"film", key:true},
+        {t:"Fast and Furious 8", s:"The Fate of the Furious (2017)", era:"2017", type:"film"},
+        {t:"Fast and Furious 9", s:"F9 (2021)", era:"2021", type:"film"},
+        {t:"Fast and Furious 10", s:"Fast X (2023) · l'arrivée de Dante Reyes", era:"2023", type:"film", key:true},
       ]},
       {saga:"SPIN-OFF", desc:"Une aventure parallèle, hors de la saga principale.", items:[
-        {t:"Hobbs & Shaw", s:"Luke Hobbs & Deckard Shaw", era:"2019", type:"film"},
+        {t:"Hobbs & Shaw", s:"Luke Hobbs & Deckard Shaw (2019)", era:"2019", type:"film"},
       ]},
       {saga:"À VENIR — Au cinéma", desc:"La conclusion de la saga.", items:[
-        {t:"Fast Forever", s:"le film final · au cinéma en mars 2028", era:"2028", type:"film", key:true},
+        {t:"Fast and Furious 11", s:"Fast Forever · le film final (mars 2028)", era:"2028", type:"film", key:true},
       ]},
     ],
   },
