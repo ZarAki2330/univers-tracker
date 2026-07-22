@@ -2,7 +2,7 @@
 
 Liste des fonctionnalités à faire et des améliorations.
 
-**Progression : 28 / 35 — 80 %**
+**Progression : 29 / 36 — 81 %**
 
 `███████████████░░░░░`
 
@@ -10,9 +10,9 @@ Liste des fonctionnalités à faire et des améliorations.
 
 _Estimations approximatives, en heures de travail équivalent développeur (pas le temps réel de nos échanges). À réévaluer à chaque mise à jour de la feuille de route._
 
-- **Réalisé** (28 tâches) : **~13,5 h** — l'essentiel : les neuf frises chronologiques (Marvel, Star Wars, Le Seigneur des Anneaux, MonsterVerse, Jurassic Park, James Bond, Wizarding World, DC et Conjuring, films + séries), leur hub unique à onglets thémé, la sauvegarde d'avancement, les logos, les polices, le dépôt git et sa mise en ligne sur GitHub.
-- **Restant** (7 tâches) : **~5,5 h** (hors la tâche récurrente « ajouter un nouvel univers », au temps variable).
-- **Total projet** : **~15 h**.
+- **Réalisé** (29 tâches) : **~15,5 h** — l'essentiel : les neuf frises chronologiques (Marvel, Star Wars, Le Seigneur des Anneaux, MonsterVerse, Jurassic Park, James Bond, Wizarding World, DC et Conjuring, films + séries), leur hub unique à onglets thémé, la sauvegarde d'avancement, les logos, les polices, le dépôt git et sa mise en ligne sur GitHub.
+- **Restant** (7 tâches) : **~6,5 h** (hors la tâche récurrente « ajouter un nouvel univers », au temps variable).
+- **Total projet** : **~22 h**.
 
 Détail des tâches restantes :
 
@@ -24,7 +24,7 @@ Détail des tâches restantes :
 | Ajouter un nouvel univers (récurrent) | variable |
 | Export / import de l'avancement | ~1 h |
 | Liens « où regarder » par titre | ~1,5 h |
-| Séparer le code en fichiers (HTML / CSS / JS) + optimiser | ~2 h |
+| Refonte de l'interface (navbar, filtres…) | ~3 h |
 
 ## Bugs à corriger
 
@@ -38,13 +38,13 @@ _Aucun bug en attente. 🎉_
 
 - [ ] **Intégrer les logos et les polices en local** — pour un rendu 100 % fidèle et hors ligne, embarquer les vrais logos (data URI dans le HTML) et les polices Anton / Orbitron (fichiers `.woff2` en local) au lieu de dépendre d'internet. Nécessite de récupérer les fichiers officiels.
 - [ ] **Vérifier l'affichage sur mobile / petits écrans** — tester la frise, les onglets, la barre de filtres et les cartes sur un écran étroit ; ajuster le responsive si besoin (retours à la ligne des badges, taille des logos, barre collante).
+- [ ] **Refonte de l'interface du site** — repenser l'ergonomie et le design : une vraie barre de navigation (navbar), une meilleure présentation des filtres, une mise en page plus soignée pour les onglets et la frise.
 
 ## Nouvelles fonctionnalités
 
 - [ ] **Ajouter un nouvel univers** _(tâche récurrente)_ — enrichir régulièrement le tracker avec de nouvelles sagas (Alien, Mission: Impossible, La Planète des singes, Le Trône de Fer…). Une entrée dans le tableau `UNIVERSES` (nom, couleur, URL du logo, sagas/films, date du prochain film) suffit : l'onglet, le thème et le compte à rebours apparaissent automatiquement. _Déjà ajoutés : Marvel, Star Wars, Le Seigneur des Anneaux, MonsterVerse, Jurassic Park, James Bond, Wizarding World, DC, Conjuring._
 - [ ] **Export / import de l'avancement** — bouton pour sauvegarder sa progression dans un fichier `.json` et la recharger. Utile car le stockage local est lié à un seul navigateur : sans ça, on perd son avancement en changeant d'appareil ou de navigateur.
 - [ ] **Liens « où regarder » par titre** — ajouter, sur chaque film/série, un lien vers la plateforme de streaming (Disney+…) pour lancer le visionnage directement depuis la frise.
-- [ ] **Séparer le code en fichiers + optimiser** — sortir le CSS et le JavaScript du `univers-tracker.html` dans des fichiers dédiés (`styles.css`, `app.js`, `data.js`) pour un projet plus propre et maintenable, et nettoyer/optimiser le code au passage.
 
 ## En attente
 
@@ -80,3 +80,4 @@ _(rien en attente)_
 - [x] **Ajout d'un 9ᵉ univers : Conjuring** — l'univers des Warren en ordre chronologique (par année où se déroulent les films : La Nonne 1952 → … → Les Derniers Rites 1986), thème horreur noir & rouge sang et police serif ancienne (IM Fell English) d'après la charte des films. Statut « dernier film sorti » (série HBO Max en développement, non datée).
 - [x] **Ajout des Spider-Man (hors MCU) à l'onglet Marvel** — la trilogie de Sam Raimi (2002-2007), The Amazing Spider-Man (2012-2014) et le Spider-Verse animé (New Generation, Across, Beyond), en sections bonus (Marvel passe à 66 titres).
 - [x] **Bouton « Tout cocher / Tout décocher » par saga** — chaque section a un bouton pour marquer (ou démarquer) tous ses titres d'un coup ; le libellé bascule selon l'état et la progression se met à jour.
+- [x] **Séparation du code en fichiers + optimisation** — le `univers-tracker.html` est allégé en une simple structure qui charge trois fichiers dédiés : `styles.css` (le style), `data.js` (les univers, films et logos) et `app.js` (la logique). CSS mort retiré et README mis à jour (structure du projet, ajout d'un univers via `data.js`).

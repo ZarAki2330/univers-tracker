@@ -1,0 +1,185 @@
+/* ============================================================
+   Univers Tracker — Feuille de styles
+   Thèmes par univers (variables --a1/--a2…), onglets, frise,
+   cartes, badges, barre de progression et responsive.
+   ============================================================ */
+  :root{
+    --bg:#08090e; --bg2:#0f1219; --card:#151925; --card-done:#12241c;
+    --line:#242a3a; --txt:#e8eaf0; --muted:#868da0; --green:#37c871;
+  }
+  body[data-theme="marvel"]{
+    --a1:#e23636; --a2:#f0b429; --hot:#f0b429; --danger:#ff6b6b;
+    --serie:#9aa4ff; --anime:#c6a0f0; --special:#c6a0f0;
+    --onA1:#fff; --glow:#1a1f2e; --stars:0;
+    --font-display:'Anton','Arial Narrow',sans-serif; --display-ls:1px;
+  }
+  body[data-theme="starwars"]{
+    --a1:#FFE81F; --a2:#4bd5ff; --hot:#FFE81F; --danger:#ff7a7a;
+    --serie:#4bd5ff; --anime:#c6a0f0; --special:#c6a0f0;
+    --onA1:#141414; --glow:#0e1526; --stars:.5;
+    --font-display:'Orbitron','Segoe UI',sans-serif; --display-ls:1px;
+  }
+  body[data-theme="lotr"]{
+    --a1:#d4af37; --a2:#7fae5a; --hot:#e0b84a; --danger:#e0754a;
+    --serie:#79c0ff; --anime:#c6a0f0; --special:#c6a0f0;
+    --onA1:#1a1508; --glow:#141a10; --stars:0;
+    --font-display:'Cinzel','Times New Roman',serif; --display-ls:1.5px;
+  }
+  body[data-theme="monsterverse"]{
+    --a1:#34c9e6; --a2:#ff7a3c; --hot:#ff9a3c; --danger:#ff6b6b;
+    --serie:#79c0ff; --anime:#c6a0f0; --special:#c6a0f0;
+    --onA1:#06171d; --glow:#0a1a20; --stars:0;
+    --font-display:'Teko','Arial Narrow',sans-serif; --display-ls:1px;
+  }
+  body[data-theme="jurassic"]{
+    --a1:#d99a2b; --a2:#c62d20; --hot:#e0a636; --danger:#e8543a;
+    --serie:#79c0ff; --anime:#c6a0f0; --special:#c6a0f0;
+    --onA1:#1c1204; --glow:#16100a; --stars:0;
+    --font-display:'Bungee','Arial Black',sans-serif; --display-ls:.5px;
+  }
+  body[data-theme="jamesbond"]{
+    --a1:#cdd2da; --a2:#c23a2c; --hot:#dbe0e7; --danger:#e0604a;
+    --serie:#79c0ff; --anime:#c6a0f0; --special:#c6a0f0;
+    --onA1:#14161a; --glow:#0f1115; --stars:0;
+    --font-display:'Playfair Display','Georgia',serif; --display-ls:.5px;
+  }
+  body[data-theme="harrypotter"]{
+    --a1:#d9b64a; --a2:#b8bec8; --hot:#e0bd52; --danger:#d95c5c;
+    --serie:#79c0ff; --anime:#c6a0f0; --special:#c6a0f0;
+    --onA1:#1a1508; --glow:#14110a; --stars:0;
+    --font-display:'Cormorant Garamond','Georgia',serif; --display-ls:1px;
+  }
+  body[data-theme="dc"]{
+    --a1:#2b82e6; --a2:#7ec8ff; --hot:#5aa8f5; --danger:#e0604a;
+    --serie:#8fb3ff; --anime:#c6a0f0; --special:#c6a0f0;
+    --onA1:#ffffff; --glow:#0a1420; --stars:0;
+    --font-display:'Archivo Black','Arial Black',sans-serif; --display-ls:.5px;
+  }
+  body[data-theme="conjuring"]{
+    --a1:#9e2f2f; --a2:#cbb9a0; --hot:#b0483f; --danger:#c85a4a;
+    --serie:#a9b4c0; --anime:#c6a0f0; --special:#c6a0f0;
+    --onA1:#ffffff; --glow:#160b0b; --stars:0;
+    --font-display:'IM Fell English','Georgia',serif; --display-ls:1px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Segoe UI',system-ui,-apple-system,sans-serif;color:var(--txt);
+    line-height:1.5;padding-bottom:60px;
+    background:radial-gradient(1100px 550px at 50% -180px,var(--glow) 0%,var(--bg) 60%),var(--bg);
+    transition:background .4s ease;
+  }
+  body::before{
+    content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:var(--stars);transition:opacity .4s;
+    background-image:
+      radial-gradient(1px 1px at 20% 30%,#fff,transparent),
+      radial-gradient(1px 1px at 70% 20%,#fff,transparent),
+      radial-gradient(1px 1px at 40% 70%,#cfe,transparent),
+      radial-gradient(1px 1px at 85% 60%,#fff,transparent),
+      radial-gradient(1px 1px at 12% 85%,#fff,transparent),
+      radial-gradient(1px 1px at 60% 90%,#fff,transparent),
+      radial-gradient(1px 1px at 90% 35%,#dde,transparent);
+  }
+  .wrap{max-width:900px;margin:0 auto;padding:0 18px}
+
+  /* Tabs */
+  .tabbar{padding:26px 18px 0}
+  .tabs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+  .tab{display:inline-flex;align-items:center;justify-content:center;gap:8px;line-height:1;background:var(--card);border:1px solid var(--line);color:var(--muted);padding:11px 20px;border-radius:11px;cursor:pointer;font-family:var(--font-display);font-weight:700;font-size:15.5px;letter-spacing:.5px;text-transform:uppercase;transition:.15s}
+  .tab.active .dot{background:var(--onA1)!important}
+  .tab:hover{border-color:#41506e;color:var(--txt)}
+  .tab.active{background:var(--a1);border-color:var(--a1);color:var(--onA1)}
+  .tab .dot{width:9px;height:9px;border-radius:50%;flex-shrink:0}
+  .tab.soon{opacity:.55;cursor:default;font-weight:600}
+  .tab.soon:hover{border-color:var(--line);color:var(--muted)}
+
+  header{text-align:center;padding:26px 18px 22px}
+  .logo{width:min(360px,74vw);margin:0 auto 20px;line-height:0}
+  .logo svg,.logo-img{width:100%;height:auto;display:block}
+  .logo-img{min-height:60px}
+  body[data-theme="marvel"] .logo svg,body[data-theme="marvel"] .logo-img{filter:drop-shadow(0 10px 30px rgba(236,29,36,.35))}
+  body[data-theme="starwars"] .logo svg{filter:drop-shadow(0 0 14px rgba(255,232,31,.45))}
+  body[data-theme="starwars"] .logo-img{filter:drop-shadow(0 0 12px rgba(255,232,31,.4))}
+  body[data-theme="lotr"] .logo svg{filter:drop-shadow(0 4px 18px rgba(212,175,55,.4))}
+  /* le logo LOTR (PNG) a un fond noir : mix-blend-mode screen le fait disparaître sur le fond sombre */
+  body[data-theme="lotr"] .logo-img{mix-blend-mode:screen}
+  body[data-theme="starwars"] .logo{width:min(580px,92vw)}
+  body[data-theme="lotr"] .logo{width:min(500px,90vw)}
+  body[data-theme="monsterverse"] .logo{width:min(560px,92vw)}
+  body[data-theme="monsterverse"] .logo svg,body[data-theme="monsterverse"] .logo-img{filter:drop-shadow(0 0 16px rgba(52,201,230,.4))}
+  body[data-theme="jurassic"] .logo{width:min(440px,86vw)}
+  body[data-theme="jurassic"] .logo svg,body[data-theme="jurassic"] .logo-img{filter:drop-shadow(0 4px 18px rgba(224,165,58,.4))}
+  body[data-theme="jamesbond"] .logo{width:min(420px,82vw)}
+  body[data-theme="jamesbond"] .logo svg{filter:drop-shadow(0 4px 18px rgba(219,224,231,.25))}
+  /* logo 007 monochrome forcé en blanc pour ressortir sur le fond sombre */
+  body[data-theme="jamesbond"] .logo-img{filter:brightness(0) invert(1) drop-shadow(0 2px 12px rgba(0,0,0,.55))}
+  body[data-theme="harrypotter"] .logo{width:min(440px,86vw)}
+  body[data-theme="harrypotter"] .logo svg{filter:drop-shadow(0 4px 18px rgba(217,182,74,.3))}
+  /* logo Wizarding World doré (fond noir éventuel) : mix-blend-mode screen le fait ressortir */
+  body[data-theme="harrypotter"] .logo-img{mix-blend-mode:screen}
+  body[data-theme="dc"] .logo{width:min(340px,74vw)}
+  body[data-theme="dc"] .logo svg{filter:drop-shadow(0 0 16px rgba(43,130,230,.4))}
+  body[data-theme="dc"] .logo-img{filter:drop-shadow(0 2px 14px rgba(0,0,0,.55))}
+  body[data-theme="conjuring"] .logo{width:min(620px,94vw)}
+  body[data-theme="conjuring"] .logo svg{filter:drop-shadow(0 0 22px rgba(158,47,47,.5))}
+  /* logo Conjuring : screen enlève le fond noir, et on recadre le vide vertical de l'image */
+  body[data-theme="conjuring"] .logo-img{mix-blend-mode:screen;aspect-ratio:2.6/1;object-fit:cover;object-position:center 42%}
+  /* titre + barre de progression en or (le dégradé vert par défaut jurait avec le thème LOTR) */
+  body[data-theme="lotr"] header h1{background:linear-gradient(90deg,#f4dd94,#c9a227);-webkit-background-clip:text;background-clip:text}
+  body[data-theme="lotr"] .bar>i{background:linear-gradient(90deg,#c9a227,#f4dd94)}
+  body[data-theme="lotr"] .stat b.b{color:var(--hot)}
+  header h1{font-family:var(--font-display);font-size:clamp(26px,5.5vw,42px);font-weight:900;letter-spacing:var(--display-ls);text-transform:uppercase;
+    background:linear-gradient(90deg,var(--a1),var(--a2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  header p{color:var(--muted);margin-top:8px;font-size:15px}
+  header p b{color:var(--hot)}
+
+  .dash{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 86%,transparent);
+    backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:14px 0;margin-bottom:10px}
+  .dash-inner{display:flex;align-items:center;gap:18px;flex-wrap:wrap;justify-content:space-between}
+  .stats{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+  .stat{display:flex;flex-direction:column;line-height:1.1}
+  .stat b{font-family:var(--font-display);font-size:24px;font-weight:800;letter-spacing:.5px}
+  .stat span{font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(--muted)}
+  .stat b.g{color:var(--green)} .stat b.b{color:var(--a2)} .stat b.y{color:var(--hot)}
+  .bar{flex:1;min-width:180px;height:10px;background:#1a1f2e;border-radius:20px;overflow:hidden}
+  .bar>i{display:block;height:100%;width:0;border-radius:20px;background:linear-gradient(90deg,var(--a1),var(--a2));transition:width .5s ease}
+  .countdown{font-size:12px;color:var(--muted);text-align:right}
+  .countdown b{color:var(--hot);font-size:16px}
+  .controls{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+  button.ctrl{display:inline-flex;align-items:center;justify-content:center;line-height:1;background:transparent;border:1px solid var(--line);color:var(--txt);padding:8px 13px;border-radius:8px;cursor:pointer;font-size:12.5px;transition:.15s}
+  button.ctrl:hover{border-color:var(--a1);color:var(--a1)}
+  button.ctrl.active{background:var(--a1);border-color:var(--a1);color:var(--onA1)}
+
+  .saga{margin:36px 0 10px;padding:0 4px}
+  .saga h2{font-family:var(--font-display);font-size:16px;letter-spacing:2.5px;text-transform:uppercase;color:var(--hot);font-weight:700}
+  .saga p{color:var(--muted);font-size:13px;margin-top:2px}
+  .saga-head{display:flex;align-items:center;justify-content:space-between;gap:8px 14px;flex-wrap:wrap}
+  .sagabtn{flex-shrink:0;background:transparent;border:1px solid var(--line);color:var(--muted);padding:4px 11px;border-radius:7px;cursor:pointer;font-family:'Segoe UI',system-ui,sans-serif;font-size:11.5px;font-weight:600;letter-spacing:.3px;text-transform:none;transition:.15s;white-space:nowrap}
+  .sagabtn:hover{border-color:var(--a1);color:var(--a1)}
+  .sagabtn.on{border-color:var(--green);color:var(--green)}
+
+  .timeline{position:relative;padding-left:34px}
+  .timeline::before{content:"";position:absolute;left:11px;top:6px;bottom:6px;width:2px;background:linear-gradient(180deg,var(--a1),var(--line))}
+  .item{position:relative;margin:12px 0}
+  .item::before{content:"";position:absolute;left:-28px;top:24px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--a1);transition:.2s;z-index:2}
+  .item.done::before{background:var(--green);border-color:var(--green);box-shadow:0 0 0 4px rgba(55,200,113,.15)}
+  .card{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 16px;cursor:pointer;transition:.18s;user-select:none}
+  .card:hover{transform:translateX(3px);border-color:#43506e}
+  .item.done .card{background:var(--card-done);border-color:#204b40}
+  .era{flex-shrink:0;font-family:var(--font-display);font-size:12px;font-weight:700;letter-spacing:.5px;color:var(--hot);background:color-mix(in srgb,var(--hot) 11%,transparent);border:1px solid color-mix(in srgb,var(--hot) 28%,transparent);padding:5px 8px;border-radius:6px;min-width:82px;text-align:center}
+  .item.done .era{color:var(--green);background:rgba(55,200,113,.1);border-color:rgba(55,200,113,.3)}
+  .info{flex:1;min-width:0}
+  .titlerow{display:flex;align-items:center;flex-wrap:wrap;gap:5px 8px}
+  .tt{font-weight:600;font-size:15.5px}
+  .info .sub{font-size:12.5px;color:var(--muted);margin-top:2px}
+  .badge{flex:0 0 auto;align-self:center;height:18px;display:inline-flex;align-items:center;font-size:10px;font-weight:700;letter-spacing:.5px;padding:0 7px;border-radius:5px;line-height:1;white-space:nowrap;
+    color:var(--bc);background:color-mix(in srgb,var(--bc) 15%,transparent);border:1px solid color-mix(in srgb,var(--bc) 38%,transparent)}
+  .badge.core{--bc:var(--hot)} .badge.doom{--bc:var(--hot)}
+  .badge.serie{--bc:var(--serie)} .badge.anime{--bc:var(--anime)} .badge.special{--bc:var(--special)}
+  .check{flex-shrink:0;width:26px;height:26px;border-radius:50%;border:2px solid var(--muted);display:flex;align-items:center;justify-content:center;font-size:15px;color:transparent;transition:.18s}
+  .item.done .check{background:var(--green);border-color:var(--green);color:#062}
+  .item.done .tt{color:var(--muted);text-decoration:line-through;text-decoration-color:rgba(134,141,160,.55)}
+  .note{background:var(--bg2);border:1px solid var(--line);border-left:3px solid var(--hot);border-radius:10px;padding:14px 16px;margin:22px 0;font-size:13.5px;color:#cfd3de}
+  .note b{color:var(--hot)}
+  footer{text-align:center;color:var(--muted);font-size:12px;margin-top:40px}
+  @media(max-width:560px){.era{min-width:60px;font-size:10px}.card{padding:11px 12px;gap:10px}.countdown{display:none}}
