@@ -37,6 +37,42 @@ tabsEl.appendChild(soon);
 /* amener l'onglet actif dans le champ de vision de la navbar au chargement */
 try{ const at=tabsEl.querySelector('.tab.active'); if(at) at.scrollIntoView({inline:'center',block:'nearest'}); }catch(e){}
 
+/* ============ CATÉGORIES ============ */
+const catsEl=document.getElementById('cats');
+let activeCat=localStorage_get('tracker_cat')||'all';
+if(typeof CATEGORIES==='undefined' || !CATEGORIES.some(c=>c.id===activeCat)) activeCat='all';
+function uniInCat(uid,catId){ if(catId==='all') return true; const c=CATEGORIES.find(x=>x.id===catId); return !!(c&&c.ids&&c.ids.indexOf(uid)>=0); }
+function applyCategory(){
+  document.querySelectorAll('#cats .cat-chip').forEach(ch=>ch.classList.toggle('active',ch.dataset.cat===activeCat));
+  document.querySelectorAll('#tabs .tab').forEach(t=>{
+    if(t.classList.contains('soon')){ t.style.display=activeCat==='all'?'':'none'; return; }
+    t.style.display=uniInCat(t.dataset.uid,activeCat)?'':'none';
+  });
+  syncDashTop();
+}
+function selectCategory(catId){
+  activeCat=catId; localStorage_set('tracker_cat',catId);
+  applyCategory();
+  if(catId!=='all' && !uniInCat(activeId,catId)){
+    const c=CATEGORIES.find(x=>x.id===catId);
+    if(c&&c.ids&&c.ids.length) selectUniverse(c.ids[0]);
+  }
+}
+/* garde l'univers actif visible au chargement */
+if(activeCat!=='all' && !uniInCat(activeId,activeCat)) activeCat='all';
+if(typeof CATEGORIES!=='undefined' && catsEl){
+  CATEGORIES.forEach(c=>{
+    const ch=document.createElement('button');
+    ch.className='cat-chip'+(c.id===activeCat?' active':'');
+    ch.dataset.cat=c.id; ch.textContent=c.name;
+    ch.addEventListener('click',()=>selectCategory(c.id));
+    catsEl.appendChild(ch);
+  });
+  applyCategory();
+}
+/* année du copyright (footer) */
+try{ const yEl=document.getElementById('year'); if(yEl) yEl.textContent=new Date().getFullYear(); }catch(e){}
+
 /* ============ RENDER ============ */
 const app=document.getElementById('app');
 const controls=document.getElementById('controls');

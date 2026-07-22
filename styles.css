@@ -113,7 +113,7 @@ body[data-theme="dune"]{
 body[data-theme="indiana"]{
   --a1:#d9a02e; --a2:#a5402a; --hot:#e6bb46; --danger:#e0604a;
   --serie:#79c0ff; --anime:#c6a0f0; --special:#c6a0f0;
-  --onA1:#1a1206; --font-display:'Rye','Georgia',serif; --display-ls:.5px;
+  --onA1:#1a1206; --font-display:'Bevan','Georgia',serif; --display-ls:.5px;
 }
 body[data-theme="hungergames"]{
   --a1:#d4af37; --a2:#d4762a; --hot:#e6c24a; --danger:#e0604a;
@@ -186,6 +186,19 @@ body{
 .brand .mark .play{fill:var(--accent-text)}
 .brand .mark .planet{fill:var(--a2)}
 
+/* Catégories : rangée de filtres (à côté de la marque) */
+.nav-cats{display:flex;align-items:center;gap:6px;flex:1;min-width:0;overflow-x:auto;overflow-y:hidden;padding:4px 2px;
+  scrollbar-width:thin;scrollbar-color:var(--line) transparent;-webkit-overflow-scrolling:touch}
+.nav-cats::-webkit-scrollbar{height:6px}
+.nav-cats::-webkit-scrollbar-thumb{background:var(--line);border-radius:20px}
+.cat-chip{flex-shrink:0;background:transparent;border:1px solid var(--line);color:var(--muted);padding:6px 12px;border-radius:8px;
+  cursor:pointer;font-size:12px;font-weight:700;letter-spacing:.3px;transition:.15s;white-space:nowrap}
+.cat-chip:hover{color:var(--txt);border-color:var(--accent-line)}
+.cat-chip.active{background:var(--a1);border-color:var(--a1);color:var(--onA1)}
+
+/* Deuxième rangée : les univers (filtrés par catégorie) */
+.nav-unis{max-width:1140px;margin:0 auto;padding:0 22px;border-top:1px solid var(--line)}
+
 /* Onglets d'univers : rangée horizontale défilable */
 .uni-nav{
   display:flex;align-items:center;gap:6px;flex:1;min-width:0;
@@ -228,7 +241,7 @@ body{
 .uni-nav .tab[data-uid="apes"]{font-family:'Fjalla One','Arial Narrow',sans-serif;font-size:13px}
 .uni-nav .tab[data-uid="transformers"]{font-family:'Chakra Petch','Arial Narrow',sans-serif;font-weight:700;font-size:12px}
 .uni-nav .tab[data-uid="dune"]{font-family:'Julius Sans One','Georgia',sans-serif;letter-spacing:2px;font-size:12px}
-.uni-nav .tab[data-uid="indiana"]{font-family:'Rye','Georgia',serif;font-size:12px;letter-spacing:0}
+.uni-nav .tab[data-uid="indiana"]{font-family:'Bevan','Georgia',serif;font-size:11px;letter-spacing:0}
 .uni-nav .tab[data-uid="hungergames"]{font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-weight:700;font-size:13.5px}
 .uni-nav .tab[data-uid="twilight"]{font-family:'Spectral','Georgia',serif;font-weight:700;font-size:13.5px}
 .uni-nav .tab[data-uid="saw"]{font-family:'Nosifer','Georgia',cursive;font-size:10px;letter-spacing:0}
@@ -384,12 +397,17 @@ button.ctrl[style*="margin-left"]:hover{border-color:var(--danger);color:var(--d
 .io-btn{background:transparent;border:1px solid var(--line);color:var(--txt);padding:8px 14px;border-radius:8px;cursor:pointer;font-size:12.5px;font-weight:600;transition:.15s}
 .io-btn:hover{border-color:var(--accent-line);color:var(--accent-text);background:color-mix(in srgb,var(--a1) 10%,transparent)}
 footer{text-align:center;color:var(--muted);font-size:12px;margin-top:40px}
+.site-footer{border-top:1px solid var(--line);margin-top:50px;padding:24px 0;background:var(--bg2)}
+.site-footer .wrap{display:flex;flex-direction:column;gap:6px;align-items:center;text-align:center}
+.sf-brand{font-weight:800;color:var(--accent-text);font-size:14px}
+.sf-copy{color:var(--muted);font-size:12px;max-width:660px;line-height:1.55}
 
 /* ---------- Responsive ---------- */
 @media(max-width:820px){
   .nav-inner{flex-wrap:wrap;gap:10px;padding:9px 16px}
   .brand{order:1}
-  .uni-nav{order:2;flex:1 1 100%}
+  .nav-cats{order:2;flex:1 1 100%}
+  .nav-unis{padding:0 16px}
   .wrap{padding:0 16px}
 }
 @media(max-width:560px){.era{min-width:60px;font-size:10px}.card{padding:11px 12px;gap:10px}.countdown{display:none}.brand span:not(.b-logo){font-size:14px}}

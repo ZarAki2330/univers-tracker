@@ -133,8 +133,8 @@ const FALLBACK_LOGOS = {
   </svg>`,
   indiana:`<svg viewBox="0 0 1000 300" role="img" xmlns="http://www.w3.org/2000/svg" class="fbsvg">
     <defs><linearGradient id="ijgrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e0bd6e"/><stop offset="1" stop-color="#9c6b25"/></linearGradient></defs>
-    <text x="500" y="150" text-anchor="middle" fill="url(#ijgrad)" textLength="820" lengthAdjust="spacingAndGlyphs" font-family="'Rye','Georgia',serif" font-size="140">INDIANA</text>
-    <text x="500" y="272" text-anchor="middle" fill="url(#ijgrad)" textLength="540" lengthAdjust="spacingAndGlyphs" font-family="'Rye','Georgia',serif" font-size="140">JONES</text>
+    <text x="500" y="150" text-anchor="middle" fill="url(#ijgrad)" textLength="820" lengthAdjust="spacingAndGlyphs" font-family="'Bevan','Georgia',serif" font-size="128">INDIANA</text>
+    <text x="500" y="272" text-anchor="middle" fill="url(#ijgrad)" textLength="500" lengthAdjust="spacingAndGlyphs" font-family="'Bevan','Georgia',serif" font-size="128">JONES</text>
   </svg>`,
   hungergames:`<svg viewBox="0 0 1000 300" role="img" xmlns="http://www.w3.org/2000/svg" class="fbsvg">
     <defs><linearGradient id="hggrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0d472"/><stop offset="1" stop-color="#c9962a"/></linearGradient></defs>
@@ -304,6 +304,18 @@ const RATINGS = {
   /* Taxi */
   "Taxi":"6.8","Taxi 2":"6.3","Taxi 3":"5.5","Taxi 4":"4.7","Taxi 5":"4.6",
 };
+
+/* ============ CATÉGORIES ============ */
+/* Regroupe les univers par genre pour filtrer la navbar. « all » = tout afficher. */
+const CATEGORIES = [
+  {id:"all", name:"Tous"},
+  {id:"heros", name:"Super-héros", ids:["marvel","dc"]},
+  {id:"scifi", name:"Science-fiction", ids:["starwars","startrek","matrix","terminator","alien","dune","apes","transformers"]},
+  {id:"aventure", name:"Fantastique & Aventure", ids:["lotr","harrypotter","pirates","indiana","jurassic","monsterverse","hungergames","twilight"]},
+  {id:"action", name:"Action", ids:["jamesbond","mission","fastfurious","rocky","taxi"]},
+  {id:"horreur", name:"Horreur", ids:["conjuring","scream","saw"]},
+  {id:"comedie", name:"Comédie", ids:["americanpie","asterix"]},
+];
 
 /* ============ UNIVERSES ============ */
 const UNIVERSES = [
