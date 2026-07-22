@@ -34,6 +34,8 @@ soon.className='tab soon';
 soon.title="D'autres univers arriveront ici";
 soon.innerHTML=`<span class="dot" style="background:#5a6072"></span>＋ Bientôt`;
 tabsEl.appendChild(soon);
+/* amener l'onglet actif dans le champ de vision de la navbar au chargement */
+try{ const at=tabsEl.querySelector('.tab.active'); if(at) at.scrollIntoView({inline:'center',block:'nearest'}); }catch(e){}
 
 /* ============ RENDER ============ */
 const app=document.getElementById('app');
@@ -43,7 +45,11 @@ let items=[]; // current DOM items
 function selectUniverse(uid){
   activeId=uid; activeFilter="all";
   localStorage_set('tracker_active',uid);
-  document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active',t.dataset.uid===uid));
+  document.querySelectorAll('.tab').forEach(t=>{
+    const on=t.dataset.uid===uid;
+    t.classList.toggle('active',on);
+    if(on) try{ t.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'}); }catch(e){}
+  });
   render();
 }
 
@@ -89,9 +95,10 @@ function render(){
         <div class="card">
           <div class="era">${it.era}</div>
           <div class="info">
-            <div class="titlerow"><span class="tt">${it.t}</span>${badgeHTML}</div>
+            <div class="titlerow"><span class="tt">${it.t}</span>${badgeHTML}<span class="rating" style="display:none"></span></div>
             ${it.s?`<div class="sub">${it.s}</div>`:''}
           </div>
+          <a class="watch" href="https://www.justwatch.com/fr/recherche?q=${encodeURIComponent(it.t)}" target="_blank" rel="noopener" title="Où regarder ce titre ?" aria-label="Où regarder ce titre">▶</a>
           <div class="check">✔</div>
         </div>`;
       el.querySelector('.card').addEventListener('click',()=>{
@@ -101,6 +108,9 @@ function render(){
         if(now) st[id]=1; else delete st[id];
         saveStore(U.id,st); updateStats(); sagaRefreshers.forEach(f=>f());
       });
+      const wl=el.querySelector('.watch'); if(wl) wl.addEventListener('click',e=>e.stopPropagation());
+      const rv=(typeof RATINGS!=='undefined') ? (RATINGS[it.t+'|'+it.era]||RATINGS[it.t]) : null;
+      if(rv){ const rs=el.querySelector('.rating'); rs.textContent='★ '+rv; rs.style.display=''; }
       tl.appendChild(el);
     });
     app.appendChild(tl);
@@ -129,7 +139,17 @@ function render(){
   updateStats();
   applyFilter("all");
   tickCountdown();
+  syncDashTop();
 }
+
+/* Le tableau de bord se cale pile sous la navbar (dont la hauteur
+   varie selon la police de l'univers actif et la largeur d'écran) */
+function syncDashTop(){
+  const nav=document.querySelector('.navbar'), dash=document.querySelector('.dash');
+  if(nav&&dash) dash.style.top=nav.offsetHeight+'px';
+}
+window.addEventListener('resize',syncDashTop);
+if(document.fonts&&document.fonts.ready){ document.fonts.ready.then(syncDashTop); }
 
 function buildControls(U,typesPresent){
   controls.innerHTML="";

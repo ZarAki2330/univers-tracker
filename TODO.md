@@ -2,17 +2,17 @@
 
 Liste des fonctionnalités à faire et des améliorations.
 
-**Progression : 29 / 36 — 81 %**
+**Progression : 53 / 58 — 91 %**
 
-`███████████████░░░░░`
+`██████████████████░░`
 
 ## Estimation du temps de travail
 
 _Estimations approximatives, en heures de travail équivalent développeur (pas le temps réel de nos échanges). À réévaluer à chaque mise à jour de la feuille de route._
 
-- **Réalisé** (29 tâches) : **~15,5 h** — l'essentiel : les neuf frises chronologiques (Marvel, Star Wars, Le Seigneur des Anneaux, MonsterVerse, Jurassic Park, James Bond, Wizarding World, DC et Conjuring, films + séries), leur hub unique à onglets thémé, la sauvegarde d'avancement, les logos, les polices, le dépôt git et sa mise en ligne sur GitHub.
-- **Restant** (7 tâches) : **~6,5 h** (hors la tâche récurrente « ajouter un nouvel univers », au temps variable).
-- **Total projet** : **~22 h**.
+- **Réalisé** (53 tâches) : **~35 h** — l'essentiel : les vingt-huit frises chronologiques (Marvel, Star Wars, Le Seigneur des Anneaux, MonsterVerse, Jurassic Park, James Bond, Wizarding World, DC, Conjuring, Fast & Furious, Mission: Impossible, Alien / Predator, Scream, Rocky / Creed, Pirates des Caraïbes, Terminator, La Planète des Singes, Transformers, Dune, Indiana Jones, Hunger Games, Twilight, Saw, Matrix, Star Trek, American Pie, Astérix et Obélix et Taxi, films + séries), leur hub unique thémé, la refonte de l'interface (navbar horizontale), le logo + favicon du site, une police par univers dans la navbar, les notes des films et les liens « où regarder », la sauvegarde d'avancement, les logos, les polices, le dépôt git et sa mise en ligne sur GitHub.
+- **Restant** (5 tâches) : **~2 h** (hors la tâche récurrente « ajouter un nouvel univers », au temps variable).
+- **Total projet** : **~37 h**.
 
 Détail des tâches restantes :
 
@@ -23,8 +23,6 @@ Détail des tâches restantes :
 | Vérifier l'affichage sur mobile | ~1 h |
 | Ajouter un nouvel univers (récurrent) | variable |
 | Export / import de l'avancement | ~1 h |
-| Liens « où regarder » par titre | ~1,5 h |
-| Refonte de l'interface (navbar, filtres…) | ~3 h |
 
 ## Bugs à corriger
 
@@ -38,13 +36,11 @@ _Aucun bug en attente. 🎉_
 
 - [ ] **Intégrer les logos et les polices en local** — pour un rendu 100 % fidèle et hors ligne, embarquer les vrais logos (data URI dans le HTML) et les polices Anton / Orbitron (fichiers `.woff2` en local) au lieu de dépendre d'internet. Nécessite de récupérer les fichiers officiels.
 - [ ] **Vérifier l'affichage sur mobile / petits écrans** — tester la frise, les onglets, la barre de filtres et les cartes sur un écran étroit ; ajuster le responsive si besoin (retours à la ligne des badges, taille des logos, barre collante).
-- [ ] **Refonte de l'interface du site** — repenser l'ergonomie et le design : une vraie barre de navigation (navbar), une meilleure présentation des filtres, une mise en page plus soignée pour les onglets et la frise.
 
 ## Nouvelles fonctionnalités
 
-- [ ] **Ajouter un nouvel univers** _(tâche récurrente)_ — enrichir régulièrement le tracker avec de nouvelles sagas (Alien, Mission: Impossible, La Planète des singes, Le Trône de Fer…). Une entrée dans le tableau `UNIVERSES` (nom, couleur, URL du logo, sagas/films, date du prochain film) suffit : l'onglet, le thème et le compte à rebours apparaissent automatiquement. _Déjà ajoutés : Marvel, Star Wars, Le Seigneur des Anneaux, MonsterVerse, Jurassic Park, James Bond, Wizarding World, DC, Conjuring._
+- [ ] **Ajouter un nouvel univers** _(tâche récurrente)_ — enrichir régulièrement le tracker avec de nouvelles sagas (Alien, Mission: Impossible, La Planète des singes, Le Trône de Fer…). Une entrée dans le tableau `UNIVERSES` (nom, couleur, URL du logo, sagas/films, date du prochain film) suffit : l'onglet, le thème et le compte à rebours apparaissent automatiquement. _Déjà ajoutés : Marvel, Star Wars, Le Seigneur des Anneaux, MonsterVerse, Jurassic Park, James Bond, Wizarding World, DC, Conjuring, Fast & Furious, Mission: Impossible, Alien / Predator, Scream, Rocky / Creed, Pirates des Caraïbes, Terminator, La Planète des Singes, Transformers, Dune, Indiana Jones, Hunger Games, Twilight, Saw, Matrix, Star Trek, American Pie, Astérix et Obélix, Taxi._
 - [ ] **Export / import de l'avancement** — bouton pour sauvegarder sa progression dans un fichier `.json` et la recharger. Utile car le stockage local est lié à un seul navigateur : sans ça, on perd son avancement en changeant d'appareil ou de navigateur.
-- [ ] **Liens « où regarder » par titre** — ajouter, sur chaque film/série, un lien vers la plateforme de streaming (Disney+…) pour lancer le visionnage directement depuis la frise.
 
 ## En attente
 
@@ -81,3 +77,27 @@ _(rien en attente)_
 - [x] **Ajout des Spider-Man (hors MCU) à l'onglet Marvel** — la trilogie de Sam Raimi (2002-2007), The Amazing Spider-Man (2012-2014) et le Spider-Verse animé (New Generation, Across, Beyond), en sections bonus (Marvel passe à 66 titres).
 - [x] **Bouton « Tout cocher / Tout décocher » par saga** — chaque section a un bouton pour marquer (ou démarquer) tous ses titres d'un coup ; le libellé bascule selon l'état et la progression se met à jour.
 - [x] **Séparation du code en fichiers + optimisation** — le `univers-tracker.html` est allégé en une simple structure qui charge trois fichiers dédiés : `styles.css` (le style), `data.js` (les univers, films et logos) et `app.js` (la logique). CSS mort retiré et README mis à jour (structure du projet, ajout d'un univers via `data.js`).
+- [x] **Refonte de l'interface du site** — une **vraie barre de navigation (navbar)** horizontale collée en haut : la marque « Univers Tracker », les univers en pastilles défilables (l'onglet actif se centre automatiquement, utile sur mobile). La barre de filtres est repensée en groupe segmenté avec un libellé « FILTRER », le contenu (logo, frise) est centré et plus aéré, et la mise en page reste lisible sur mobile. _(Le thème clair, testé un temps, a été retiré : il rendait moins bien — le site reste en thème sombre.)_
+- [x] **Logo + favicon du site** — création d'un logo « Univers Tracker » : un mark « multivers » (deux orbites croisées, un triangle *play* au centre et une planète en orbite) évoquant à la fois les univers multiples et le visionnage. Il figure dans la navbar (recoloré selon l'univers actif), dans l'onglet du navigateur (`favicon.svg`) et dans un fichier autonome `univers-tracker-logo.svg` avec le nom, réutilisable sur le GitHub.
+- [x] **Une police par univers dans la navbar** — chaque onglet d'univers s'affiche dans la police officielle de sa saga (Anton pour Marvel, Orbitron pour Star Wars, Cinzel pour Le Seigneur des Anneaux, Teko pour MonsterVerse, Bungee pour Jurassic Park, Playfair pour James Bond, Cormorant pour Wizarding World, Archivo Black pour DC, IM Fell English pour Conjuring), pour un repère visuel immédiat.
+- [x] **Ajout d'un 10ᵉ univers : Fast & Furious** — la saga de la famille Toretto en ordre chronologique interne (courses de rue → braquages → l'arc de Han avec *Tokyo Drift* replacé après *Fast 6* → la saga mondiale), + le spin-off *Hobbs & Shaw* et le film final *Fast Forever* (mars 2028). Thème chrome & orange, police Racing Sans One.
+- [x] **Ajout d'un 11ᵉ univers : Mission: Impossible** — les 8 films d'Ethan Hunt en ordre de sortie, jusqu'à *The Final Reckoning* (2025, la mission finale). Thème rouge « mèche qui brûle » & noir, police Saira Condensed.
+- [x] **Ajout d'un 12ᵉ univers : Alien / Predator** — deux chronologies internes distinctes (la timeline Predator des Yautja, de *Prey* en 1719 à *Badlands* ; la timeline Alien du Xénomorphe, de *Prometheus* 2093 à *Resurrection* 2381) + les crossovers *Alien vs. Predator*. Thème vert acide & rouge thermique, police Michroma.
+- [x] **Ajout d'un 13ᵉ univers : Scream** — les 6 films Ghostface + *Scream 7* (2026) en ordre de sortie, groupés en trilogie de Wes Craven puis le renouveau. Thème rouge sang & noir, police d'horreur Metal Mania.
+- [x] **Ajout d'un 14ᵉ univers : Rocky / Creed** — les six *Rocky* puis les *Creed* en ordre de sortie, + *Creed IV* en développement. Thème rouge & or (champion), police Oswald. Logos SVG maison créés pour les cinq nouveaux univers.
+- [x] **Ajout d'un 15ᵉ univers : Pirates des Caraïbes** — les cinq films autour de Jack Sparrow (de *La Malédiction du Black Pearl* à *La Vengeance de Salazar*) + reboot à venir. Thème or & turquoise, police Pirata One.
+- [x] **Ajout d'un 16ᵉ univers : Terminator** — chronologie éclatée par timelines (les classiques de Cameron, les suites alternatives, *Dark Fate* comme suite directe de T2) + *Terminator Zero* en animation. Thème acier & rouge (l'œil du T-800), police Black Ops One.
+- [x] **Ajout d'un 17ᵉ univers : La Planète des Singes** — deux continuités : la série originale (1968-1973) et la saga reboot de César (2011-2024), + le remake de Tim Burton. Thème vert & ambre, police Fjalla One.
+- [x] **Ajout d'un 18ᵉ univers : Transformers** — la pentalogie de Michael Bay, le nouveau départ (*Bumblebee*, *Rise of the Beasts*) et l'animation (*Transformers One*). Thème acier & bleu énergon, police Chakra Petch.
+- [x] **Ajout d'un 19ᵉ univers : Dune** — la saga de Denis Villeneuve (Parties 1-3, *Messiah* en déc. 2026), la série *Prophecy* et le film de David Lynch. Thème orange épice & sable, police Julius Sans One. Compte à rebours vers *Dune : Troisième Partie*.
+- [x] **Ajout d'un 20ᵉ univers : Indiana Jones** — les cinq films en ordre chronologique interne (*Le Temple maudit* est un préquel de *L'Arche perdue*), jusqu'au *Cadran de la destinée*. Thème bronze & rouge aventure, police Rye.
+- [x] **Ajout d'un 21ᵉ univers : Hunger Games** — les préquels (*La Ballade du serpent…*, *Sunrise on the Reaping*) puis la saga Katniss. Thème or & feu, police Cinzel Decorative. Compte à rebours vers *Sunrise on the Reaping* (nov. 2026).
+- [x] **Ajout d'un 22ᵉ univers : Twilight** — les cinq films de la saga Bella & Edward (2008-2012). Thème bleu clair de lune & rouge, police Spectral.
+- [x] **Ajout d'un 23ᵉ univers : Saw** — le run Jigsaw (2004-2010) puis le renouveau (*Jigsaw*, *Spiral*, *Saw X*). Thème rouge sang & vert glauque, police d'horreur Nosifer.
+- [x] **Ajout d'un 24ᵉ univers : Matrix** — la trilogie, *Animatrix*, *Resurrections* + *Matrix 5* à venir. Thème vert code sur noir, police Share Tech Mono.
+- [x] **Ajout d'un 25ᵉ univers : Star Trek** — les 13 films par ère (équipage original, Nouvelle Génération, timeline Kelvin) + nouveau film en développement. Thème bleu Starfleet & or, police Nova Square.
+- [x] **Ajout d'un 26ᵉ univers : American Pie** — la saga principale (les 4 films au cinéma) et les 5 spin-offs « American Pie Presents » sortis en vidéo. Thème rouge & crème, police Lilita One.
+- [x] **Ajout d'un 27ᵉ univers : Astérix et Obélix** — les 5 films live-action + les 10 films d'animation (d'*Astérix le Gaulois* au *Secret de la potion magique*) + la série Netflix *Le Combat des chefs*. Thème rouge & or, police Bangers (BD).
+- [x] **Ajout d'un 28ᵉ univers : Taxi** — les 5 films de la saga marseillaise de Luc Besson (1998-2018). Thème jaune taxi & noir, police Bebas Neue.
+- [x] **Afficher les notes des films** — une note (★, échelle /10) sur chaque titre, **intégrée en local** dans le tracker (table `RATINGS` dans `data.js`) : aucune connexion ni clé API, les notes s'affichent instantanément et hors ligne. Les films homonymes (les deux *Scream*, les deux *Dune*, les deux *Planète des singes*) sont distingués par leur date. Facilement modifiable.
+- [x] **Liens « où regarder » par titre** — un bouton ▶ sur chaque titre ouvre **JustWatch** (France) pour ce film/série, qui liste toutes les plateformes où le voir (Disney+, Netflix, Prime Video…), toujours à jour. Le clic sur le lien n'affecte pas la case « vu ».

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-label="Univers Tracker">
+  <rect width="48" height="48" rx="11" fill="#12141d"/>
+  <ellipse cx="24" cy="24" rx="19" ry="7.4" fill="none" stroke="#7c5cff" stroke-width="2.4" transform="rotate(32 24 24)"/>
+  <ellipse cx="24" cy="24" rx="19" ry="7.4" fill="none" stroke="#4bd5ff" stroke-width="2.4" opacity=".85" transform="rotate(-32 24 24)"/>
+  <path d="M19.5 16 L33 24 L19.5 32 Z" fill="#f0b429"/>
+  <circle cx="40" cy="17" r="2.6" fill="#4bd5ff"/>
+</svg>
