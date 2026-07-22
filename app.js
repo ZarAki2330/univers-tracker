@@ -12,6 +12,7 @@ const SEP="::";
 let activeId = localStorage_get('tracker_active') || UNIVERSES[0].id;
 if(!UNIVERSES.some(u=>u.id===activeId)) activeId = UNIVERSES[0].id;
 let activeFilter = "all";
+let view = localStorage_get('tracker_view') || 'home';
 
 /* localStorage helpers (safe) */
 function localStorage_get(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
@@ -73,12 +74,133 @@ if(typeof CATEGORIES!=='undefined' && catsEl){
 /* année du copyright (footer) */
 try{ const yEl=document.getElementById('year'); if(yEl) yEl.textContent=new Date().getFullYear(); }catch(e){}
 
+/* ============ RECHERCHE GLOBALE ============ */
+const SEARCH_INDEX=[];
+UNIVERSES.forEach(u=>{ u.data.forEach((g,gi)=>{ g.items.forEach((it,ii)=>{
+  SEARCH_INDEX.push({t:it.t, s:it.s||'', uid:u.id, uname:u.name, color:u.color, gi:gi, ii:ii, era:it.era||''});
+});});});
+function srNorm(s){ return (s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,''); }
+function srEsc(s){ return (s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+const searchInput=document.getElementById('searchInput');
+const searchResults=document.getElementById('searchResults');
+let searchHits=[], searchSel=-1;
+function closeSearch(){ if(searchResults){ searchResults.classList.remove('open'); } searchSel=-1; }
+function runSearch(){
+  const q=srNorm(searchInput.value.trim());
+  if(q.length<2){ closeSearch(); return; }
+  searchHits=SEARCH_INDEX.filter(x=>srNorm(x.t).indexOf(q)>=0 || srNorm(x.s).indexOf(q)>=0).slice(0,40);
+  renderSearch();
+}
+function renderSearch(){
+  searchResults.innerHTML='';
+  if(!searchHits.length){ searchResults.innerHTML='<div class="sr-empty">Aucun titre trouvé</div>'; searchResults.classList.add('open'); return; }
+  searchHits.forEach((h,i)=>{
+    const btn=document.createElement('button');
+    btn.type='button';
+    btn.className='sr-item'+(i===searchSel?' sel':'');
+    btn.innerHTML='<span class="sr-dot" style="background:'+h.color+'"></span>'
+      +'<span style="flex:1;min-width:0"><span class="sr-title">'+srEsc(h.t)+'</span><br>'
+      +'<span class="sr-meta">'+srEsc(h.uname)+' · '+srEsc(h.era)+'</span></span>';
+    btn.addEventListener('click',()=>gotoHit(h));
+    searchResults.appendChild(btn);
+  });
+  searchResults.classList.add('open');
+}
+function gotoHit(h){
+  closeSearch(); searchInput.value='';
+  if(typeof activeCat!=='undefined' && activeCat!=='all' && !uniInCat(h.uid,activeCat)){
+    activeCat='all'; localStorage_set('tracker_cat','all'); applyCategory();
+  }
+  if(h.uid!==activeId){ selectUniverse(h.uid); }
+  setTimeout(()=>{
+    const el=document.querySelector('#app .item[data-id="'+h.gi+SEP+h.ii+'"]');
+    if(el){
+      if(el.style.display==='none'){ setFilter('all'); }
+      el.scrollIntoView({behavior:'smooth',block:'center'});
+      el.classList.add('flash'); setTimeout(()=>el.classList.remove('flash'),1700);
+    }
+  },70);
+}
+if(searchInput){
+  searchInput.addEventListener('input',()=>{ searchSel=-1; runSearch(); });
+  searchInput.addEventListener('focus',()=>{ if(searchInput.value.trim().length>=2) runSearch(); });
+  searchInput.addEventListener('keydown',e=>{
+    if(e.key==='Escape'){ closeSearch(); searchInput.blur(); return; }
+    if(!searchResults.classList.contains('open') || !searchHits.length) return;
+    if(e.key==='ArrowDown'){ e.preventDefault(); searchSel=Math.min(searchSel+1,searchHits.length-1); renderSearch(); }
+    else if(e.key==='ArrowUp'){ e.preventDefault(); searchSel=Math.max(searchSel-1,0); renderSearch(); }
+    else if(e.key==='Enter'){ e.preventDefault(); gotoHit(searchHits[searchSel>=0?searchSel:0]); }
+  });
+  document.addEventListener('click',e=>{ if(!e.target.closest('.search')) closeSearch(); });
+}
+
+/* ============ PAGE D'ACCUEIL ============ */
+function showTracker(){
+  view='tracker'; localStorage_set('tracker_view','tracker');
+  const h=document.getElementById('home'), t=document.getElementById('tracker');
+  if(h) h.style.display='none';
+  if(t) t.style.display='';
+}
+function showHome(){
+  view='home'; localStorage_set('tracker_view','home');
+  document.body.dataset.theme='home';
+  const h=document.getElementById('home'), t=document.getElementById('tracker');
+  if(t) t.style.display='none';
+  if(h) h.style.display='block';
+  document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
+  renderHome();
+  try{ window.scrollTo({top:0,behavior:'smooth'}); }catch(e){}
+}
+function universeProgress(u){
+  const store=loadStore(u.id);
+  let total=0, done=0;
+  u.data.forEach((g,gi)=>{ g.items.forEach((it,ii)=>{ total++; if(store[gi+SEP+ii]) done++; }); });
+  return {done:done, total:total};
+}
+function renderHome(){
+  const home=document.getElementById('home'); if(!home) return;
+  let gDone=0,gTotal=0;
+  UNIVERSES.forEach(u=>{ const pr=universeProgress(u); gDone+=pr.done; gTotal+=pr.total; });
+  const gPct=gTotal?Math.round(gDone/gTotal*100):0;
+  const now=new Date(), up=[];
+  UNIVERSES.forEach(u=>{ const cd=u.countdown; if(cd&&cd.date){ const d=new Date(cd.date+'T00:00:00'); const days=Math.ceil((d-now)/86400000); if(days>=0) up.push({u:u,d:d,days:days,label:cd.label}); } });
+  up.sort((a,b)=>a.d-b.d);
+  const fmt=d=>{ try{ return d.toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'}); }catch(e){ return ''; } };
+  const relHTML = up.length
+    ? up.map(x=>{ const film=(x.label||'').replace(/^Sortie\s+/i,'')||x.u.name;
+        return '<button class="rel-card" data-uid="'+x.u.id+'"><span class="rel-dot" style="background:'+x.u.color+'"></span>'
+        +'<span class="rel-info"><span class="rel-name"><span class="rel-uni" style="color:'+x.u.color+'">'+srEsc(x.u.name)+'</span> — '+srEsc(film)+'</span><span class="rel-date">'+fmt(x.d)+'</span></span>'
+        +'<span class="rel-days">'+(x.days===0?"aujourd'hui":('J-'+x.days))+'</span></button>'; }).join('')
+    : '<div class="home-empty">Aucune sortie datée à venir pour le moment.</div>';
+  const cards = UNIVERSES.map(u=>{ const pr=universeProgress(u); const pct=pr.total?Math.round(pr.done/pr.total*100):0;
+    return '<button class="uni-card" data-uid="'+u.id+'"><span class="uc-head"><span class="uc-dot" style="background:'+u.color+'"></span>'
+      +'<span class="uc-name">'+srEsc(u.name)+'</span><span class="uc-pct">'+pct+'%</span></span>'
+      +'<span class="uc-bar"><i style="width:'+pct+'%;background:'+u.color+'"></i></span>'
+      +'<span class="uc-count">'+pr.done+' / '+pr.total+' vus</span></button>';
+  }).join('');
+  home.innerHTML='<div class="wrap home-inner">'
+    +'<div class="home-hero"><div class="home-mark">🎬</div><h1 class="home-title">Ma collection</h1>'
+    +'<div class="home-global"><div class="hg-stats">'
+      +'<div class="hg-stat"><b>'+gDone+'</b><span>titres vus</span></div>'
+      +'<div class="hg-stat"><b>'+gTotal+'</b><span>au total</span></div>'
+      +'<div class="hg-stat"><b>'+gPct+'%</b><span>global</span></div>'
+      +'<div class="hg-stat"><b>'+UNIVERSES.length+'</b><span>univers</span></div>'
+    +'</div><div class="hg-bar"><i style="width:'+gPct+'%"></i></div></div></div>'
+    +'<h2 class="home-sec">🗓️ Prochaines sorties</h2><div class="home-releases">'+relHTML+'</div>'
+    +'<h2 class="home-sec">🎞️ Tes univers</h2><div class="home-grid">'+cards+'</div>'
+    +'</div>';
+  home.querySelectorAll('[data-uid]').forEach(el=>el.addEventListener('click',()=>selectUniverse(el.dataset.uid)));
+}
+/* clic sur la marque = retour à l'accueil */
+(function(){ const brandEl=document.querySelector('.brand'); if(brandEl){ brandEl.setAttribute('title','Accueil'); brandEl.setAttribute('role','button'); brandEl.addEventListener('click',showHome); } })();
+
 /* ============ RENDER ============ */
 const app=document.getElementById('app');
 const controls=document.getElementById('controls');
 let items=[]; // current DOM items
 
 function selectUniverse(uid){
+  showTracker();
   activeId=uid; activeFilter="all";
   localStorage_set('tracker_active',uid);
   document.querySelectorAll('.tab').forEach(t=>{
@@ -299,6 +421,6 @@ const importFileEl=document.getElementById('importFile');
 document.getElementById('importBtn').addEventListener('click',()=>importFileEl.click());
 importFileEl.addEventListener('change',e=>{ const f=e.target.files[0]; if(f) importProgress(f); e.target.value=''; });
 
-render();
+if(view==='home'){ showHome(); } else { showTracker(); render(); }
 tickCountdown();
 setInterval(tickCountdown,3600000);

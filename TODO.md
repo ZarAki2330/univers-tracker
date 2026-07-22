@@ -2,24 +2,32 @@
 
 Liste des fonctionnalités à faire et des améliorations.
 
-**Progression : 55 / 59 — 93 %**
+**Progression : 57 / 69 — 83 %**
 
-`██████████████████░░`
+`█████████████████░░░`
 
 ## Estimation du temps de travail
 
 _Estimations approximatives, en heures de travail équivalent développeur (pas le temps réel de nos échanges). À réévaluer à chaque mise à jour de la feuille de route._
 
-- **Réalisé** (55 tâches) : **~37 h** — l'essentiel : les vingt-huit frises chronologiques (Marvel, Star Wars, Le Seigneur des Anneaux, MonsterVerse, Jurassic Park, James Bond, Wizarding World, DC, Conjuring, Fast & Furious, Mission: Impossible, Alien / Predator, Scream, Rocky / Creed, Pirates des Caraïbes, Terminator, La Planète des Singes, Transformers, Dune, Indiana Jones, Hunger Games, Twilight, Saw, Matrix, Star Trek, American Pie, Astérix et Obélix et Taxi, films + séries), leur hub unique thémé, la refonte de l'interface (navbar horizontale), le logo + favicon du site, une police par univers dans la navbar, les notes des films et les liens « où regarder », l'export / import de l'avancement, la sauvegarde d'avancement, les logos, les polices, le dépôt git et sa mise en ligne sur GitHub.
-- **Restant** (4 tâches) : **~1 h** (hors la tâche récurrente « ajouter un nouvel univers », au temps variable).
-- **Total projet** : **~37 h**.
+- **Réalisé** (57 tâches) : **~41 h** — l'essentiel : les vingt-huit frises chronologiques (Marvel, Star Wars, Le Seigneur des Anneaux, MonsterVerse, Jurassic Park, James Bond, Wizarding World, DC, Conjuring, Fast & Furious, Mission: Impossible, Alien / Predator, Scream, Rocky / Creed, Pirates des Caraïbes, Terminator, La Planète des Singes, Transformers, Dune, Indiana Jones, Hunger Games, Twilight, Saw, Matrix, Star Trek, American Pie, Astérix et Obélix et Taxi, films + séries), leur hub unique thémé, la refonte de l'interface (navbar horizontale), le logo + favicon du site, une police par univers dans la navbar, les notes des films et les liens « où regarder », l'export / import de l'avancement, la sauvegarde d'avancement, les logos, les polices, le dépôt git et sa mise en ligne sur GitHub.
+- **Restant** (12 tâches) : **~15,5 h** (hors la tâche récurrente « ajouter un nouvel univers », au temps variable).
+- **Total projet** : **~57 h**.
 
 Détail des tâches restantes :
 
 | Tâche | Est. |
 |---|---|
+| Bouton « Reprendre » (prochain à voir) | ~0,5 h |
+| Notes & commentaires personnels | ~1,5 h |
+| Liste « à voir » / favoris | ~1,5 h |
+| Bouton « Surprends-moi » (au hasard) | ~0,5 h |
+| Filtres avancés (décennie, notés, non vus) | ~1,5 h |
+| Vignettes / affiches des films | ~3 h |
+| Améliorer l'accessibilité | ~3 h |
+| App installable (PWA, hors ligne) | ~1,5 h |
+| Intégrer logos + polices en local | ~1 h |
 | Vérifier le rendu des vrais logos | ~0,5 h |
-| Logos + polices intégrés en local | ~1 h |
 | Vérifier l'affichage sur mobile | ~1 h |
 | Ajouter un nouvel univers (récurrent) | variable |
 
@@ -33,11 +41,22 @@ _Aucun bug en attente. 🎉_
 
 ## Qualité du projet
 
-- [ ] **Intégrer les logos et les polices en local** — pour un rendu 100 % fidèle et hors ligne, embarquer les vrais logos (data URI dans le HTML) et les polices Anton / Orbitron (fichiers `.woff2` en local) au lieu de dépendre d'internet. Nécessite de récupérer les fichiers officiels.
-- [ ] **Vérifier l'affichage sur mobile / petits écrans** — tester la frise, les onglets, la barre de filtres et les cartes sur un écran étroit ; ajuster le responsive si besoin (retours à la ligne des badges, taille des logos, barre collante).
+- [ ] **Intégrer les logos et les polices en local** — pour un rendu 100 % fidèle et hors ligne, embarquer les vrais logos (data URI dans le HTML) et les polices (fichiers `.woff2` en local) au lieu de dépendre d'internet. Nécessite de récupérer les fichiers officiels.
+- [ ] **Vérifier l'affichage sur mobile / petits écrans** — tester la frise, la navbar à catégories, la barre de filtres et les cartes sur un écran étroit ; ajuster le responsive si besoin (retours à la ligne des badges, taille des logos, barre collante).
+- [ ] **En faire une app installable (PWA)** — ajouter un manifeste et un service worker pour pouvoir « installer » le tracker sur le téléphone/bureau (icône sur l'écran d'accueil, ouverture plein écran) et le faire fonctionner hors ligne.
+
+## Accessibilité _(objectif du projet)_
+
+- [ ] **Améliorer l'accessibilité (handicap)** — navigation complète **au clavier** (parcourir et cocher les titres sans souris, focus visible), **libellés pour lecteurs d'écran** (ARIA sur les cases, boutons, onglets), **contraste** renforcé sur les thèmes clairs (jaune Star Wars, or), et une option « **réduire les animations** » (respect de `prefers-reduced-motion`).
 
 ## Nouvelles fonctionnalités
 
+- [ ] **Bouton « Reprendre »** — un raccourci qui amène au prochain titre non coché dans la chronologie de l'univers courant.
+- [ ] **Notes & commentaires personnels** — pouvoir ajouter sa propre note (⭐ perso) et une remarque sur chaque titre, en plus de la note indicative.
+- [ ] **Liste « à voir » / favoris** — une watchlist distincte de « vu », pour marquer les titres à regarder en priorité.
+- [ ] **Bouton « Surprends-moi »** — pioche un film non vu au hasard quand on ne sait pas quoi regarder.
+- [ ] **Filtres avancés** — filtrer par décennie, par note (ex. « uniquement 8+ »), ou « pas encore vus », en plus des filtres actuels.
+- [ ] **Vignettes / affiches des films** — afficher une petite affiche sur chaque carte (gros bond visuel ; nécessite une source d'images fiable).
 - [ ] **Ajouter un nouvel univers** _(tâche récurrente)_ — enrichir régulièrement le tracker avec de nouvelles sagas (Alien, Mission: Impossible, La Planète des singes, Le Trône de Fer…). Une entrée dans le tableau `UNIVERSES` (nom, couleur, URL du logo, sagas/films, date du prochain film) suffit : l'onglet, le thème et le compte à rebours apparaissent automatiquement. _Déjà ajoutés : Marvel, Star Wars, Le Seigneur des Anneaux, MonsterVerse, Jurassic Park, James Bond, Wizarding World, DC, Conjuring, Fast & Furious, Mission: Impossible, Alien / Predator, Scream, Rocky / Creed, Pirates des Caraïbes, Terminator, La Planète des Singes, Transformers, Dune, Indiana Jones, Hunger Games, Twilight, Saw, Matrix, Star Trek, American Pie, Astérix et Obélix, Taxi._
 
 ## En attente
@@ -101,3 +120,5 @@ _(rien en attente)_
 - [x] **Liens « où regarder » par titre** — un bouton ▶ sur chaque titre ouvre **JustWatch** (France) pour ce film/série, qui liste toutes les plateformes où le voir (Disney+, Netflix, Prime Video…), toujours à jour. Le clic sur le lien n'affecte pas la case « vu ».
 - [x] **Export / import de l'avancement** — dans le bloc « Sauvegarde », un bouton **Exporter** télécharge toute la progression (tous les univers) dans un fichier `.json`, et **Importer** la recharge depuis ce fichier. Idéal pour transférer son avancement sur un autre navigateur ou appareil. (Le repli des logos a aussi été sécurisé au passage.)
 - [x] **Navbar à catégories + footer** — la navbar est passée en deux niveaux : une rangée de **catégories** (Super-héros, Science-fiction, Fantastique & Aventure, Action, Horreur, Comédie, ou Tous) qui filtre la liste des univers en dessous — bien plus lisible avec 28 univers. Ajout d'un **footer** avec la marque, le copyright (année automatique) et une mention indiquant que films, logos et marques appartiennent à leurs ayants droit.
+- [x] **Barre de recherche globale** — un champ 🔍 dans la navbar cherche un titre dans **tous les univers** à la fois (insensible aux accents et à la casse), affiche les résultats avec leur univers et leur époque, et au clic bascule sur le bon univers puis fait défiler jusqu'au titre en le mettant brièvement en surbrillance. Navigation aussi au clavier (flèches + Entrée).
+- [x] **Page d'accueil / vue d'ensemble** — un écran « Ma collection » affiché à l'ouverture : l'**avancement global** (titres vus / total, %, nombre d'univers), les **prochaines sorties** triées par date avec un compte à rebours J-XX, et une **grille de cartes** (une par univers) montrant sa progression. Clic sur une carte = ouvrir l'univers ; clic sur la marque « Univers Tracker » = revenir à l'accueil. Le dernier écran consulté est mémorisé.

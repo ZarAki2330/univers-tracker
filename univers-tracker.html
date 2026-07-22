@@ -25,6 +25,10 @@
       <span class="wordmark">Univers <span class="b-accent">Tracker</span></span>
     </div>
     <div class="nav-cats" id="cats" role="tablist" aria-label="Catégories"></div>
+    <div class="search">
+      <input id="searchInput" type="search" placeholder="🔍 Rechercher un titre…" aria-label="Rechercher un titre dans tous les univers" autocomplete="off">
+      <div class="search-results" id="searchResults" role="listbox" aria-label="Résultats de recherche"></div>
+    </div>
   </div>
   <div class="nav-unis">
     <div class="uni-nav" id="tabs" role="tablist" aria-label="Choix de l'univers"></div>
@@ -34,6 +38,9 @@
 <!-- ============ CONTENU PRINCIPAL ============ -->
 <main class="main">
 
+  <section id="home" class="home"></section>
+
+  <div id="tracker">
   <header>
     <div class="logo" id="logo" aria-label="logo"></div>
     <h1>Ma frise chronologique</h1>
@@ -59,6 +66,7 @@
     <div class="note" id="saveNote"></div>
     <footer id="footer"></footer>
   </div>
+  </div><!-- /#tracker -->
 
   <footer class="site-footer">
     <div class="wrap">
