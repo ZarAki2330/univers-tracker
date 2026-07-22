@@ -158,6 +158,10 @@
   .saga{margin:36px 0 10px;padding:0 4px}
   .saga h2{font-family:var(--font-display);font-size:16px;letter-spacing:2.5px;text-transform:uppercase;color:var(--hot);font-weight:700}
   .saga p{color:var(--muted);font-size:13px;margin-top:2px}
+  .saga-head{display:flex;align-items:center;justify-content:space-between;gap:8px 14px;flex-wrap:wrap}
+  .sagabtn{flex-shrink:0;background:transparent;border:1px solid var(--line);color:var(--muted);padding:4px 11px;border-radius:7px;cursor:pointer;font-family:'Segoe UI',system-ui,sans-serif;font-size:11.5px;font-weight:600;letter-spacing:.3px;text-transform:none;transition:.15s;white-space:nowrap}
+  .sagabtn:hover{border-color:var(--a1);color:var(--a1)}
+  .sagabtn.on{border-color:var(--green);color:var(--green)}
 
   .timeline{position:relative;padding-left:34px}
   .timeline::before{content:"";position:absolute;left:11px;top:6px;bottom:6px;width:2px;background:linear-gradient(180deg,var(--a1),var(--line))}
@@ -693,10 +697,16 @@ function render(){
   app.innerHTML="";
   const typesPresent=new Set();
 
+  const sagaRefreshers=[];
   U.data.forEach((g,gi)=>{
     const sec=document.createElement('div');
     sec.className='saga';
-    sec.innerHTML=`<h2>${g.saga}</h2><p>${g.desc}</p>`;
+    const head=document.createElement('div'); head.className='saga-head';
+    const h2=document.createElement('h2'); h2.textContent=g.saga;
+    const sbtn=document.createElement('button'); sbtn.className='sagabtn';
+    head.appendChild(h2); head.appendChild(sbtn);
+    sec.appendChild(head);
+    const desc=document.createElement('p'); desc.textContent=g.desc; sec.appendChild(desc);
     app.appendChild(sec);
     const tl=document.createElement('div'); tl.className='timeline';
     g.items.forEach((it,ii)=>{
@@ -726,11 +736,29 @@ function render(){
         el.classList.toggle('done',now);
         const st=loadStore(U.id);
         if(now) st[id]=1; else delete st[id];
-        saveStore(U.id,st); updateStats();
+        saveStore(U.id,st); updateStats(); sagaRefreshers.forEach(f=>f());
       });
       tl.appendChild(el);
     });
     app.appendChild(tl);
+    const sagaItems=[...tl.querySelectorAll('.item')];
+    function refreshSagaBtn(){
+      const allDone=sagaItems.length>0 && sagaItems.every(i=>i.classList.contains('done'));
+      sbtn.textContent=allDone?'✔ Tout décocher':'Tout cocher';
+      sbtn.classList.toggle('on',allDone);
+    }
+    sbtn.addEventListener('click',()=>{
+      const allDone=sagaItems.every(i=>i.classList.contains('done'));
+      const st=loadStore(U.id);
+      sagaItems.forEach(i=>{
+        const id=i.dataset.id;
+        if(allDone){ i.classList.remove('done'); delete st[id]; }
+        else { i.classList.add('done'); st[id]=1; }
+      });
+      saveStore(U.id,st); updateStats(); sagaRefreshers.forEach(f=>f());
+    });
+    sagaRefreshers.push(refreshSagaBtn);
+    refreshSagaBtn();
   });
 
   items=[...app.querySelectorAll('.item')];

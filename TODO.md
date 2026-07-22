@@ -2,7 +2,7 @@
 
 Liste des fonctionnalités à faire et des améliorations.
 
-**Progression : 27 / 34 — 79 %**
+**Progression : 28 / 35 — 80 %**
 
 `███████████████░░░░░`
 
@@ -10,7 +10,7 @@ Liste des fonctionnalités à faire et des améliorations.
 
 _Estimations approximatives, en heures de travail équivalent développeur (pas le temps réel de nos échanges). À réévaluer à chaque mise à jour de la feuille de route._
 
-- **Réalisé** (27 tâches) : **~13 h** — l'essentiel : les neuf frises chronologiques (Marvel, Star Wars, Le Seigneur des Anneaux, MonsterVerse, Jurassic Park, James Bond, Wizarding World, DC et Conjuring, films + séries), leur hub unique à onglets thémé, la sauvegarde d'avancement, les logos, les polices, le dépôt git et sa mise en ligne sur GitHub.
+- **Réalisé** (28 tâches) : **~13,5 h** — l'essentiel : les neuf frises chronologiques (Marvel, Star Wars, Le Seigneur des Anneaux, MonsterVerse, Jurassic Park, James Bond, Wizarding World, DC et Conjuring, films + séries), leur hub unique à onglets thémé, la sauvegarde d'avancement, les logos, les polices, le dépôt git et sa mise en ligne sur GitHub.
 - **Restant** (7 tâches) : **~5,5 h** (hors la tâche récurrente « ajouter un nouvel univers », au temps variable).
 - **Total projet** : **~15 h**.
 
@@ -24,7 +24,7 @@ Détail des tâches restantes :
 | Ajouter un nouvel univers (récurrent) | variable |
 | Export / import de l'avancement | ~1 h |
 | Liens « où regarder » par titre | ~1,5 h |
-| Bouton « cocher toute une saga » | ~0,5 h |
+| Séparer le code en fichiers (HTML / CSS / JS) + optimiser | ~2 h |
 
 ## Bugs à corriger
 
@@ -44,7 +44,7 @@ _Aucun bug en attente. 🎉_
 - [ ] **Ajouter un nouvel univers** _(tâche récurrente)_ — enrichir régulièrement le tracker avec de nouvelles sagas (Alien, Mission: Impossible, La Planète des singes, Le Trône de Fer…). Une entrée dans le tableau `UNIVERSES` (nom, couleur, URL du logo, sagas/films, date du prochain film) suffit : l'onglet, le thème et le compte à rebours apparaissent automatiquement. _Déjà ajoutés : Marvel, Star Wars, Le Seigneur des Anneaux, MonsterVerse, Jurassic Park, James Bond, Wizarding World, DC, Conjuring._
 - [ ] **Export / import de l'avancement** — bouton pour sauvegarder sa progression dans un fichier `.json` et la recharger. Utile car le stockage local est lié à un seul navigateur : sans ça, on perd son avancement en changeant d'appareil ou de navigateur.
 - [ ] **Liens « où regarder » par titre** — ajouter, sur chaque film/série, un lien vers la plateforme de streaming (Disney+…) pour lancer le visionnage directement depuis la frise.
-- [ ] **Bouton « cocher toute une saga »** — permettre de marquer d'un coup tous les titres d'une section (ex. toute la Saga de l'Infini, toute la Prélogie) comme vus, plutôt qu'un par un.
+- [ ] **Séparer le code en fichiers + optimiser** — sortir le CSS et le JavaScript du `univers-tracker.html` dans des fichiers dédiés (`styles.css`, `app.js`, `data.js`) pour un projet plus propre et maintenable, et nettoyer/optimiser le code au passage.
 
 ## En attente
 
@@ -79,3 +79,4 @@ _(rien en attente)_
 - [x] **Ajout d'un 8ᵉ univers : DC** — organisé par continuité (DC n'est pas une seule chronologie) : le nouveau **DCU** de James Gunn en ordre de sortie (Creature Commandos, Superman, Peacemaker S2, Supergirl, Clayface, Lanterns…), l'ancien **DCEU** (2013-2023, de Man of Steel à Aquaman 2) et les films **indépendants** (Joker, The Batman). Thème bleu DC (couleur de marque du logo « DC Bullet »), police Archivo Black, compte à rebours vers *Clayface* (sept. 2026).
 - [x] **Ajout d'un 9ᵉ univers : Conjuring** — l'univers des Warren en ordre chronologique (par année où se déroulent les films : La Nonne 1952 → … → Les Derniers Rites 1986), thème horreur noir & rouge sang et police serif ancienne (IM Fell English) d'après la charte des films. Statut « dernier film sorti » (série HBO Max en développement, non datée).
 - [x] **Ajout des Spider-Man (hors MCU) à l'onglet Marvel** — la trilogie de Sam Raimi (2002-2007), The Amazing Spider-Man (2012-2014) et le Spider-Verse animé (New Generation, Across, Beyond), en sections bonus (Marvel passe à 66 titres).
+- [x] **Bouton « Tout cocher / Tout décocher » par saga** — chaque section a un bouton pour marquer (ou démarquer) tous ses titres d'un coup ; le libellé bascule selon l'état et la progression se met à jour.
