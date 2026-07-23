@@ -2,7 +2,7 @@
 
 Liste des fonctionnalités à faire et des améliorations.
 
-**Progression : 57 / 69 — 83 %**
+**Progression : 64 / 73 — 88 %**
 
 `█████████████████░░░`
 
@@ -10,21 +10,18 @@ Liste des fonctionnalités à faire et des améliorations.
 
 _Estimations approximatives, en heures de travail équivalent développeur (pas le temps réel de nos échanges). À réévaluer à chaque mise à jour de la feuille de route._
 
-- **Réalisé** (57 tâches) : **~41 h** — l'essentiel : les vingt-huit frises chronologiques (Marvel, Star Wars, Le Seigneur des Anneaux, MonsterVerse, Jurassic Park, James Bond, Wizarding World, DC, Conjuring, Fast & Furious, Mission: Impossible, Alien / Predator, Scream, Rocky / Creed, Pirates des Caraïbes, Terminator, La Planète des Singes, Transformers, Dune, Indiana Jones, Hunger Games, Twilight, Saw, Matrix, Star Trek, American Pie, Astérix et Obélix et Taxi, films + séries), leur hub unique thémé, la refonte de l'interface (navbar horizontale), le logo + favicon du site, une police par univers dans la navbar, les notes des films et les liens « où regarder », l'export / import de l'avancement, la sauvegarde d'avancement, les logos, les polices, le dépôt git et sa mise en ligne sur GitHub.
-- **Restant** (12 tâches) : **~15,5 h** (hors la tâche récurrente « ajouter un nouvel univers », au temps variable).
+- **Réalisé** (64 tâches) : **~54 h** — l'essentiel : les vingt-huit frises chronologiques (Marvel, Star Wars, Le Seigneur des Anneaux, MonsterVerse, Jurassic Park, James Bond, Wizarding World, DC, Conjuring, Fast & Furious, Mission: Impossible, Alien / Predator, Scream, Rocky / Creed, Pirates des Caraïbes, Terminator, La Planète des Singes, Transformers, Dune, Indiana Jones, Hunger Games, Twilight, Saw, Matrix, Star Trek, American Pie, Astérix et Obélix et Taxi, films + séries), leur hub unique thémé, la refonte de l'interface (navbar horizontale), le logo + favicon du site, une police par univers dans la navbar, les notes des films et les liens « où regarder », l'export / import de l'avancement, la sauvegarde d'avancement, les logos, les polices, le dépôt git et sa mise en ligne sur GitHub.
+- **Restant** (9 tâches) : **~9 h** (hors la tâche récurrente « ajouter un nouvel univers », au temps variable).
 - **Total projet** : **~57 h**.
 
 Détail des tâches restantes :
 
 | Tâche | Est. |
 |---|---|
-| Bouton « Reprendre » (prochain à voir) | ~0,5 h |
 | Notes & commentaires personnels | ~1,5 h |
 | Liste « à voir » / favoris | ~1,5 h |
 | Bouton « Surprends-moi » (au hasard) | ~0,5 h |
 | Filtres avancés (décennie, notés, non vus) | ~1,5 h |
-| Vignettes / affiches des films | ~3 h |
-| Améliorer l'accessibilité | ~3 h |
 | App installable (PWA, hors ligne) | ~1,5 h |
 | Intégrer logos + polices en local | ~1 h |
 | Vérifier le rendu des vrais logos | ~0,5 h |
@@ -45,13 +42,8 @@ _Aucun bug en attente. 🎉_
 - [ ] **Vérifier l'affichage sur mobile / petits écrans** — tester la frise, la navbar à catégories, la barre de filtres et les cartes sur un écran étroit ; ajuster le responsive si besoin (retours à la ligne des badges, taille des logos, barre collante).
 - [ ] **En faire une app installable (PWA)** — ajouter un manifeste et un service worker pour pouvoir « installer » le tracker sur le téléphone/bureau (icône sur l'écran d'accueil, ouverture plein écran) et le faire fonctionner hors ligne.
 
-## Accessibilité _(objectif du projet)_
-
-- [ ] **Améliorer l'accessibilité (handicap)** — navigation complète **au clavier** (parcourir et cocher les titres sans souris, focus visible), **libellés pour lecteurs d'écran** (ARIA sur les cases, boutons, onglets), **contraste** renforcé sur les thèmes clairs (jaune Star Wars, or), et une option « **réduire les animations** » (respect de `prefers-reduced-motion`).
-
 ## Nouvelles fonctionnalités
 
-- [ ] **Bouton « Reprendre »** — un raccourci qui amène au prochain titre non coché dans la chronologie de l'univers courant.
 - [ ] **Notes & commentaires personnels** — pouvoir ajouter sa propre note (⭐ perso) et une remarque sur chaque titre, en plus de la note indicative.
 - [ ] **Liste « à voir » / favoris** — une watchlist distincte de « vu », pour marquer les titres à regarder en priorité.
 - [ ] **Bouton « Surprends-moi »** — pioche un film non vu au hasard quand on ne sait pas quoi regarder.
@@ -65,6 +57,13 @@ _(rien en attente)_
 
 ## Terminé
 
+- [x] **Accessibilité (objectif du projet)** — vérifiée avec un audit automatisé (axe-core) : **0 violation WCAG A/AA sur les 28 univers**. Navigation et **coche au clavier** des titres (cases `role="checkbox"`, Entrée/Espace, focus visible), balayage **ARIA** complet (cases, onglets/catégories/filtres en `aria-pressed`, barre de progression `role="progressbar"`, libellés de titres, régions live), **lien d'évitement** « aller au contenu », **contrastes** recalculés sur les 28 thèmes (accent-texte, boutons, pastilles de date — tous ≥ 4,5), et respect de **`prefers-reduced-motion`** (animations et défilements réduits). Le lien ▶ « où regarder » a été sorti de la case à cocher pour éviter l'imbrication de contrôles.
+- [x] **Vignettes / affiches des films (tous les univers)** — chaque carte affiche une petite affiche à gauche de la date. Les affiches réelles sont servies par le CDN public **metahub** (par identifiant IMDb, sans clé API), avec une **tuile de secours** automatique (dégradé aux couleurs de l'univers + titre) si l'image manque, est indisponible ou hors ligne. Table `POSTERS` dédiée. Couverture : **Marvel (84) + les 27 autres univers (287 titres, identifiants IMDb vérifiés par recherche)** ; seuls les films à venir (sans page IMDb) gardent la tuile de secours. Doublons (Dune, Scream, La Planète des singes) gérés par clé « titre|année ».
+- [x] **Pastilles de plateformes de streaming (SVOD)** — chaque titre déjà sorti affiche une petite pastille de la plateforme d'abonnement où le voir (Disney+, Netflix…), hors location / VOD. Indicatif pour la France ; la plateforme est déduite de l'univers (Disney+ pour le contenu Disney/MCU/Fox/séries Netflix rapatriées, Netflix pour Sony et Spider-Man hors-MCU), avec possibilité d'exceptions par titre (table `WATCH`). Le bouton ▶ (JustWatch) reste la source exacte. Pas de pastille sur les titres pas encore sortis.
+- [x] **Séries Netflix Marvel ajoutées** — la Saga des Defenders : *Daredevil*, *Jessica Jones*, *Luke Cage*, *Iron Fist*, *The Defenders* et *The Punisher*, avec notes, dates de 1re diffusion et leur propre groupe en mode « ordre de sortie ». Marvel passe à 84 titres.
+- [x] **Deux modes d'affichage pour Marvel (histoire / date de sortie)** — un sélecteur « Affichage » propose l'**ordre de l'histoire** (chronologie interne, par sagas) ou l'**ordre de sortie** (tous les titres triés par date de sortie cinéma / diffusion, regroupés par année). L'avancement est **partagé** entre les deux modes (même identifiant par titre), le choix est mémorisé, et le sélecteur n'apparaît que pour les univers qui le déclarent (`releaseOrder`). Dates stockées dans une table `RELEASE` dédiée (comme les notes).
+- [x] **Enrichissement de Marvel — films Fox & Sony** — ajout des films **X-Men / Wolverine / Deadpool** (Fox) regroupés en une section classée dans l'ordre de l'histoire, et d'une section **univers Sony** (Venom ×3, Morbius, Madame Web, Kraven). Marvel passe de 66 à 78 titres, avec notes et liens « où regarder ».
+- [x] **Bouton « Reprendre » (prochain à voir)** — un bouton accentué « ▶ Reprendre » dans la barre d'actions (thémé selon l'univers) qui saute au **premier titre non coché** de l'univers courant : il retire le filtre si le titre est masqué, fait défiler jusqu'à lui, le met en surbrillance et y place le **focus clavier**. Annonce pour lecteurs d'écran (région `aria-live`) du prochain titre, ou message « tous les titres sont vus » quand l'univers est terminé. Accessibilité : focus visible sur les boutons de filtres et respect de `prefers-reduced-motion`.
 - [x] **Recommandation d'ordre de visionnage du MCU + réponse sur les X-Men** — ordre complet (Saga de l'Infini puis Saga du Multivers) en vue d'*Avengers: Doomsday* (18 déc. 2026), et explication du pourquoi il est cette fois pertinent de regarder les films X-Men (retour du casting Fox dans Doomsday).
 - [x] **Frise Marvel chronologique interactive** — première version : timeline verticale par sagas, dates in-universe, cases à cocher, barre de progression et compte à rebours vers Doomsday.
 - [x] **Séries Disney+ ajoutées à la frise Marvel** — WandaVision, Loki, Ms. Marvel, Hawkeye, Moon Knight, Secret Invasion, Agatha, Daredevil: Born Again… intégrées à leur place chronologique, avec badges SÉRIE/SPÉCIAL et filtres Films / Séries.

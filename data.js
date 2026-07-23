@@ -199,6 +199,11 @@ const RATINGS = {
   "Spider-Man 2":"7.5","Spider-Man 3":"6.3","The Amazing Spider-Man":"6.9","The Amazing Spider-Man : Le Destin d'un héros":"6.5",
   "Spider-Man : New Generation":"8.4","Spider-Man : Across the Spider-Verse":"8.5",
   "Spider-Man|2002":"7.4",
+  "X-Men Origins: Wolverine":"6.6","Wolverine : Le Combat de l'immortel":"6.7","Les Nouveaux Mutants":"5.3",
+  "Deadpool":"8.0","Deadpool 2":"7.6",
+  "Daredevil (Netflix)":"8.6","Jessica Jones":"7.9","Luke Cage":"8.0","Iron Fist":"6.5","The Defenders":"7.3","The Punisher":"8.5",
+  "Venom":"6.6","Venom: Let There Be Carnage":"5.9","Venom: The Last Dance":"6.0",
+  "Morbius":"5.2","Madame Web":"3.8","Kraven the Hunter":"5.5",
   /* Star Wars */
   "Épisode I — La Menace fantôme":"6.5","Épisode II — L'Attaque des clones":"6.6","Épisode III — La Revanche des Sith":"7.6",
   "Solo: A Star Wars Story":"6.9","Obi-Wan Kenobi":"7.1","Star Wars Rebels":"8.0","Andor":"8.4","Rogue One":"7.8",
@@ -305,6 +310,237 @@ const RATINGS = {
   "Taxi":"6.8","Taxi 2":"6.3","Taxi 3":"5.5","Taxi 4":"4.7","Taxi 5":"4.6",
 };
 
+/* ============ DATES DE SORTIE (pour le mode « Ordre de sortie ») ============ */
+/* Date de sortie au cinéma (films) ou de 1re diffusion (séries / spéciaux),
+   au format AAAA-MM-JJ. Sert à réordonner un univers par date de sortie.
+   Clé = titre exact (comme dans UNIVERSES). Les titres sans date connue
+   (encore à venir) sont regroupés en fin de liste. */
+const RELEASE = {
+  /* Marvel — MCU */
+  "Iron Man":"2008-05-02","L'Incroyable Hulk":"2008-06-13","Iron Man 2":"2010-05-07",
+  "Thor":"2011-05-06","Captain America: First Avenger":"2011-07-22","Avengers":"2012-05-04",
+  "Iron Man 3":"2013-05-03","Thor: Le Monde des ténèbres":"2013-11-08","Captain America: Le Soldat de l'hiver":"2014-04-04",
+  "Les Gardiens de la Galaxie":"2014-08-01","Avengers: L'Ère d'Ultron":"2015-05-01","Ant-Man":"2015-07-17",
+  "Captain America: Civil War":"2016-05-06","Doctor Strange":"2016-11-04","Les Gardiens de la Galaxie Vol. 2":"2017-05-05",
+  "Spider-Man: Homecoming":"2017-07-07","Thor: Ragnarok":"2017-11-03","Black Panther":"2018-02-16",
+  "Avengers: Infinity War":"2018-04-27","Ant-Man et la Guêpe":"2018-07-06","Captain Marvel":"2019-03-08",
+  "Avengers: Endgame":"2019-04-26","Spider-Man: Far From Home":"2019-07-02",
+  "WandaVision":"2021-01-15","Falcon et le Soldat de l'Hiver":"2021-03-19","Loki — Saison 1":"2021-06-09",
+  "Black Widow":"2021-07-09","What If…? — Saison 1":"2021-08-11","Shang-Chi et la Légende des Dix Anneaux":"2021-09-03",
+  "Les Éternels":"2021-11-05","Hawkeye":"2021-11-24","Spider-Man: No Way Home":"2021-12-17",
+  "Moon Knight":"2022-03-30","Doctor Strange in the Multiverse of Madness":"2022-05-06","Ms. Marvel":"2022-06-08",
+  "Thor: Love and Thunder":"2022-07-08","She-Hulk: Avocate":"2022-08-18","Werewolf by Night":"2022-10-07",
+  "Black Panther: Wakanda Forever":"2022-11-11","Les Gardiens — Spécial Fêtes":"2022-11-25",
+  "Ant-Man et la Guêpe: Quantumania":"2023-02-17","Les Gardiens de la Galaxie Vol. 3":"2023-05-05","Secret Invasion":"2023-06-21",
+  "Loki — Saison 2":"2023-10-05","The Marvels":"2023-11-10","Echo":"2024-01-09",
+  "Deadpool & Wolverine":"2024-07-26","Agatha All Along":"2024-09-18","Captain America: Brave New World":"2025-02-14",
+  "Daredevil: Born Again":"2025-03-04","Thunderbolts*":"2025-05-02","Ironheart":"2025-06-24",
+  "Les Quatre Fantastiques: Premiers Pas":"2025-07-25","Spider-Man: Brand New Day":"2026-07-31",
+  /* Marvel — X-Men (Fox) */
+  "X-Men":"2000-07-14","X2: X-Men United":"2003-05-02","X-Men Origins: Wolverine":"2009-05-01",
+  "X-Men: Le Commencement":"2011-06-03","Wolverine : Le Combat de l'immortel":"2013-07-26","X-Men: Days of Future Past":"2014-05-23",
+  "Deadpool":"2016-02-12","Logan":"2017-03-03","Deadpool 2":"2018-05-18","Les Nouveaux Mutants":"2020-08-28",
+  /* Marvel — Sony */
+  "Venom":"2018-10-05","Venom: Let There Be Carnage":"2021-10-01","Morbius":"2022-04-01",
+  "Madame Web":"2024-02-14","Venom: The Last Dance":"2024-10-25","Kraven the Hunter":"2024-12-13",
+  /* Marvel — Spider-Man (hors MCU) */
+  "Spider-Man":"2002-05-03","Spider-Man 2":"2004-06-30","Spider-Man 3":"2007-05-04",
+  "The Amazing Spider-Man":"2012-07-03","The Amazing Spider-Man : Le Destin d'un héros":"2014-05-02",
+  "Spider-Man : New Generation":"2018-12-14","Spider-Man : Across the Spider-Verse":"2023-06-02",
+  /* Marvel — Séries Netflix (1re diffusion) */
+  "Daredevil (Netflix)":"2015-04-10","Jessica Jones":"2015-11-20","Luke Cage":"2016-09-30",
+  "Iron Fist":"2017-03-17","The Defenders":"2017-08-18","The Punisher":"2017-11-17",
+};
+
+/* ============ PLATEFORMES (SVOD — mode d'affichage des pastilles) ============ */
+/* Disponibilité par abonnement (hors location / VOD), à titre indicatif pour la
+   FRANCE — la source exacte reste le bouton ▶ (JustWatch). Par défaut, la plateforme
+   est déduite de l'univers du titre (voir platformsFor dans app.js) ; ce tableau ne
+   sert qu'aux exceptions par titre. Clé = titre exact, valeur = liste de plateformes. */
+const PLAT_META = {
+  disney:{label:"Disney+"}, netflix:{label:"Netflix"}, prime:{label:"Prime Video"},
+  canal:{label:"Canal+"}, max:{label:"Max"}, paramount:{label:"Paramount+"}, apple:{label:"Apple TV+"},
+};
+const WATCH = {
+  /* exceptions par titre (sinon défaut par univers) — ex. "Morbius":["disney"] */
+};
+
+/* ============ AFFICHES / VIGNETTES ============ */
+/* Affiche par titre. Valeur = identifiant IMDb (ex. "tt0371746") : l'affiche est
+   servie par le CDN public metahub (sans clé). On peut aussi mettre une URL d'image
+   directe. Si l'image manque / est indisponible / hors ligne, une tuile de secours
+   (dégradé aux couleurs de l'univers + titre) s'affiche automatiquement.
+   Clé = titre exact (ou "titre|era" pour lever une ambiguïté). */
+const POSTERS = {
+  /* MCU — films */
+  "Iron Man":"tt0371746","L'Incroyable Hulk":"tt0800080","Iron Man 2":"tt1228705",
+  "Thor":"tt0800369","Captain America: First Avenger":"tt0458339","Avengers":"tt0848228",
+  "Iron Man 3":"tt1300854","Thor: Le Monde des ténèbres":"tt1981115","Captain America: Le Soldat de l'hiver":"tt1843866",
+  "Les Gardiens de la Galaxie":"tt2015381","Les Gardiens de la Galaxie Vol. 2":"tt3896198","Avengers: L'Ère d'Ultron":"tt2395427",
+  "Ant-Man":"tt0478970","Captain America: Civil War":"tt3498820","Black Widow":"tt3480822",
+  "Black Panther":"tt1825683","Spider-Man: Homecoming":"tt2250912","Doctor Strange":"tt1211837",
+  "Thor: Ragnarok":"tt3501632","Avengers: Infinity War":"tt4154756","Ant-Man et la Guêpe":"tt5095030",
+  "Captain Marvel":"tt4154664","Avengers: Endgame":"tt4154796","Spider-Man: Far From Home":"tt6320628",
+  "Shang-Chi et la Légende des Dix Anneaux":"tt9376612","Les Éternels":"tt9032400","Spider-Man: No Way Home":"tt10872600",
+  "Doctor Strange in the Multiverse of Madness":"tt9419884","Thor: Love and Thunder":"tt10648342","Black Panther: Wakanda Forever":"tt9114286",
+  "Ant-Man et la Guêpe: Quantumania":"tt10954600","Les Gardiens de la Galaxie Vol. 3":"tt6791350","The Marvels":"tt10676048",
+  "Deadpool & Wolverine":"tt6263850","Captain America: Brave New World":"tt14513804","Thunderbolts*":"tt20969586",
+  "Les Quatre Fantastiques: Premiers Pas":"tt10676052","Spider-Man: Brand New Day":"tt22084616",
+  /* MCU — séries & spéciaux */
+  "WandaVision":"tt9140554","Falcon et le Soldat de l'Hiver":"tt9208876","Loki — Saison 1":"tt9140560","Loki — Saison 2":"tt9140560",
+  "What If…? — Saison 1":"tt10168312","Hawkeye":"tt10160804","Moon Knight":"tt10234724","Ms. Marvel":"tt10857160",
+  "She-Hulk: Avocate":"tt10857164","Werewolf by Night":"tt19893542","Secret Invasion":"tt13157618",
+  "Echo":"tt13966962","Agatha All Along":"tt15571732","Daredevil: Born Again":"tt18923754","Ironheart":"tt13623126",
+  /* X-Men (Fox) */
+  "X-Men":"tt0120903","X2: X-Men United":"tt0290334","X-Men Origins: Wolverine":"tt0458525",
+  "X-Men: Le Commencement":"tt1270798","Wolverine : Le Combat de l'immortel":"tt1430132","X-Men: Days of Future Past":"tt1877832",
+  "Deadpool":"tt1431045","Logan":"tt3315342","Deadpool 2":"tt5463162","Les Nouveaux Mutants":"tt4682266",
+  /* Sony */
+  "Venom":"tt1270797","Venom: Let There Be Carnage":"tt7097896","Morbius":"tt5108870",
+  "Madame Web":"tt11057302","Venom: The Last Dance":"tt16366836","Kraven the Hunter":"tt8790086",
+  /* Spider-Man (hors MCU) */
+  "Spider-Man":"tt0145487","Spider-Man 2":"tt0316654","Spider-Man 3":"tt0413300",
+  "The Amazing Spider-Man":"tt0948470","The Amazing Spider-Man : Le Destin d'un héros":"tt1872181",
+  "Spider-Man : New Generation":"tt4633694","Spider-Man : Across the Spider-Verse":"tt9362722",
+  /* Séries Netflix (Defenders) */
+  "Daredevil (Netflix)":"tt3322312","Jessica Jones":"tt2357547","Luke Cage":"tt3322314",
+  "Iron Fist":"tt3322310","The Defenders":"tt4508902","The Punisher":"tt5675620",
+  /* ===== Autres univers (affiches vérifiées via IMDb) ===== */
+  /* Star Wars */
+  "Young Jedi Adventures":"tt20674124","The Acolyte":"tt12262202","Tales of the Jedi":"tt20723374",
+  "Épisode I — La Menace fantôme":"tt0120915","Épisode II — L'Attaque des clones":"tt0121765","The Clone Wars (film + série)":"tt0458290",
+  "Épisode III — La Revanche des Sith":"tt0121766","Tales of the Empire":"tt32019314","The Bad Batch":"tt12708542",
+  "Solo: A Star Wars Story":"tt3778644","Obi-Wan Kenobi":"tt8466564","Star Wars Rebels":"tt2930604",
+  "Andor":"tt9253284","Rogue One":"tt3748528","Épisode IV — Un nouvel espoir":"tt0076759",
+  "Épisode V — L'Empire contre-attaque":"tt0080684","Épisode VI — Le Retour du Jedi":"tt0086190","The Mandalorian (Saisons 1-3)":"tt8111088",
+  "The Book of Boba Fett":"tt13668894","Ahsoka":"tt13622776","Skeleton Crew":"tt20600980",
+  "The Mandalorian & Grogu":"tt30825738","Star Wars Resistance":"tt8336340","Épisode VII — Le Réveil de la Force":"tt2488496",
+  "Épisode VIII — Les Derniers Jedi":"tt2527336","Épisode IX — L'Ascension de Skywalker":"tt2527338","Star Wars: Starfighter":"tt28069611",
+  /* Le Seigneur des Anneaux */
+  "Les Anneaux de Pouvoir":"tt7631058","La Guerre des Rohirrim":"tt14824600","Le Hobbit : Un voyage inattendu":"tt0903624",
+  "Le Hobbit : La Désolation de Smaug":"tt1170358","Le Hobbit : La Bataille des Cinq Armées":"tt2310332","Le Chasseur de Gollum":"tt32328070",
+  "Le Seigneur des Anneaux : La Communauté de l'Anneau":"tt0120737","Le Seigneur des Anneaux : Les Deux Tours":"tt0167261","Le Seigneur des Anneaux : Le Retour du Roi":"tt0167260",
+  /* MonsterVerse */
+  "Kong: Skull Island":"tt3731562","Skull Island":"tt13929756","Godzilla":"tt0831387",
+  "Monarch: Legacy of Monsters":"tt17220216","Godzilla: King of the Monsters":"tt3741700","Godzilla vs. Kong":"tt5034838",
+  "Godzilla x Kong: The New Empire":"tt14539740",
+  /* Jurassic Park */
+  "Jurassic Park":"tt0107290","Le Monde perdu : Jurassic Park":"tt0119567","Jurassic Park III":"tt0163025",
+  "Jurassic World":"tt0369610","Jurassic World : La Colo du Crétacé":"tt10436228","Jurassic World : Fallen Kingdom":"tt4881806",
+  "Jurassic World : Le Monde d'après":"tt8041270","Jurassic World : La Théorie du chaos":"tt29899148","Jurassic World : Renaissance":"tt31036941",
+  /* James Bond */
+  "James Bond 007 contre Dr No":"tt0055928","Bons baisers de Russie":"tt0057076","Goldfinger":"tt0058150",
+  "Opération Tonnerre":"tt0059800","On ne vit que deux fois":"tt0062512","Au service secret de Sa Majesté":"tt0064757",
+  "Les diamants sont éternels":"tt0066995","Vivre et laisser mourir":"tt0070328","L'Homme au pistolet d'or":"tt0071807",
+  "L'Espion qui m'aimait":"tt0076752","Moonraker":"tt0079574","Rien que pour vos yeux":"tt0082398",
+  "Octopussy":"tt0086034","Dangereusement vôtre":"tt0090264","Tuer n'est pas jouer":"tt0093428",
+  "Permis de tuer":"tt0097742","GoldenEye":"tt0113189","Demain ne meurt jamais":"tt0120347",
+  "Le monde ne suffit pas":"tt0143145","Meurs un autre jour":"tt0246460","Casino Royale":"tt0381061",
+  "Quantum of Solace":"tt0830515","Skyfall":"tt1074638","Spectre":"tt2379713",
+  "Mourir peut attendre":"tt2382320",
+  /* Wizarding World */
+  "Les Animaux fantastiques":"tt3183660","Les Animaux fantastiques : Les Crimes de Grindelwald":"tt4123430","Les Animaux fantastiques : Les Secrets de Dumbledore":"tt4123432",
+  "Harry Potter à l'école des sorciers":"tt0241527","Harry Potter et la Chambre des secrets":"tt0295297","Harry Potter et le Prisonnier d'Azkaban":"tt0304141",
+  "Harry Potter et la Coupe de feu":"tt0330373","Harry Potter et l'Ordre du Phénix":"tt0373889","Harry Potter et le Prince de sang-mêlé":"tt0417741",
+  "Harry Potter et les Reliques de la Mort — 1ʳᵉ partie":"tt0926084","Harry Potter et les Reliques de la Mort — 2ᵉ partie":"tt1201607","Harry Potter (série HBO)":"tt13918446",
+  /* DC */
+  "Creature Commandos":"tt26545355","Superman":"tt5950044","Peacemaker (Saison 2)":"tt13146488",
+  "Supergirl":"tt8814476","Clayface":"tt34890576","Lanterns":"tt26545992",
+  "Superman: Man of Tomorrow":"tt37833661","Man of Steel":"tt0770828","Batman v Superman : L'Aube de la Justice":"tt2975590",
+  "Suicide Squad":"tt1386697","Wonder Woman":"tt0451279","Justice League":"tt0974015",
+  "Aquaman":"tt1477834","Shazam!":"tt0448115","Birds of Prey":"tt7713068",
+  "Wonder Woman 1984":"tt7126948","The Suicide Squad":"tt6334354","Black Adam":"tt6443346",
+  "Shazam! La Rage des Dieux":"tt10151854","The Flash":"tt0439572","Blue Beetle":"tt9362930",
+  "Aquaman et le Royaume perdu":"tt9663764","Joker":"tt7286456","The Batman":"tt1877830",
+  "Joker: Folie à Deux":"tt11315808","The Batman – Part II":"tt19850008",
+  /* Conjuring */
+  "La Nonne":"tt5814060","Annabelle : La Création du mal":"tt5140878","La Nonne 2":"tt10160976",
+  "Annabelle":"tt3322940","Conjuring : Les Dossiers Warren":"tt1457767","Annabelle : La Maison du mal":"tt8350360",
+  "La Malédiction de la Dame blanche":"tt4913966","Conjuring 2 : Le Cas Enfield":"tt3065204","Conjuring : Sous l'emprise du Diable":"tt7069210",
+  "Conjuring : Les Derniers Rites":"tt22898462",
+  /* Fast & Furious */
+  "Fast and Furious 1":"tt0232500","Fast and Furious 2":"tt0322259","Fast and Furious 4":"tt1013752",
+  "Fast and Furious 5":"tt1596343","Fast and Furious 6":"tt1905041","Fast and Furious 3":"tt0463985",
+  "Fast and Furious 7":"tt2820852","Fast and Furious 8":"tt4630562","Fast and Furious 9":"tt5433138",
+  "Fast and Furious 10":"tt5433140","Hobbs & Shaw":"tt6806448",
+  /* Mission: Impossible */
+  "Mission: Impossible":"tt0117060","Mission: Impossible 2":"tt0120755","Mission: Impossible III":"tt0317919",
+  "Mission: Impossible – Protocole fantôme":"tt1229238","Mission: Impossible – Rogue Nation":"tt2381249","Mission: Impossible – Fallout":"tt4912910",
+  "Mission: Impossible – Dead Reckoning":"tt9603212","Mission: Impossible – The Final Reckoning":"tt9603208",
+  /* Alien / Predator */
+  "Prey":"tt11866324","Predator: Killer of Killers":"tt36463894","Predator":"tt0093773",
+  "Predator 2":"tt0100403","Predators":"tt1424381","The Predator":"tt3829266",
+  "Predator: Badlands":"tt31227572","Alien vs. Predator":"tt0370263","Aliens vs. Predator: Requiem":"tt0758730",
+  "Prometheus":"tt1446714","Alien: Covenant":"tt2316204","Alien: Earth":"tt13623632",
+  "Alien":"tt0078748","Alien: Romulus":"tt18412256","Aliens":"tt0090605",
+  "Alien 3":"tt0103644","Alien Resurrection":"tt0118583",
+  /* Scream */
+  "Scream|1996":"tt0117571","Scream 2":"tt0120082","Scream 3":"tt0134084",
+  "Scream 4":"tt1262416","Scream|2022":"tt11245972","Scream VI":"tt17663992",
+  "Scream 7":"tt27047903",
+  /* Rocky / Creed */
+  "Rocky":"tt0075148","Rocky II":"tt0079817","Rocky III":"tt0084602",
+  "Rocky IV":"tt0089927","Rocky V":"tt0100507","Rocky Balboa":"tt0479143",
+  "Creed":"tt3076658","Creed II":"tt6343314","Creed III":"tt11145118",
+  "Creed IV":"tt30060782",
+  /* Pirates des Caraïbes */
+  "La Malédiction du Black Pearl":"tt0325980","Le Secret du coffre maudit":"tt0383574","Jusqu'au bout du monde":"tt0449088",
+  "La Fontaine de Jouvence":"tt1298650","La Vengeance de Salazar":"tt1790809",
+  /* Terminator */
+  "Terminator":"tt0088247","Terminator 2 : Le Jugement dernier":"tt0103064","Terminator 3 : Le Soulèvement des machines":"tt0181852",
+  "Terminator Renaissance":"tt0438488","Terminator Genisys":"tt1340138","Terminator : Dark Fate":"tt6450804",
+  "Terminator Zero":"tt14153236",
+  /* La Planète des Singes */
+  "La Planète des singes|1968":"tt0063442","Le Secret de la planète des singes":"tt0065462","Les Évadés de la planète des singes":"tt0067065",
+  "La Conquête de la planète des singes":"tt0068408","La Bataille de la planète des singes":"tt0069768","La Planète des singes|2001":"tt0133152",
+  "Les Origines":"tt1318514","L'Affrontement":"tt2103281","Suprématie":"tt3450958",
+  "Le Nouveau Royaume":"tt11389872",
+  /* Transformers */
+  "Transformers":"tt0418279","Transformers 2 : La Revanche":"tt1055369","Transformers 3 : La Face cachée de la Lune":"tt1399103",
+  "Transformers : L'Âge de l'extinction":"tt2109248","Transformers : The Last Knight":"tt3371366","Bumblebee":"tt4701182",
+  "Transformers : Rise of the Beasts":"tt5090568","Transformers One":"tt8864596",
+  /* Dune */
+  "Dune|2021":"tt1160419","Dune : Deuxième Partie":"tt15239678","Dune : Troisième Partie":"tt31378509",
+  "Dune: Prophecy":"tt10466872","Dune|1984":"tt0087182",
+  /* Indiana Jones */
+  "Indiana Jones et le Temple maudit":"tt0087469","Les Aventuriers de l'arche perdue":"tt0082971","Indiana Jones et la Dernière Croisade":"tt0097576",
+  "Indiana Jones et le Royaume du crâne de cristal":"tt0367882","Indiana Jones et le Cadran de la destinée":"tt1462764",
+  /* Hunger Games */
+  "La Ballade du serpent et de l'oiseau chanteur":"tt10545296","Sunrise on the Reaping":"tt32558705","Hunger Games":"tt1392170",
+  "Hunger Games : L'Embrasement":"tt1951264","Hunger Games : La Révolte, partie 1":"tt1951265","Hunger Games : La Révolte, partie 2":"tt1951266",
+  /* Twilight */
+  "Twilight, chapitre 1 : Fascination":"tt1099212","Twilight, chapitre 2 : Tentation":"tt1259571","Twilight, chapitre 3 : Hésitation":"tt1325004",
+  "Twilight, chapitre 4 : Révélation, partie 1":"tt1324999","Twilight, chapitre 4 : Révélation, partie 2":"tt1673434",
+  /* Saw */
+  "Saw":"tt0387564","Saw 2":"tt0432348","Saw 3":"tt0489270",
+  "Saw 4":"tt0890870","Saw 5":"tt1132626","Saw 6":"tt1233227",
+  "Saw 3D : Chapitre final":"tt1477076","Jigsaw":"tt3348730","Spiral : L'Héritage de Saw":"tt10342730",
+  "Saw X":"tt21807222",
+  /* Matrix */
+  "Matrix":"tt0133093","Matrix Reloaded":"tt0234215","Matrix Revolutions":"tt0242653",
+  "Animatrix":"tt0328832","Matrix Resurrections":"tt10838180",
+  /* Star Trek */
+  "Star Trek, le film":"tt0079945","Star Trek II : La Colère de Khan":"tt0084726","Star Trek III : À la recherche de Spock":"tt0088170",
+  "Star Trek IV : Retour sur Terre":"tt0092007","Star Trek V : L'Ultime Frontière":"tt0098382","Star Trek VI : Terre inconnue":"tt0102975",
+  "Star Trek : Générations":"tt0111280","Star Trek : Premier Contact":"tt0117731","Star Trek : Insurrection":"tt0120844",
+  "Star Trek : Nemesis":"tt0253754","Star Trek":"tt0796366","Star Trek Into Darkness":"tt1408101",
+  "Star Trek Sans limites":"tt2660888",
+  /* American Pie */
+  "American Pie":"tt0163651","American Pie 2":"tt0252866","American Pie : Marions-les !":"tt0328828",
+  "American Pie : Les Retrouvailles":"tt1605630","American Pie présente : No Limit !":"tt0436058","American Pie présente : Campus en folie":"tt0808146",
+  "American Pie présente : Beta House":"tt0974959","American Pie présente : Les Sex Commandements":"tt1407050","American Pie présente : Girls' Rules":"tt11771594",
+  /* Astérix et Obélix */
+  "Astérix et Obélix contre César":"tt0133385","Astérix & Obélix : Mission Cléopâtre":"tt0250223","Astérix aux Jeux olympiques":"tt0463872",
+  "Astérix et Obélix : Au service de Sa Majesté":"tt1597522","Astérix et Obélix : L'Empire du Milieu":"tt11210390","Astérix le Gaulois":"tt0061369",
+  "Astérix et Cléopâtre":"tt0062687","Les Douze Travaux d'Astérix":"tt0072901","Astérix et la Surprise de César":"tt0088748",
+  "Astérix chez les Bretons":"tt0090667","Astérix et le Coup du menhir":"tt0096842","Astérix et les Indiens":"tt0109162",
+  "Astérix et les Vikings":"tt0371552","Astérix : Le Domaine des dieux":"tt3759416","Astérix : Le Secret de la potion magique":"tt8001346",
+  "Astérix et Obélix : Le Combat des chefs":"tt14164922",
+  /* Taxi */
+  "Taxi":"tt0152930","Taxi 2":"tt0183869","Taxi 3":"tt0295721",
+  "Taxi 4":"tt0804540","Taxi 5":"tt7238392",
+};
+
 /* ============ CATÉGORIES ============ */
 /* Regroupe les univers par genre pour filtrer la navbar. « all » = tout afficher. */
 const CATEGORIES = [
@@ -320,12 +556,12 @@ const CATEGORIES = [
 /* ============ UNIVERSES ============ */
 const UNIVERSES = [
   {
-    id:"marvel", name:"Marvel", color:"#e23636",
-    subtitle:'Ordre chronologique (chronologie interne de l\'univers) · Objectif : <b>Avengers : Doomsday</b> (déc. 2026)',
+    id:"marvel", name:"Marvel", color:"#e23636", releaseOrder:true,
+    subtitle:'Le MCU dans l\'ordre de l\'histoire, puis les sagas bonus (X-Men, Sony, Spider-Man, Defenders) · Objectif : <b>Avengers : Doomsday</b> (déc. 2026)',
     countdown:{label:"Sortie Doomsday", date:"2026-12-18"},
     footer:'« Frise chronologique » = ordre des événements dans l\'histoire, pas l\'ordre de sortie au cinéma.',
     data:[
-      {saga:"SAGA DE L'INFINI — Origines", desc:"Le début de tout. Indispensable.", items:[
+      {saga:"SAGA DE L'INFINI — Origines", group:"MCU", desc:"Le début de tout. Indispensable.", items:[
         {t:"Captain America: First Avenger", s:"Steve Rogers pendant la 2ᵈᵉ Guerre mondiale", era:"1943-45", key:true},
         {t:"Captain Marvel", s:"Carol Danvers, avant les Avengers", era:"1995", key:true},
         {t:"Iron Man", s:"La naissance du MCU", era:"2010", key:true},
@@ -334,7 +570,7 @@ const UNIVERSES = [
         {t:"Thor", era:"2011", key:true},
         {t:"Avengers", s:"La première réunion", era:"2012", key:true},
       ]},
-      {saga:"SAGA DE L'INFINI — Phase 2 & 3", desc:"Montée en puissance vers Thanos.", items:[
+      {saga:"SAGA DE L'INFINI — Phase 2 & 3", group:"MCU", desc:"Montée en puissance vers Thanos.", items:[
         {t:"Iron Man 3", era:"2012"},
         {t:"Thor: Le Monde des ténèbres", s:"Optionnel, mais utile pour les Pierres", era:"2013"},
         {t:"Captain America: Le Soldat de l'hiver", s:"Un sommet du MCU", era:"2014", key:true},
@@ -353,7 +589,7 @@ const UNIVERSES = [
         {t:"Avengers: Endgame", s:"Le grand final — et le « Blip »", era:"2018 / 2023", key:true},
         {t:"Spider-Man: Far From Home", s:"Épilogue de la Saga de l'Infini", era:"2024", key:true},
       ]},
-      {saga:"SAGA DU MULTIVERS — La route vers Doomsday", desc:"Films et séries Disney+ mêlés dans l'ordre de l'histoire. Le plus important pour préparer les nouveaux films.", items:[
+      {saga:"SAGA DU MULTIVERS — La route vers Doomsday", group:"MCU", desc:"Films et séries Disney+ mêlés dans l'ordre de l'histoire. Le plus important pour préparer les nouveaux films.", items:[
         {t:"WandaVision", s:"quelques semaines après Endgame", era:"2023", type:"serie", key:true},
         {t:"Falcon et le Soldat de l'Hiver", s:"le nouveau Captain America", era:"2024", type:"serie"},
         {t:"Loki — Saison 1", s:"ouvre le multivers et présente Kang", era:"∞ TVA", type:"serie", doom:true},
@@ -385,26 +621,47 @@ const UNIVERSES = [
         {t:"Les Quatre Fantastiques: Premiers Pas", s:"Univers parallèle — clé pour Doomsday", era:"—", doom:true},
         {t:"Spider-Man: Brand New Day", s:"après No Way Home · au cinéma en juillet 2026", era:"2027", key:true, doom:true},
       ]},
-      {saga:"BONUS — Les X-Men (films Fox, hors MCU)", desc:"Le casting historique revient dans Doomsday : Patrick Stewart, Ian McKellen, James Marsden… Utile mais pas obligatoire.", items:[
-        {t:"X-Men", s:"Xavier, Magneto, Mystique, Cyclope", era:"2000"},
-        {t:"X2: X-Men United", s:"introduit Diablo (Nightcrawler)", era:"2003"},
-        {t:"X-Men: Le Commencement", s:"l'amitié Xavier / Magneto", era:"2011"},
-        {t:"X-Men: Days of Future Past", s:"voyage temporel — thème proche du MCU", era:"2014"},
-        {t:"Logan", s:"la fin d'une ère, essentiel thématiquement", era:"2017"},
+      {saga:"BONUS — Les X-Men (films Fox, hors MCU)", group:"X-Men (Fox)", desc:"La saga Fox des mutants (films X-Men, Wolverine et Deadpool), classée dans l'ordre de l'histoire — l'année où se déroule chaque film. La chronologie Fox est célèbre pour ses paradoxes (Days of Future Past réécrit la suite). Le casting historique revient dans Doomsday (Patrick Stewart, Ian McKellen, Hugh Jackman…).", items:[
+        {t:"X-Men: Le Commencement", s:"First Class — la crise de Cuba, l'amitié Xavier / Magneto", era:"1962", type:"film"},
+        {t:"X-Men: Days of Future Past", s:"1973 (et un futur dévasté en 2023) : le point de bascule de la saga", era:"1973", type:"film"},
+        {t:"X-Men Origins: Wolverine", s:"les origines de Logan et de Weapon X", era:"1979", type:"film"},
+        {t:"X-Men", s:"Xavier, Magneto, Mystique, Cyclope", era:"2000", type:"film"},
+        {t:"X2: X-Men United", s:"introduit Diablo (Nightcrawler)", era:"2003", type:"film"},
+        {t:"Wolverine : Le Combat de l'immortel", s:"The Wolverine — au Japon, après la trilogie", era:"2013", type:"film"},
+        {t:"Deadpool", s:"le mercenaire déjanté — R", era:"2016", type:"film"},
+        {t:"Deadpool 2", s:"avec Cable et la X-Force — R", era:"2018", type:"film"},
+        {t:"Les Nouveaux Mutants", s:"les jeunes mutants façon film d'horreur", era:"présent", type:"film"},
+        {t:"Logan", s:"la fin d'une ère, un adieu bouleversant", era:"2029", type:"film"},
       ]},
-      {saga:"SPIDER-MAN — La trilogie de Sam Raimi (hors MCU)", desc:"Le Spider-Man de Tobey Maguire.", items:[
+      {saga:"BONUS — L'univers Sony (hors MCU)", group:"Sony", desc:"Les films Sony autour des personnages Spider-Man, sans lien direct avec le MCU. Ordre de sortie.", items:[
+        {t:"Venom", s:"Eddie Brock et le symbiote", era:"2018", type:"film"},
+        {t:"Venom: Let There Be Carnage", s:"face à Carnage", era:"2021", type:"film"},
+        {t:"Morbius", s:"le vampire vivant", era:"2022", type:"film"},
+        {t:"Madame Web", s:"la voyante du Spider-univers", era:"2024", type:"film"},
+        {t:"Venom: The Last Dance", s:"le dernier acte d'Eddie & Venom", era:"2024", type:"film"},
+        {t:"Kraven the Hunter", s:"le chasseur, en R-rated", era:"2024", type:"film"},
+      ]},
+      {saga:"SPIDER-MAN — La trilogie de Sam Raimi (hors MCU)", group:"Spider-Man (hors MCU)", desc:"Le Spider-Man de Tobey Maguire.", items:[
         {t:"Spider-Man", s:"Le film fondateur (2002)", era:"2002", type:"film"},
         {t:"Spider-Man 2", era:"2004", type:"film"},
         {t:"Spider-Man 3", era:"2007", type:"film"},
       ]},
-      {saga:"THE AMAZING SPIDER-MAN (hors MCU)", desc:"Le Spider-Man d'Andrew Garfield.", items:[
+      {saga:"THE AMAZING SPIDER-MAN (hors MCU)", group:"Spider-Man (hors MCU)", desc:"Le Spider-Man d'Andrew Garfield.", items:[
         {t:"The Amazing Spider-Man", era:"2012", type:"film"},
         {t:"The Amazing Spider-Man : Le Destin d'un héros", era:"2014", type:"film"},
       ]},
-      {saga:"SPIDER-VERSE (animation)", desc:"Le multivers animé de Miles Morales.", items:[
+      {saga:"SPIDER-VERSE (animation)", group:"Spider-Man (hors MCU)", desc:"Le multivers animé de Miles Morales.", items:[
         {t:"Spider-Man : New Generation", s:"Into the Spider-Verse", era:"2018", type:"anime"},
         {t:"Spider-Man : Across the Spider-Verse", era:"2023", type:"anime"},
         {t:"Spider-Man : Beyond the Spider-Verse", s:"À venir au cinéma", era:"à venir", type:"anime"},
+      ]},
+      {saga:"LA SAGA DES DEFENDERS — séries Netflix (canon MCU)", group:"Netflix — Defenders", desc:"Les séries Marvel « street-level » de Netflix (2015-2019). D'abord à part, elles sont désormais officiellement intégrées à la chronologie du MCU (confirmé par Marvel Studios) : Daredevil se poursuit dans Daredevil: Born Again. Aujourd'hui sur Disney+.", items:[
+        {t:"Daredevil (Netflix)", s:"Matt Murdock, l'homme sans peur — 3 saisons", era:"2015-2018", type:"serie"},
+        {t:"Jessica Jones", s:"détective privée aux super-pouvoirs — 3 saisons", era:"2015-2019", type:"serie"},
+        {t:"Luke Cage", s:"le héros incassable de Harlem — 2 saisons", era:"2016-2018", type:"serie"},
+        {t:"Iron Fist", s:"Danny Rand, le poing de fer — 2 saisons", era:"2017-2018", type:"serie"},
+        {t:"The Defenders", s:"les quatre héros réunis — mini-série", era:"2017", type:"serie"},
+        {t:"The Punisher", s:"Frank Castle — 2 saisons", era:"2017-2019", type:"serie"},
       ]},
     ],
   },
@@ -936,8 +1193,8 @@ const UNIVERSES = [
       {saga:"LA SAGA KATNISS", desc:"Katniss Everdeen, de tribut à symbole de la révolution.", items:[
         {t:"Hunger Games", s:"le film d'origine (2012)", era:"an 74", type:"film", key:true},
         {t:"Hunger Games : L'Embrasement", era:"an 75", type:"film", key:true},
-        {t:"Hunger Games : La Révolte, partie 1", era:"la révolte", type:"film"},
-        {t:"Hunger Games : La Révolte, partie 2", s:"le final de la saga", era:"la révolte", type:"film", key:true},
+        {t:"Hunger Games : La Révolte, partie 1", era:"an 75", type:"film"},
+        {t:"Hunger Games : La Révolte, partie 2", s:"le final de la saga", era:"an 76", type:"film", key:true},
       ]},
     ],
   },

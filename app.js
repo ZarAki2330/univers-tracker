@@ -19,21 +19,25 @@ function localStorage_get(k){ try{ return localStorage.getItem(k); }catch(e){ re
 function localStorage_set(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
 function loadStore(uid){ try{ return JSON.parse(localStorage_get('tracker_'+uid)||'{}'); }catch(e){ return {}; } }
 function saveStore(uid,obj){ localStorage_set('tracker_'+uid, JSON.stringify(obj)); }
+/* Respecte « prefers-reduced-motion » pour les défilements animés (scrollIntoView / scrollTo) */
+function smoothBehavior(){ try{ return matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'; }catch(e){ return 'smooth'; } }
 
 /* ============ BUILD TABS ============ */
 const tabsEl=document.getElementById('tabs');
 UNIVERSES.forEach(u=>{
   const t=document.createElement('button');
   t.className='tab'+(u.id===activeId?' active':'');
-  t.dataset.uid=u.id;
-  t.innerHTML=`<span class="dot" style="background:${u.color}"></span>${u.name}`;
+  t.type='button'; t.dataset.uid=u.id;
+  t.setAttribute('aria-pressed', u.id===activeId?'true':'false');
+  t.innerHTML=`<span class="dot" style="background:${u.color}" aria-hidden="true"></span>${u.name}`;
   t.addEventListener('click',()=>selectUniverse(u.id));
   tabsEl.appendChild(t);
 });
 const soon=document.createElement('button');
 soon.className='tab soon';
+soon.type='button'; soon.tabIndex=-1; soon.setAttribute('aria-hidden','true');
 soon.title="D'autres univers arriveront ici";
-soon.innerHTML=`<span class="dot" style="background:#5a6072"></span>＋ Bientôt`;
+soon.innerHTML=`<span class="dot" style="background:#5a6072" aria-hidden="true"></span>＋ Bientôt`;
 tabsEl.appendChild(soon);
 /* amener l'onglet actif dans le champ de vision de la navbar au chargement */
 try{ const at=tabsEl.querySelector('.tab.active'); if(at) at.scrollIntoView({inline:'center',block:'nearest'}); }catch(e){}
@@ -44,7 +48,7 @@ let activeCat=localStorage_get('tracker_cat')||'all';
 if(typeof CATEGORIES==='undefined' || !CATEGORIES.some(c=>c.id===activeCat)) activeCat='all';
 function uniInCat(uid,catId){ if(catId==='all') return true; const c=CATEGORIES.find(x=>x.id===catId); return !!(c&&c.ids&&c.ids.indexOf(uid)>=0); }
 function applyCategory(){
-  document.querySelectorAll('#cats .cat-chip').forEach(ch=>ch.classList.toggle('active',ch.dataset.cat===activeCat));
+  document.querySelectorAll('#cats .cat-chip').forEach(ch=>{ const on=ch.dataset.cat===activeCat; ch.classList.toggle('active',on); ch.setAttribute('aria-pressed',on?'true':'false'); });
   document.querySelectorAll('#tabs .tab').forEach(t=>{
     if(t.classList.contains('soon')){ t.style.display=activeCat==='all'?'':'none'; return; }
     t.style.display=uniInCat(t.dataset.uid,activeCat)?'':'none';
@@ -65,7 +69,8 @@ if(typeof CATEGORIES!=='undefined' && catsEl){
   CATEGORIES.forEach(c=>{
     const ch=document.createElement('button');
     ch.className='cat-chip'+(c.id===activeCat?' active':'');
-    ch.dataset.cat=c.id; ch.textContent=c.name;
+    ch.type='button'; ch.dataset.cat=c.id; ch.textContent=c.name;
+    ch.setAttribute('aria-pressed', c.id===activeCat?'true':'false');
     ch.addEventListener('click',()=>selectCategory(c.id));
     catsEl.appendChild(ch);
   });
@@ -116,7 +121,7 @@ function gotoHit(h){
     const el=document.querySelector('#app .item[data-id="'+h.gi+SEP+h.ii+'"]');
     if(el){
       if(el.style.display==='none'){ setFilter('all'); }
-      el.scrollIntoView({behavior:'smooth',block:'center'});
+      el.scrollIntoView({behavior:smoothBehavior(),block:'center'});
       el.classList.add('flash'); setTimeout(()=>el.classList.remove('flash'),1700);
     }
   },70);
@@ -149,7 +154,7 @@ function showHome(){
   if(h) h.style.display='block';
   document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
   renderHome();
-  try{ window.scrollTo({top:0,behavior:'smooth'}); }catch(e){}
+  try{ window.scrollTo({top:0,behavior:smoothBehavior()}); }catch(e){}
 }
 function universeProgress(u){
   const store=loadStore(u.id);
@@ -179,20 +184,20 @@ function renderHome(){
       +'<span class="uc-count">'+pr.done+' / '+pr.total+' vus</span></button>';
   }).join('');
   home.innerHTML='<div class="wrap home-inner">'
-    +'<div class="home-hero"><div class="home-mark">🎬</div><h1 class="home-title">Ma collection</h1>'
+    +'<div class="home-hero"><h1 class="home-title">Ma collection</h1>'
     +'<div class="home-global"><div class="hg-stats">'
       +'<div class="hg-stat"><b>'+gDone+'</b><span>titres vus</span></div>'
       +'<div class="hg-stat"><b>'+gTotal+'</b><span>au total</span></div>'
       +'<div class="hg-stat"><b>'+gPct+'%</b><span>global</span></div>'
       +'<div class="hg-stat"><b>'+UNIVERSES.length+'</b><span>univers</span></div>'
     +'</div><div class="hg-bar"><i style="width:'+gPct+'%"></i></div></div></div>'
-    +'<h2 class="home-sec">🗓️ Prochaines sorties</h2><div class="home-releases">'+relHTML+'</div>'
-    +'<h2 class="home-sec">🎞️ Tes univers</h2><div class="home-grid">'+cards+'</div>'
+    +'<h2 class="home-sec">Prochaines sorties</h2><div class="home-releases">'+relHTML+'</div>'
+    +'<h2 class="home-sec">Tes univers</h2><div class="home-grid">'+cards+'</div>'
     +'</div>';
   home.querySelectorAll('[data-uid]').forEach(el=>el.addEventListener('click',()=>selectUniverse(el.dataset.uid)));
 }
 /* clic sur la marque = retour à l'accueil */
-(function(){ const brandEl=document.querySelector('.brand'); if(brandEl){ brandEl.setAttribute('title','Accueil'); brandEl.setAttribute('role','button'); brandEl.addEventListener('click',showHome); } })();
+(function(){ const brandEl=document.querySelector('.brand'); if(brandEl){ brandEl.setAttribute('title','Accueil'); brandEl.setAttribute('role','button'); brandEl.addEventListener('click',showHome); brandEl.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); showHome(); } }); } })();
 
 /* ============ RENDER ============ */
 const app=document.getElementById('app');
@@ -206,68 +211,188 @@ function selectUniverse(uid){
   document.querySelectorAll('.tab').forEach(t=>{
     const on=t.dataset.uid===uid;
     t.classList.toggle('active',on);
-    if(on) try{ t.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'}); }catch(e){}
+    if(!t.classList.contains('soon')) t.setAttribute('aria-pressed',on?'true':'false');
+    if(on) try{ t.scrollIntoView({inline:'center',block:'nearest',behavior:smoothBehavior()}); }catch(e){}
   });
   render();
 }
 
+/* ============ MODE D'AFFICHAGE : histoire vs date de sortie ============ */
+let orderMode = localStorage_get('tracker_ordermode') || 'story'; // 'story' | 'release'
+const MONTHS_FR=['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'];
+function relDate(it){ return (typeof RELEASE!=='undefined') ? (RELEASE[it.t+'|'+it.era]||RELEASE[it.t]||null) : null; }
+function fmtRel(d){ if(!d) return ''; const p=d.split('-'); const m=parseInt(p[1],10); return (m?MONTHS_FR[m-1]+' ':'')+p[0]; }
+
+/* Phase du MCU déduite de la date de sortie (frontières officielles).
+   P1 : 2008–2012 · P2 : 2013–2015 · P3 : 2016–2019 · P4 : 2021–2022 ·
+   P5 : 2023 → Ironheart (juin 2025) · P6 : Fantastic Four (juil. 2025) → … */
+function mcuPhase(rel){
+  if(!rel) return 6;
+  if(rel<'2013-05-01') return 1;
+  if(rel<'2016-05-01') return 2;
+  if(rel<'2021-01-01') return 3;
+  if(rel<'2023-01-01') return 4;
+  if(rel<'2025-07-01') return 5;
+  return 6;
+}
+const PHASE_LABEL={1:'MCU · Phase 1 (2008–2012)',2:'MCU · Phase 2 (2013–2015)',3:'MCU · Phase 3 (2016–2019)',4:'MCU · Phase 4 (2021–2022)',5:'MCU · Phase 5 (2023–2025)',6:'MCU · Phase 6 (2025– )'};
+const PHASE_DESC={1:'Saga de l’Infini',2:'Saga de l’Infini',3:'Saga de l’Infini',4:'Saga du Multivers',5:'Saga du Multivers',6:'Saga du Multivers'};
+const GROUP_DESC={'X-Men (Fox)':'Films Fox des mutants (X-Men, Wolverine, Deadpool) — hors MCU.','Sony':'Le Spider-univers de Sony (Venom, Morbius…) — hors MCU.','Spider-Man (hors MCU)':'Les Spider-Man de Sam Raimi, The Amazing et l’animation Spider-Verse.'};
+/* Ordre d'apparition des sections en mode « sortie » : d'abord le MCU par Phases, puis les autres univers. */
+const REL_ORDER=['mcu1','mcu2','mcu3','mcu4','mcu5','mcu6','Netflix — Defenders','X-Men (Fox)','Sony','Spider-Man (hors MCU)'];
+
+/* ============ PLATEFORMES (SVOD, hors VOD) ============ */
+/* Date du jour (pour n'afficher les pastilles que sur les titres déjà sortis) */
+let TODAY_STR='9999-12-31'; try{ TODAY_STR=new Date().toISOString().slice(0,10); }catch(e){}
+/* Plateformes d'un titre : exception explicite (WATCH) sinon défaut par univers.
+   Rien tant que le titre n'est pas sorti. */
+function platformsFor(it, group){
+  const rel=relDate(it);
+  if(!rel || rel>TODAY_STR) return [];
+  const ov=(typeof WATCH!=='undefined') ? (WATCH[it.t+'|'+it.era]||WATCH[it.t]) : null;
+  if(ov) return ov;
+  if(group==='Sony' || group==='Spider-Man (hors MCU)') return ['netflix'];
+  if(group==='MCU' || group==='X-Men (Fox)' || group==='Netflix — Defenders') return ['disney'];
+  return [];
+}
+function platsHTML(it, group){
+  const list=platformsFor(it, group);
+  if(!list.length) return '';
+  const meta=(typeof PLAT_META!=='undefined')?PLAT_META:{};
+  const chips=list.map(k=>{ const m=meta[k]||{label:k}; return '<span class="plat plat-'+k+'" title="Disponible sur '+m.label+'">'+m.label+'</span>'; }).join('');
+  return '<div class="plats" aria-label="Plateformes de streaming">'+chips+'</div>';
+}
+
+/* ============ AFFICHES / VIGNETTES ============ */
+/* URL de l'affiche : identifiant IMDb (servi par metahub, sans clé) ou URL directe. */
+function posterURL(it){
+  const v=(typeof POSTERS!=='undefined') ? (POSTERS[it.t+'|'+it.era]||POSTERS[it.t]) : null;
+  if(!v) return null;
+  if(/^tt\d+$/.test(v)) return 'https://images.metahub.space/poster/medium/'+v+'/img';
+  return v;
+}
+/* Vignette : tuile de secours (titre) + vraie affiche par-dessus si disponible.
+   Si l'affiche ne charge pas (manquante / hors ligne), l'image se retire et laisse la tuile. */
+function posterHTML(it){
+  const url=posterURL(it);
+  const img = url ? '<img src="'+url+'" alt="Affiche : '+srEsc(it.t)+'" loading="lazy" onerror="this.remove()">' : '';
+  return '<div class="poster" aria-hidden="true"><span class="ph-t">'+srEsc(it.t)+'</span>'+img+'</div>';
+}
+
+/* Construit les sections à afficher selon le mode.
+   - histoire : les sagas de data.js, dans l'ordre (inchangé).
+   - sortie   : univers dissociés (MCU par Phases, X-Men Fox, Sony, Spider-Man hors-MCU),
+                chaque groupe trié par date de sortie.
+   Chaque titre garde son id d'origine (gi::ii) pour que l'avancement reste partagé entre les deux modes. */
+function buildSections(U){
+  if(!(orderMode==='release' && U.releaseOrder)){
+    return U.data.map((g,gi)=>({saga:g.saga, desc:g.desc, items:g.items.map((it,ii)=>({it,gi,ii,group:g.group})), release:false}));
+  }
+  const flat=[];
+  U.data.forEach((g,gi)=>g.items.forEach((it,ii)=>flat.push({it,gi,ii,rel:relDate(it),group:g.group||'Autres'})));
+  const map={}, sections=[];
+  function bucket(key,label,desc,x){ if(!map[key]){ map[key]={saga:label,desc:desc,items:[],release:true,_k:key}; sections.push(map[key]); } map[key].items.push(x); }
+  flat.forEach(x=>{
+    if(x.group==='MCU'){ const ph=mcuPhase(x.rel); bucket('mcu'+ph, PHASE_LABEL[ph], PHASE_DESC[ph], x); }
+    else { bucket(x.group, x.group, GROUP_DESC[x.group]||'', x); }
+  });
+  const big='9999-99-99';
+  sections.forEach(s=>s.items.sort((a,b)=>((a.rel||big)<(b.rel||big)?-1:((a.rel||big)>(b.rel||big)?1:0))));
+  sections.sort((a,b)=>{ const ia=REL_ORDER.indexOf(a._k), ib=REL_ORDER.indexOf(b._k); return (ia<0?99:ia)-(ib<0?99:ib); });
+  return sections;
+}
+
+/* Barre de sélection du mode (affichée seulement pour les univers qui déclarent releaseOrder) */
+function buildModeBar(U){
+  const bar=document.getElementById('modebar');
+  if(!bar) return;
+  if(!U.releaseOrder){ bar.hidden=true; bar.innerHTML=''; return; }
+  bar.hidden=false; bar.innerHTML='';
+  const label=document.createElement('span'); label.className='modebar-label'; label.textContent='Affichage';
+  const seg=document.createElement('div'); seg.className='seg'; seg.setAttribute('role','group'); seg.setAttribute('aria-label',"Ordre d'affichage des titres");
+  [['story','Ordre de l’histoire'],['release','Ordre de sortie']].forEach(([m,txt])=>{
+    const b=document.createElement('button'); b.type='button';
+    b.className='segbtn'+(orderMode===m?' active':'');
+    b.textContent=txt; b.setAttribute('aria-pressed', orderMode===m?'true':'false');
+    b.addEventListener('click',()=>{ if(orderMode!==m){ orderMode=m; localStorage_set('tracker_ordermode',m); render(); } });
+    seg.appendChild(b);
+  });
+  bar.appendChild(label); bar.appendChild(seg);
+}
+
 function render(){
   const U=UNIVERSES.find(u=>u.id===activeId);
+  const releaseView = orderMode==='release' && U.releaseOrder;
   document.body.dataset.theme=U.id;
-  document.getElementById('logo').innerHTML=logoMarkup(U.id);
-  document.getElementById('subtitle').innerHTML=U.subtitle;
+  const logoEl=document.getElementById('logo');
+  logoEl.innerHTML=logoMarkup(U.id);
+  logoEl.setAttribute('aria-hidden','true');
+  document.getElementById('subtitle').innerHTML = releaseView
+    ? 'Ordre de sortie au cinéma / en streaming (année de sortie)'
+    : U.subtitle;
+  buildModeBar(U);
   document.getElementById('cdWrap').firstChild.textContent=U.countdown.label;
   document.getElementById('footer').innerHTML=
-    'Astuce : clique sur un titre pour le cocher — ton avancement se sauvegarde automatiquement.<br>'+U.footer;
+    'Astuce : clique sur un titre pour le cocher — ton avancement se sauvegarde automatiquement.<br>'+
+    (releaseView ? 'Mode « Ordre de sortie » : les titres sont classés par date de sortie au cinéma (films) ou de 1re diffusion (séries), regroupés par année.' : U.footer);
 
   const store=loadStore(U.id);
   app.innerHTML="";
   const typesPresent=new Set();
 
   const sagaRefreshers=[];
-  U.data.forEach((g,gi)=>{
+  const sections=buildSections(U);
+  sections.forEach(g=>{
     const sec=document.createElement('div');
     sec.className='saga';
     const head=document.createElement('div'); head.className='saga-head';
     const h2=document.createElement('h2'); h2.textContent=g.saga;
-    const sbtn=document.createElement('button'); sbtn.className='sagabtn';
+    const sbtn=document.createElement('button'); sbtn.className='sagabtn'; sbtn.type='button';
     head.appendChild(h2); head.appendChild(sbtn);
     sec.appendChild(head);
-    const desc=document.createElement('p'); desc.textContent=g.desc; sec.appendChild(desc);
+    if(g.desc){ const desc=document.createElement('p'); desc.textContent=g.desc; sec.appendChild(desc); }
     app.appendChild(sec);
     const tl=document.createElement('div'); tl.className='timeline';
-    g.items.forEach((it,ii)=>{
+    g.items.forEach(entry=>{
+      const it=entry.it, gi=entry.gi, ii=entry.ii, grp=entry.group;
       const type=it.type||'film'; typesPresent.add(type);
       const id=gi+SEP+ii;
       const done=!!store[id];
+      const eraText = g.release ? (fmtRel(entry.rel)||it.era) : it.era;
       const typeBadge = type==='serie'?'<span class="badge serie">SÉRIE</span>'
         : type==='anime'?'<span class="badge anime">ANIMÉ</span>'
         : type==='special'?'<span class="badge special">SPÉCIAL</span>':'';
       const badgeHTML = typeBadge
-        + (it.saga?'<span class="badge core">SAGA</span>':'')
-        + (it.doom?'<span class="badge doom">DOOMSDAY</span>':'');
+        + (it.saga?'<span class="badge core">SAGA</span>':'');
+      const rv=(typeof RATINGS!=='undefined') ? (RATINGS[it.t+'|'+it.era]||RATINGS[it.t]) : null;
+      const typeWord = type==='serie'?'série':type==='anime'?'film d’animation':type==='special'?'spécial':'film';
+      const ariaLbl = it.t + (eraText?', '+eraText:'') + ', '+typeWord + (rv?', noté '+rv+' sur 10':'');
       const el=document.createElement('div');
       el.className='item'+(done?' done':'');
       el.dataset.id=id; el.dataset.key=it.key?'1':'0'; el.dataset.type=type;
       el.innerHTML=`
-        <div class="card">
-          <div class="era">${it.era}</div>
+        <div class="card" role="checkbox" tabindex="0" aria-checked="${done?'true':'false'}" aria-label="${srEsc(ariaLbl)}">
+          <div class="era" aria-hidden="true">${eraText}</div>
+          ${posterHTML(it)}
           <div class="info">
-            <div class="titlerow"><span class="tt">${it.t}</span>${badgeHTML}<span class="rating" style="display:none"></span></div>
-            ${it.s?`<div class="sub">${it.s}</div>`:''}
+            <div class="titlerow"><span class="tt">${it.t}</span>${badgeHTML}<span class="rating" aria-hidden="true" style="display:none"></span></div>
+            ${platsHTML(it, grp)}
           </div>
-          <a class="watch" href="https://www.justwatch.com/fr/recherche?q=${encodeURIComponent(it.t)}" target="_blank" rel="noopener" title="Où regarder ce titre ?" aria-label="Où regarder ce titre">▶</a>
-          <div class="check">✔</div>
-        </div>`;
-      el.querySelector('.card').addEventListener('click',()=>{
+        </div>
+        <a class="watch" href="https://www.justwatch.com/fr/recherche?q=${encodeURIComponent(it.t)}" target="_blank" rel="noopener" title="Où regarder ce titre ?" aria-label="Où regarder « ${srEsc(it.t)} » (ouvre un nouvel onglet)">▶</a>
+        <div class="check" aria-hidden="true">✔</div>`;
+      const card=el.querySelector('.card');
+      function toggleItem(){
         const now=!el.classList.contains('done');
         el.classList.toggle('done',now);
+        card.setAttribute('aria-checked', now?'true':'false');
         const st=loadStore(U.id);
         if(now) st[id]=1; else delete st[id];
         saveStore(U.id,st); updateStats(); sagaRefreshers.forEach(f=>f());
-      });
-      const wl=el.querySelector('.watch'); if(wl) wl.addEventListener('click',e=>e.stopPropagation());
-      const rv=(typeof RATINGS!=='undefined') ? (RATINGS[it.t+'|'+it.era]||RATINGS[it.t]) : null;
+      }
+      card.addEventListener('click',toggleItem);
+      card.addEventListener('keydown',e=>{ if(e.key===' '||e.key==='Enter'){ e.preventDefault(); toggleItem(); } });
+      const chk=el.querySelector('.check'); if(chk) chk.addEventListener('click',toggleItem);
       if(rv){ const rs=el.querySelector('.rating'); rs.textContent='★ '+rv; rs.style.display=''; }
       tl.appendChild(el);
     });
@@ -277,14 +402,15 @@ function render(){
       const allDone=sagaItems.length>0 && sagaItems.every(i=>i.classList.contains('done'));
       sbtn.textContent=allDone?'✔ Tout décocher':'Tout cocher';
       sbtn.classList.toggle('on',allDone);
+      sbtn.setAttribute('aria-label',(allDone?'Tout décocher':'Tout cocher')+' — '+g.saga);
     }
     sbtn.addEventListener('click',()=>{
       const allDone=sagaItems.every(i=>i.classList.contains('done'));
       const st=loadStore(U.id);
       sagaItems.forEach(i=>{
-        const id=i.dataset.id;
-        if(allDone){ i.classList.remove('done'); delete st[id]; }
-        else { i.classList.add('done'); st[id]=1; }
+        const id=i.dataset.id, c=i.querySelector('.card');
+        if(allDone){ i.classList.remove('done'); delete st[id]; if(c)c.setAttribute('aria-checked','false'); }
+        else { i.classList.add('done'); st[id]=1; if(c)c.setAttribute('aria-checked','true'); }
       });
       saveStore(U.id,st); updateStats(); sagaRefreshers.forEach(f=>f());
     });
@@ -314,29 +440,72 @@ function buildControls(U,typesPresent){
   const mk=(label,f,extra="")=>{
     const b=document.createElement('button');
     b.className='ctrl'+(f===activeFilter?' active':'')+(extra?' '+extra:'');
-    b.textContent=label; b.dataset.f=f;
+    b.type='button'; b.textContent=label; b.dataset.f=f;
+    b.setAttribute('aria-pressed', f===activeFilter?'true':'false');
     if(f!=="__reset") b.addEventListener('click',()=>{ setFilter(f); });
     return b;
   };
   controls.appendChild(mk("Tout","all"));
   TYPE_ORDER.forEach(t=>{ if(typesPresent.has(t)) controls.appendChild(mk(TYPE_LABELS[t],t)); });
   controls.appendChild(mk("À voir","todo"));
+
+  const resume=document.createElement('button');
+  resume.type='button';
+  resume.className='ctrl resume';
+  resume.innerHTML='▶ Reprendre';
+  resume.title='Aller au prochain titre non vu de cet univers';
+  resume.setAttribute('aria-label','Reprendre : aller au prochain titre non vu de cet univers');
+  resume.addEventListener('click',resumeNext);
+  controls.appendChild(resume);
+
   const reset=document.createElement('button');
-  reset.className='ctrl'; reset.style.marginLeft='auto'; reset.textContent='↺ Réinitialiser';
+  reset.type='button';
+  reset.className='ctrl reset'; reset.textContent='↺ Réinitialiser';
   reset.addEventListener('click',()=>{
     if(confirm('Effacer ton avancement pour '+U.name+' ?')){
       saveStore(U.id,{});
-      items.forEach(i=>i.classList.remove('done'));
+      items.forEach(i=>{ i.classList.remove('done'); const c=i.querySelector('.card'); if(c)c.setAttribute('aria-checked','false'); });
       updateStats();
+      render();
     }
   });
   controls.appendChild(reset);
+  controls.setAttribute('role','group');
+  controls.setAttribute('aria-label','Filtrer les titres');
 }
 
 function setFilter(f){
   activeFilter=f;
-  document.querySelectorAll('#controls .ctrl[data-f]').forEach(b=>b.classList.toggle('active',b.dataset.f===f));
+  document.querySelectorAll('#controls .ctrl[data-f]').forEach(b=>{ const on=b.dataset.f===f; b.classList.toggle('active',on); b.setAttribute('aria-pressed',on?'true':'false'); });
   applyFilter(f);
+}
+
+/* ============ BOUTON « REPRENDRE » (prochain à voir) ============ */
+/* Annonce discrète pour les lecteurs d'écran (région aria-live) */
+function announce(msg){
+  const live=document.getElementById('srLive');
+  if(live){ live.textContent=''; setTimeout(()=>{ live.textContent=msg; },30); }
+}
+/* Saute au premier titre non coché de l'univers courant : on l'affiche
+   (au besoin en retirant le filtre), on le fait défiler, on le met en
+   surbrillance et on y place le focus clavier. */
+function resumeNext(){
+  const rb=document.querySelector('#controls .ctrl.resume');
+  if(!items.length) return;
+  const next=items.find(i=>!i.classList.contains('done'));
+  if(!next){
+    announce('Bravo, tous les titres de cet univers sont déjà vus.');
+    if(rb){ const o=rb.innerHTML; rb.innerHTML='✔ Tout est vu'; setTimeout(()=>{ rb.innerHTML=o; },1800); }
+    return;
+  }
+  if(next.style.display==='none'){ setFilter('all'); }
+  next.scrollIntoView({behavior:smoothBehavior(),block:'center'});
+  next.classList.remove('flash'); void next.offsetWidth; next.classList.add('flash');
+  setTimeout(()=>next.classList.remove('flash'),1700);
+  const card=next.querySelector('.card');
+  if(card){ card.setAttribute('tabindex','-1'); card.focus({preventScroll:true}); }
+  const t=next.querySelector('.tt'), e=next.querySelector('.era');
+  announce('Prochain à voir : '+((t&&t.textContent)||'')+((e&&e.textContent)?' ('+e.textContent+')':''));
 }
 
 function applyFilter(f){
@@ -362,6 +531,8 @@ function updateStats(){
   const p=total?Math.round(done/total*100):0;
   document.getElementById('pct').textContent=p+'%';
   document.getElementById('barFill').style.width=p+'%';
+  const bar=document.querySelector('.dash .bar');
+  if(bar){ bar.setAttribute('role','progressbar'); bar.setAttribute('aria-valuemin','0'); bar.setAttribute('aria-valuemax','100'); bar.setAttribute('aria-valuenow',String(p)); bar.setAttribute('aria-label','Progression : '+done+' sur '+total+' titres vus ('+p+'%)'); }
 }
 
 /* ============ COUNTDOWN ============ */

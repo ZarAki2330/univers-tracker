@@ -12,10 +12,12 @@
 </head>
 <body data-theme="marvel">
 
+<a href="#maincontent" class="skip-link">Aller au contenu</a>
+
 <!-- ============ NAVBAR : marque + univers + thème ============ -->
 <nav class="navbar" aria-label="Navigation principale">
   <div class="nav-inner">
-    <div class="brand">
+    <div class="brand" tabindex="0" role="button" aria-label="Univers Tracker — retour à l'accueil">
       <svg class="mark" viewBox="0 0 48 48" aria-hidden="true">
         <ellipse class="orbit" cx="24" cy="24" rx="21" ry="8.5" fill="none" stroke-width="2.5" transform="rotate(32 24 24)"/>
         <ellipse class="orbit2" cx="24" cy="24" rx="21" ry="8.5" fill="none" stroke-width="2.5" transform="rotate(-32 24 24)"/>
@@ -24,26 +26,25 @@
       </svg>
       <span class="wordmark">Univers <span class="b-accent">Tracker</span></span>
     </div>
-    <div class="nav-cats" id="cats" role="tablist" aria-label="Catégories"></div>
+    <div class="nav-cats" id="cats" role="group" aria-label="Catégories d'univers"></div>
     <div class="search">
-      <input id="searchInput" type="search" placeholder="🔍 Rechercher un titre…" aria-label="Rechercher un titre dans tous les univers" autocomplete="off">
+      <input id="searchInput" type="search" placeholder="Rechercher un titre…" aria-label="Rechercher un titre dans tous les univers" autocomplete="off">
       <div class="search-results" id="searchResults" role="listbox" aria-label="Résultats de recherche"></div>
     </div>
   </div>
   <div class="nav-unis">
-    <div class="uni-nav" id="tabs" role="tablist" aria-label="Choix de l'univers"></div>
+    <div class="uni-nav" id="tabs" role="group" aria-label="Choix de l'univers"></div>
   </div>
 </nav>
 
 <!-- ============ CONTENU PRINCIPAL ============ -->
-<main class="main">
+<main class="main" id="maincontent" tabindex="-1">
 
   <section id="home" class="home"></section>
 
   <div id="tracker">
   <header>
-    <div class="logo" id="logo" aria-label="logo"></div>
-    <h1>Ma frise chronologique</h1>
+    <div class="logo" id="logo"></div>
     <p id="subtitle"></p>
   </header>
 
@@ -57,6 +58,7 @@
       <div class="bar"><i id="barFill"></i></div>
       <div class="countdown" id="cdWrap">Prochain film<br><b id="cd">—</b></div>
     </div>
+    <div class="wrap modebar" id="modebar" hidden></div>
     <div class="wrap controls" id="controls"></div>
   </div>
 
@@ -70,12 +72,15 @@
 
   <footer class="site-footer">
     <div class="wrap">
-      <span class="sf-brand">🎬 Univers Tracker</span>
+      <span class="sf-brand">Univers Tracker</span>
       <span class="sf-copy">© <span id="year">2026</span> — projet personnel. Films, séries, logos et marques appartiennent à leurs ayants droit respectifs. Notes et disponibilités fournies à titre indicatif.</span>
     </div>
   </footer>
 
 </main>
+
+<!-- Région annoncée aux lecteurs d'écran (bouton « Reprendre ») -->
+<div id="srLive" class="sr-only" role="status" aria-live="polite"></div>
 
 <!-- Données (univers, films, séries, logos) puis logique de l'application -->
 <script src="data.js"></script>
