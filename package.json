@@ -1,0 +1,14 @@
+{
+  "name": "univers-tracker",
+  "private": true,
+  "description": "Outils de vérification seulement : le site lui-même n'a aucune dépendance.",
+  "type": "module",
+  "scripts": {
+    "verifier": "node scripts/verifier-donnees.mjs",
+    "audit": "node scripts/audit-accessibilite.mjs"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "playwright": "1.65.2"
+  }
+}

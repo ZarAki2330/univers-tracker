@@ -7,3 +7,5 @@ desktop.ini
 .idea/
 *.swp
 *~
+# Outils de vérification
+node_modules/
