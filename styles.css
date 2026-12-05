@@ -565,8 +565,11 @@ footer{text-align:center;color:var(--muted);font-size:12px;margin-top:40px}
   .dash{position:static}
   .item{flex-wrap:wrap;gap:8px 10px;padding:11px 12px}
   .card{flex:1 1 100%;padding:0}
-  .plats{max-width:none;justify-content:flex-start;margin-right:auto}
+  .plats{max-width:none;justify-content:flex-start;margin-right:auto;flex-shrink:1;min-width:0}
   .tt{overflow-wrap:anywhere}
+  /* Avec une police plus large que Segoe UI, ces rangées dépassaient de quelques pixels */
+  .seg{flex-wrap:wrap;max-width:100%}
+  .segbtn{white-space:normal}
 }
 /* Téléphone en paysage : peu de hauteur, rien ne colle */
 @media(max-height:500px){.navbar,.dash{position:static}}
