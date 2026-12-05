@@ -553,3 +553,22 @@ footer{text-align:center;color:var(--muted);font-size:12px;margin-top:40px}
   .wrap{padding:0 16px}
 }
 @media(max-width:560px){.era{width:72px;font-size:10px}.card{padding:11px 12px;gap:10px}.countdown{display:none}.brand span:not(.b-logo){font-size:14px}}
+
+/* Petits écrans : la marque et la recherche partagent la première ligne de la navbar */
+@media(max-width:820px){
+  .search{order:1;flex:1 1 100px;min-width:0}
+  .search input{width:100%;max-width:none}
+}
+/* Téléphone : le tableau de bord ne colle plus (il masquait les deux tiers de l'écran)
+   et chaque carte passe sur deux lignes : titre en haut, plateformes et actions en dessous */
+@media(max-width:560px){
+  .dash{position:static}
+  .item{flex-wrap:wrap;gap:8px 10px;padding:11px 12px}
+  .card{flex:1 1 100%;padding:0}
+  .plats{max-width:none;justify-content:flex-start;margin-right:auto}
+  .tt{overflow-wrap:anywhere}
+}
+/* Téléphone en paysage : peu de hauteur, rien ne colle */
+@media(max-height:500px){.navbar,.dash{position:static}}
+/* Liens de plateformes : cible d'au moins 24 px (WCAG 2.2, critère 2.5.8) */
+a.plat{min-height:24px}

@@ -2,16 +2,16 @@
 
 Liste des fonctionnalités à faire et des améliorations.
 
-**Progression : 65 / 73 — 89 %**
+**Progression : 66 / 73 — 90 %**
 
-`█████████████████░░░`
+`██████████████████░░`
 
 ## Estimation du temps de travail
 
 _Estimations approximatives, en heures de travail équivalent développeur (pas le temps réel de nos échanges). À réévaluer à chaque mise à jour de la feuille de route._
 
-- **Réalisé** (65 tâches) : **~55,5 h** — l'essentiel : les vingt-huit frises chronologiques (Marvel, Star Wars, Le Seigneur des Anneaux, MonsterVerse, Jurassic Park, James Bond, Wizarding World, DC, Conjuring, Fast & Furious, Mission: Impossible, Alien / Predator, Scream, Rocky / Creed, Pirates des Caraïbes, Terminator, La Planète des Singes, Transformers, Dune, Indiana Jones, Hunger Games, Twilight, Saw, Matrix, Star Trek, American Pie, Astérix et Obélix et Taxi, films + séries), leur hub unique thémé, la refonte de l'interface (navbar horizontale), le logo + favicon du site, une police par univers dans la navbar, les notes des films et les liens « où regarder », l'export / import de l'avancement, la sauvegarde d'avancement, les logos, les polices, le dépôt git et sa mise en ligne sur GitHub.
-- **Restant** (8 tâches) : **~7,5 h** (hors la tâche récurrente « ajouter un nouvel univers », au temps variable).
+- **Réalisé** (66 tâches) : **~56,5 h** — l'essentiel : les vingt-huit frises chronologiques (Marvel, Star Wars, Le Seigneur des Anneaux, MonsterVerse, Jurassic Park, James Bond, Wizarding World, DC, Conjuring, Fast & Furious, Mission: Impossible, Alien / Predator, Scream, Rocky / Creed, Pirates des Caraïbes, Terminator, La Planète des Singes, Transformers, Dune, Indiana Jones, Hunger Games, Twilight, Saw, Matrix, Star Trek, American Pie, Astérix et Obélix et Taxi, films + séries), leur hub unique thémé, la refonte de l'interface (navbar horizontale), le logo + favicon du site, une police par univers dans la navbar, les notes des films et les liens « où regarder », l'export / import de l'avancement, la sauvegarde d'avancement, les logos, les polices, le dépôt git et sa mise en ligne sur GitHub.
+- **Restant** (7 tâches) : **~6,5 h** (hors la tâche récurrente « ajouter un nouvel univers », au temps variable).
 - **Total projet** : **~57 h**.
 
 Détail des tâches restantes :
@@ -24,7 +24,6 @@ Détail des tâches restantes :
 | App installable (PWA, hors ligne) | ~1,5 h |
 | Intégrer logos + polices en local | ~1 h |
 | Vérifier le rendu des vrais logos | ~0,5 h |
-| Vérifier l'affichage sur mobile | ~1 h |
 | Ajouter un nouvel univers (récurrent) | variable |
 
 ## Bugs à corriger
@@ -38,7 +37,6 @@ _Aucun bug en attente. 🎉_
 ## Qualité du projet
 
 - [ ] **Intégrer les logos et les polices en local** — pour un rendu 100 % fidèle et hors ligne, embarquer les vrais logos (data URI dans le HTML) et les polices (fichiers `.woff2` en local) au lieu de dépendre d'internet. Nécessite de récupérer les fichiers officiels.
-- [ ] **Vérifier l'affichage sur mobile / petits écrans** — tester la frise, la navbar à catégories, la barre de filtres et les cartes sur un écran étroit ; ajuster le responsive si besoin (retours à la ligne des badges, taille des logos, barre collante).
 - [ ] **En faire une app installable (PWA)** — ajouter un manifeste et un service worker pour pouvoir « installer » le tracker sur le téléphone/bureau (icône sur l'écran d'accueil, ouverture plein écran) et le faire fonctionner hors ligne.
 
 ## Nouvelles fonctionnalités
@@ -120,3 +118,4 @@ _(rien en attente)_
 - [x] **Navbar à catégories + footer** — la navbar est passée en deux niveaux : une rangée de **catégories** (Super-héros, Science-fiction, Fantastique & Aventure, Action, Horreur, Comédie, ou Tous) qui filtre la liste des univers en dessous — bien plus lisible avec 28 univers. Ajout d'un **footer** avec la marque, le copyright (année automatique) et une mention indiquant que films, logos et marques appartiennent à leurs ayants droit.
 - [x] **Barre de recherche globale** — un champ 🔍 dans la navbar cherche un titre dans **tous les univers** à la fois (insensible aux accents et à la casse), affiche les résultats avec leur univers et leur époque, et au clic bascule sur le bon univers puis fait défiler jusqu'au titre en le mettant brièvement en surbrillance. Navigation aussi au clavier (flèches + Entrée).
 - [x] **Page d'accueil / vue d'ensemble** — un écran « Ma collection » affiché à l'ouverture : l'**avancement global** (titres vus / total, %, nombre d'univers), les **prochaines sorties** triées par date avec un compte à rebours J-XX, et une **grille de cartes** (une par univers) montrant sa progression. Clic sur une carte = ouvrir l'univers ; clic sur la marque « Univers Tracker » = revenir à l'accueil. Le dernier écran consulté est mémorisé.
+- [x] **Vérification de l'affichage sur mobile** — testé de 320 à 1440 px, en paysage et avec un zoom à 200 % : plus aucun débordement ni chevauchement. Sur téléphone, la marque et la recherche partagent une ligne, le tableau de bord ne colle plus en haut (il masquait les deux tiers de l'écran) et chaque carte passe sur deux lignes (titre en haut, plateformes et actions en dessous). En paysage, rien ne colle. Les liens de plateformes font au moins 24 px de haut (WCAG 2.2).
