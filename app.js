@@ -177,7 +177,7 @@ function renderHome(){
   const relHTML = up.length
     ? up.map(x=>{ const film=(x.label||'').replace(/^Sortie\s+/i,'')||x.u.name;
         return '<button class="rel-card" data-uid="'+x.u.id+'"><span class="rel-dot" style="background:'+x.u.color+'"></span>'
-        +'<span class="rel-info"><span class="rel-name"><span class="rel-uni" style="color:'+x.u.color+'">'+srEsc(x.u.name)+'</span> — '+srEsc(film)+'</span><span class="rel-date">'+fmt(x.d)+'</span></span>'
+        +'<span class="rel-info"><span class="rel-name"><span class="rel-uni" style="color:color-mix(in srgb,'+x.u.color+' 70%,#fff)">'+srEsc(x.u.name)+'</span> — '+srEsc(film)+'</span><span class="rel-date">'+fmt(x.d)+'</span></span>'
         +'<span class="rel-days">'+(x.days===0?"aujourd'hui":('J-'+x.days))+'</span></button>'; }).join('')
     : '<div class="home-empty">Aucune sortie datée à venir pour le moment.</div>';
   const cards = UNIVERSES.map(u=>{ const pr=universeProgress(u); const pct=pr.total?Math.round(pr.done/pr.total*100):0;

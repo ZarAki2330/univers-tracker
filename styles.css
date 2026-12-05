@@ -478,7 +478,7 @@ a.plat{cursor:pointer}
 a.plat:hover{filter:brightness(1.12);transform:translateY(-1px)}
 a.plat:focus-visible{outline:3px solid var(--accent-line);outline-offset:2px}
 .plat-disney{background:#0b1b5e;color:#fff;border-color:#1b2e86}
-.plat-netflix{background:#0a0a0a;color:#e50914;border-color:#3a1215}
+.plat-netflix{background:#0a0a0a;color:#ff4a52;border-color:#3a1215}
 .plat-prime{background:#0f2a4a;color:#37c2f0;border-color:#1a4a78}
 .plat-canal{background:#0a0a0a;color:#fff;border-color:#333}
 .plat-max{background:#0018a8;color:#fff;border-color:#1a3ad0}
