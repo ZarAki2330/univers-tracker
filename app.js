@@ -12,6 +12,9 @@ const SEP="::";
 let activeId = localStorage_get('tracker_active') || UNIVERSES[0].id;
 if(!UNIVERSES.some(u=>u.id===activeId)) activeId = UNIVERSES[0].id;
 let activeFilter = "all";
+let filterDecade = "all";   // décennie (année à 4 chiffres) ou "all"
+let filterRating = 0;       // note minimale (0 = toutes)
+let filterStatus = "all";   // "all" | "seen" | "unseen"
 let view = localStorage_get('tracker_view') || 'home';
 
 /* localStorage helpers (safe) */
@@ -120,7 +123,7 @@ function gotoHit(h){
   setTimeout(()=>{
     const el=document.querySelector('#app .item[data-id="'+h.gi+SEP+h.ii+'"]');
     if(el){
-      if(el.style.display==='none'){ setFilter('all'); }
+      if(el.style.display==='none'){ resetAllFilters(); }
       el.scrollIntoView({behavior:smoothBehavior(),block:'center'});
       el.classList.add('flash'); setTimeout(()=>el.classList.remove('flash'),1700);
     }
@@ -246,20 +249,39 @@ const REL_ORDER=['mcu1','mcu2','mcu3','mcu4','mcu5','mcu6','Netflix — Defender
 let TODAY_STR='9999-12-31'; try{ TODAY_STR=new Date().toISOString().slice(0,10); }catch(e){}
 /* Plateformes d'un titre : exception explicite (WATCH) sinon défaut par univers.
    Rien tant que le titre n'est pas sorti. */
-function platformsFor(it, group){
+function platformsFor(it, group, U){
+  // Pas de plateforme pour les titres pas encore sortis / en développement.
   const rel=relDate(it);
-  if(!rel || rel>TODAY_STR) return [];
+  if(rel && rel>TODAY_STR) return [];
+  if(/venir|développement|prochainement|bientôt|à confirmer/i.test(String(it.era||''))) return [];
+  // Exception explicite par titre
   const ov=(typeof WATCH!=='undefined') ? (WATCH[it.t+'|'+it.era]||WATCH[it.t]) : null;
   if(ov) return ov;
-  if(group==='Sony' || group==='Spider-Man (hors MCU)') return ['netflix'];
-  if(group==='MCU' || group==='X-Men (Fox)' || group==='Netflix — Defenders') return ['disney'];
+  // Marvel : plateforme déduite du sous-univers (nécessite une date de sortie connue)
+  if(group==='Sony' || group==='Spider-Man (hors MCU)') return rel ? ['netflix'] : [];
+  if(group==='MCU' || group==='X-Men (Fox)' || group==='Netflix — Defenders') return rel ? ['disney'] : [];
   return [];
 }
-function platsHTML(it, group){
-  const list=platformsFor(it, group);
+/* URL de recherche du titre sur chaque plateforme (un clic → le film sur la plateforme) */
+const PLAT_SEARCH = {
+  disney:'https://www.disneyplus.com/fr-fr/search?q=',
+  netflix:'https://www.netflix.com/search?q=',
+  prime:'https://www.primevideo.com/search/?phrase=',
+  canal:'https://www.canalplus.com/recherche/',
+  max:'https://play.max.com/search?q=',
+  paramount:'https://www.paramountplus.com/search/?q=',
+  apple:'https://tv.apple.com/search?term=',
+};
+function platformURL(key,title){ const base=PLAT_SEARCH[key]; return base ? base+encodeURIComponent(title) : null; }
+function platsHTML(it, group, U){
+  const list=platformsFor(it, group, U);
   if(!list.length) return '';
   const meta=(typeof PLAT_META!=='undefined')?PLAT_META:{};
-  const chips=list.map(k=>{ const m=meta[k]||{label:k}; return '<span class="plat plat-'+k+'" title="Disponible sur '+m.label+'">'+m.label+'</span>'; }).join('');
+  const chips=list.map(k=>{
+    const m=meta[k]||{label:k}; const url=platformURL(k,it.t);
+    if(url) return '<a class="plat plat-'+k+'" href="'+url+'" target="_blank" rel="noopener" title="Regarder « '+srEsc(it.t)+' » sur '+m.label+'" aria-label="Regarder « '+srEsc(it.t)+' » sur '+m.label+' (ouvre '+m.label+' dans un nouvel onglet)">'+m.label+'</a>';
+    return '<span class="plat plat-'+k+'" title="Disponible sur '+m.label+'">'+m.label+'</span>';
+  }).join('');
   return '<div class="plats" aria-label="Plateformes de streaming">'+chips+'</div>';
 }
 
@@ -370,15 +392,17 @@ function render(){
       const el=document.createElement('div');
       el.className='item'+(done?' done':'');
       el.dataset.id=id; el.dataset.key=it.key?'1':'0'; el.dataset.type=type;
+      el.dataset.year=(String(eraText).match(/\d{4}/)||[''])[0];
+      el.dataset.rating=rv?String(rv):'';
       el.innerHTML=`
         <div class="card" role="checkbox" tabindex="0" aria-checked="${done?'true':'false'}" aria-label="${srEsc(ariaLbl)}">
           <div class="era" aria-hidden="true">${eraText}</div>
           ${posterHTML(it)}
           <div class="info">
             <div class="titlerow"><span class="tt">${it.t}</span>${badgeHTML}<span class="rating" aria-hidden="true" style="display:none"></span></div>
-            ${platsHTML(it, grp)}
           </div>
         </div>
+        ${platsHTML(it, grp, U)}
         <a class="watch" href="https://www.justwatch.com/fr/recherche?q=${encodeURIComponent(it.t)}" target="_blank" rel="noopener" title="Où regarder ce titre ?" aria-label="Où regarder « ${srEsc(it.t)} » (ouvre un nouvel onglet)">▶</a>
         <div class="check" aria-hidden="true">✔</div>`;
       const card=el.querySelector('.card');
@@ -389,6 +413,7 @@ function render(){
         const st=loadStore(U.id);
         if(now) st[id]=1; else delete st[id];
         saveStore(U.id,st); updateStats(); sagaRefreshers.forEach(f=>f());
+        if(filterStatus!=='all') applyFilter();
       }
       card.addEventListener('click',toggleItem);
       card.addEventListener('keydown',e=>{ if(e.key===' '||e.key==='Enter'){ e.preventDefault(); toggleItem(); } });
@@ -413,15 +438,17 @@ function render(){
         else { i.classList.add('done'); st[id]=1; if(c)c.setAttribute('aria-checked','true'); }
       });
       saveStore(U.id,st); updateStats(); sagaRefreshers.forEach(f=>f());
+      if(filterStatus!=='all') applyFilter();
     });
     sagaRefreshers.push(refreshSagaBtn);
     refreshSagaBtn();
   });
 
   items=[...app.querySelectorAll('.item')];
+  activeFilter='all'; filterDecade='all'; filterRating=0; filterStatus='all';
   buildControls(U,typesPresent);
   updateStats();
-  applyFilter("all");
+  applyFilter();
   tickCountdown();
   syncDashTop();
 }
@@ -435,32 +462,52 @@ function syncDashTop(){
 window.addEventListener('resize',syncDashTop);
 if(document.fonts&&document.fonts.ready){ document.fonts.ready.then(syncDashTop); }
 
+/* Icônes monochromes (sobres) pour les actions */
+const ICON_RESUME='<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M5 5l10 7-10 7V5z"/><rect x="16.6" y="5" width="2.4" height="14" rx="1"/></svg>';
+const ICON_RESET='<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10a8 8 0 1 1 1.4 5.4"/><path d="M4 4.5V10h5.5"/></svg>';
+
+/* Un menu déroulant de filtre (compact, avec libellé pour lecteurs d'écran) */
+function filterSelect(id, ariaLabel, options, value, onchange){
+  const sel=document.createElement('select'); sel.id=id; sel.className='ctrl-select';
+  sel.setAttribute('aria-label', ariaLabel);
+  sel.innerHTML=options.map(([v,t])=>'<option value="'+v+'">'+t+'</option>').join('');
+  sel.value=value;
+  sel.addEventListener('change',()=>onchange(sel.value));
+  return sel;
+}
+
+/* Barre de filtres unifiée : Type · Décennie · Note · Statut (menus) + actions (icônes). */
 function buildControls(U,typesPresent){
   controls.innerHTML="";
-  const mk=(label,f,extra="")=>{
-    const b=document.createElement('button');
-    b.className='ctrl'+(f===activeFilter?' active':'')+(extra?' '+extra:'');
-    b.type='button'; b.textContent=label; b.dataset.f=f;
-    b.setAttribute('aria-pressed', f===activeFilter?'true':'false');
-    if(f!=="__reset") b.addEventListener('click',()=>{ setFilter(f); });
-    return b;
-  };
-  controls.appendChild(mk("Tout","all"));
-  TYPE_ORDER.forEach(t=>{ if(typesPresent.has(t)) controls.appendChild(mk(TYPE_LABELS[t],t)); });
-  controls.appendChild(mk("À voir","todo"));
+  controls.setAttribute('role','group');
+  controls.setAttribute('aria-label','Filtres');
+
+  const typeOpts=[['all','Tous les types']].concat(TYPE_ORDER.filter(t=>typesPresent.has(t)).map(t=>[t,TYPE_LABELS[t]]));
+  controls.appendChild(filterSelect('filterType','Filtrer par type', typeOpts, activeFilter, v=>{ activeFilter=v; applyFilter(); }));
+
+  const years=[...new Set(items.map(i=>parseInt(i.dataset.year||'0',10)).filter(y=>y>0))];
+  const decades=[...new Set(years.map(y=>Math.floor(y/10)*10))].sort((a,b)=>a-b);
+  if(decades.length>1){
+    controls.appendChild(filterSelect('advDecade','Filtrer par décennie', [['all','Toutes décennies']].concat(decades.map(d=>[String(d),d+'s'])), filterDecade, v=>{ filterDecade=v; applyFilter(); }));
+  }
+  if(items.some(i=>i.dataset.rating)){
+    controls.appendChild(filterSelect('advRating','Filtrer par note minimale', [['0','Toutes notes']].concat([9,8,7,6].map(n=>[String(n),'★ '+n+'+'])), String(filterRating), v=>{ filterRating=parseFloat(v)||0; applyFilter(); }));
+  }
+  controls.appendChild(filterSelect('advStatus','Filtrer par statut', [['all','Vus + non vus'],['unseen','Non vus'],['seen','Vus']], filterStatus, v=>{ filterStatus=v; applyFilter(); }));
 
   const resume=document.createElement('button');
-  resume.type='button';
-  resume.className='ctrl resume';
-  resume.innerHTML='▶ Reprendre';
-  resume.title='Aller au prochain titre non vu de cet univers';
+  resume.type='button'; resume.className='ctrl-icon resume';
+  resume.innerHTML=ICON_RESUME;
+  resume.title='Reprendre — aller au prochain titre non vu';
   resume.setAttribute('aria-label','Reprendre : aller au prochain titre non vu de cet univers');
   resume.addEventListener('click',resumeNext);
   controls.appendChild(resume);
 
   const reset=document.createElement('button');
-  reset.type='button';
-  reset.className='ctrl reset'; reset.textContent='↺ Réinitialiser';
+  reset.type='button'; reset.className='ctrl-icon reset';
+  reset.innerHTML=ICON_RESET;
+  reset.title='Réinitialiser mon avancement pour cet univers';
+  reset.setAttribute('aria-label','Réinitialiser l\'avancement pour '+U.name);
   reset.addEventListener('click',()=>{
     if(confirm('Effacer ton avancement pour '+U.name+' ?')){
       saveStore(U.id,{});
@@ -470,14 +517,6 @@ function buildControls(U,typesPresent){
     }
   });
   controls.appendChild(reset);
-  controls.setAttribute('role','group');
-  controls.setAttribute('aria-label','Filtrer les titres');
-}
-
-function setFilter(f){
-  activeFilter=f;
-  document.querySelectorAll('#controls .ctrl[data-f]').forEach(b=>{ const on=b.dataset.f===f; b.classList.toggle('active',on); b.setAttribute('aria-pressed',on?'true':'false'); });
-  applyFilter(f);
 }
 
 /* ============ BOUTON « REPRENDRE » (prochain à voir) ============ */
@@ -490,15 +529,15 @@ function announce(msg){
    (au besoin en retirant le filtre), on le fait défiler, on le met en
    surbrillance et on y place le focus clavier. */
 function resumeNext(){
-  const rb=document.querySelector('#controls .ctrl.resume');
+  const rb=document.querySelector('#controls .resume');
   if(!items.length) return;
   const next=items.find(i=>!i.classList.contains('done'));
   if(!next){
     announce('Bravo, tous les titres de cet univers sont déjà vus.');
-    if(rb){ const o=rb.innerHTML; rb.innerHTML='✔ Tout est vu'; setTimeout(()=>{ rb.innerHTML=o; },1800); }
+    if(rb){ rb.classList.add('done-flash'); setTimeout(()=>rb.classList.remove('done-flash'),1300); }
     return;
   }
-  if(next.style.display==='none'){ setFilter('all'); }
+  if(next.style.display==='none'){ resetAllFilters(); }
   next.scrollIntoView({behavior:smoothBehavior(),block:'center'});
   next.classList.remove('flash'); void next.offsetWidth; next.classList.add('flash');
   setTimeout(()=>next.classList.remove('flash'),1700);
@@ -508,12 +547,14 @@ function resumeNext(){
   announce('Prochain à voir : '+((t&&t.textContent)||'')+((e&&e.textContent)?' ('+e.textContent+')':''));
 }
 
-function applyFilter(f){
+/* Applique la combinaison de filtres : type × décennie × note × statut (logique ET). */
+function applyFilter(){
   items.forEach(i=>{
     let show=true;
-    if(f==='key') show=i.dataset.key==='1';
-    else if(f==='todo') show=!i.classList.contains('done');
-    else if(TYPE_ORDER.includes(f)) show=i.dataset.type===f;
+    if(TYPE_ORDER.includes(activeFilter)) show = i.dataset.type===activeFilter;
+    if(show && filterStatus!=='all'){ const d=i.classList.contains('done'); show = (filterStatus==='seen')?d:!d; }
+    if(show && filterDecade!=='all'){ const y=parseInt(i.dataset.year||'0',10); show = !!y && (Math.floor(y/10)*10===parseInt(filterDecade,10)); }
+    if(show && filterRating>0){ const r=parseFloat(i.dataset.rating||'0'); show = r>=filterRating; }
     i.style.display=show?'':'none';
   });
   document.querySelectorAll('.timeline').forEach(tl=>{
@@ -521,6 +562,47 @@ function applyFilter(f){
     tl.style.display=vis?'':'none';
     tl.previousElementSibling.style.display=vis?'':'none';
   });
+}
+/* Réinitialise tous les filtres et remet leurs contrôles à zéro. */
+function resetAllFilters(){
+  activeFilter='all'; filterDecade='all'; filterRating=0; filterStatus='all';
+  const setV=(id,v)=>{ const e=document.getElementById(id); if(e) e.value=v; };
+  setV('filterType','all'); setV('advDecade','all'); setV('advRating','0'); setV('advStatus','all');
+  applyFilter();
+}
+function decadeLabel(d){ return d+'s'; }
+/* Construit la barre de filtres avancés (décennie / note / statut). */
+function buildAdvFilters(){
+  const box=document.getElementById('advfilters'); if(!box) return;
+  box.innerHTML=''; box.setAttribute('role','group'); box.setAttribute('aria-label','Filtres avancés');
+  const label=document.createElement('span'); label.className='advf-label'; label.textContent='Affiner'; box.appendChild(label);
+  const years=[...new Set(items.map(i=>parseInt(i.dataset.year||'0',10)).filter(y=>y>0))];
+  const decades=[...new Set(years.map(y=>Math.floor(y/10)*10))].sort((a,b)=>a-b);
+  if(decades.length>1){
+    const w=document.createElement('label'); w.className='advf-field'; w.innerHTML='<span>Décennie</span>';
+    const sel=document.createElement('select'); sel.id='advDecade'; sel.className='advf-select'; sel.setAttribute('aria-label','Filtrer par décennie');
+    sel.innerHTML='<option value="all">Toutes</option>'+decades.map(d=>'<option value="'+d+'">'+decadeLabel(d)+'</option>').join('');
+    sel.value=filterDecade;
+    sel.addEventListener('change',()=>{ filterDecade=sel.value; applyFilter(); });
+    w.appendChild(sel); box.appendChild(w);
+  }
+  if(items.some(i=>i.dataset.rating)){
+    const w=document.createElement('label'); w.className='advf-field'; w.innerHTML='<span>Note</span>';
+    const sel=document.createElement('select'); sel.id='advRating'; sel.className='advf-select'; sel.setAttribute('aria-label','Filtrer par note minimale');
+    sel.innerHTML='<option value="0">Toutes</option>'+[6,7,8,9].map(n=>'<option value="'+n+'">★ '+n+'+</option>').join('');
+    sel.value=String(filterRating);
+    sel.addEventListener('change',()=>{ filterRating=parseFloat(sel.value)||0; applyFilter(); });
+    w.appendChild(sel); box.appendChild(w);
+  }
+  const w=document.createElement('div'); w.className='advf-field'; w.innerHTML='<span>Statut</span>';
+  const seg=document.createElement('div'); seg.className='seg advf-seg'; seg.setAttribute('role','group'); seg.setAttribute('aria-label','Filtrer par statut vu / non vu');
+  [['all','Tous'],['unseen','Non vus'],['seen','Vus']].forEach(([st,txt])=>{
+    const b=document.createElement('button'); b.type='button'; b.className='segbtn stbtn'+(filterStatus===st?' active':''); b.dataset.st=st; b.textContent=txt;
+    b.setAttribute('aria-pressed',filterStatus===st?'true':'false');
+    b.addEventListener('click',()=>{ filterStatus=st; document.querySelectorAll('#advfilters .stbtn').forEach(x=>{ const on=x.dataset.st===st; x.classList.toggle('active',on); x.setAttribute('aria-pressed',on?'true':'false'); }); applyFilter(); });
+    seg.appendChild(b);
+  });
+  w.appendChild(seg); box.appendChild(w);
 }
 
 function updateStats(){

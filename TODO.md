@@ -2,7 +2,7 @@
 
 Liste des fonctionnalités à faire et des améliorations.
 
-**Progression : 64 / 73 — 88 %**
+**Progression : 65 / 73 — 89 %**
 
 `█████████████████░░░`
 
@@ -10,8 +10,8 @@ Liste des fonctionnalités à faire et des améliorations.
 
 _Estimations approximatives, en heures de travail équivalent développeur (pas le temps réel de nos échanges). À réévaluer à chaque mise à jour de la feuille de route._
 
-- **Réalisé** (64 tâches) : **~54 h** — l'essentiel : les vingt-huit frises chronologiques (Marvel, Star Wars, Le Seigneur des Anneaux, MonsterVerse, Jurassic Park, James Bond, Wizarding World, DC, Conjuring, Fast & Furious, Mission: Impossible, Alien / Predator, Scream, Rocky / Creed, Pirates des Caraïbes, Terminator, La Planète des Singes, Transformers, Dune, Indiana Jones, Hunger Games, Twilight, Saw, Matrix, Star Trek, American Pie, Astérix et Obélix et Taxi, films + séries), leur hub unique thémé, la refonte de l'interface (navbar horizontale), le logo + favicon du site, une police par univers dans la navbar, les notes des films et les liens « où regarder », l'export / import de l'avancement, la sauvegarde d'avancement, les logos, les polices, le dépôt git et sa mise en ligne sur GitHub.
-- **Restant** (9 tâches) : **~9 h** (hors la tâche récurrente « ajouter un nouvel univers », au temps variable).
+- **Réalisé** (65 tâches) : **~55,5 h** — l'essentiel : les vingt-huit frises chronologiques (Marvel, Star Wars, Le Seigneur des Anneaux, MonsterVerse, Jurassic Park, James Bond, Wizarding World, DC, Conjuring, Fast & Furious, Mission: Impossible, Alien / Predator, Scream, Rocky / Creed, Pirates des Caraïbes, Terminator, La Planète des Singes, Transformers, Dune, Indiana Jones, Hunger Games, Twilight, Saw, Matrix, Star Trek, American Pie, Astérix et Obélix et Taxi, films + séries), leur hub unique thémé, la refonte de l'interface (navbar horizontale), le logo + favicon du site, une police par univers dans la navbar, les notes des films et les liens « où regarder », l'export / import de l'avancement, la sauvegarde d'avancement, les logos, les polices, le dépôt git et sa mise en ligne sur GitHub.
+- **Restant** (8 tâches) : **~7,5 h** (hors la tâche récurrente « ajouter un nouvel univers », au temps variable).
 - **Total projet** : **~57 h**.
 
 Détail des tâches restantes :
@@ -21,7 +21,6 @@ Détail des tâches restantes :
 | Notes & commentaires personnels | ~1,5 h |
 | Liste « à voir » / favoris | ~1,5 h |
 | Bouton « Surprends-moi » (au hasard) | ~0,5 h |
-| Filtres avancés (décennie, notés, non vus) | ~1,5 h |
 | App installable (PWA, hors ligne) | ~1,5 h |
 | Intégrer logos + polices en local | ~1 h |
 | Vérifier le rendu des vrais logos | ~0,5 h |
@@ -47,7 +46,6 @@ _Aucun bug en attente. 🎉_
 - [ ] **Notes & commentaires personnels** — pouvoir ajouter sa propre note (⭐ perso) et une remarque sur chaque titre, en plus de la note indicative.
 - [ ] **Liste « à voir » / favoris** — une watchlist distincte de « vu », pour marquer les titres à regarder en priorité.
 - [ ] **Bouton « Surprends-moi »** — pioche un film non vu au hasard quand on ne sait pas quoi regarder.
-- [ ] **Filtres avancés** — filtrer par décennie, par note (ex. « uniquement 8+ »), ou « pas encore vus », en plus des filtres actuels.
 - [ ] **Vignettes / affiches des films** — afficher une petite affiche sur chaque carte (gros bond visuel ; nécessite une source d'images fiable).
 - [ ] **Ajouter un nouvel univers** _(tâche récurrente)_ — enrichir régulièrement le tracker avec de nouvelles sagas (Alien, Mission: Impossible, La Planète des singes, Le Trône de Fer…). Une entrée dans le tableau `UNIVERSES` (nom, couleur, URL du logo, sagas/films, date du prochain film) suffit : l'onglet, le thème et le compte à rebours apparaissent automatiquement. _Déjà ajoutés : Marvel, Star Wars, Le Seigneur des Anneaux, MonsterVerse, Jurassic Park, James Bond, Wizarding World, DC, Conjuring, Fast & Furious, Mission: Impossible, Alien / Predator, Scream, Rocky / Creed, Pirates des Caraïbes, Terminator, La Planète des Singes, Transformers, Dune, Indiana Jones, Hunger Games, Twilight, Saw, Matrix, Star Trek, American Pie, Astérix et Obélix, Taxi._
 
@@ -57,6 +55,7 @@ _(rien en attente)_
 
 ## Terminé
 
+- [x] **Filtres avancés (décennie, note, statut)** — une barre « Affiner » ajoute trois filtres qui se **combinent** entre eux et avec les filtres de type : par **décennie** (déduite automatiquement des années présentes dans l'univers), par **note minimale** (★ 6+ / 7+ / 8+ / 9+) et par **statut** (Tous / Non vus / Vus, qui remplace l'ancien « À voir »). Accessible (menus déroulants et boutons étiquetés).
 - [x] **Accessibilité (objectif du projet)** — vérifiée avec un audit automatisé (axe-core) : **0 violation WCAG A/AA sur les 28 univers**. Navigation et **coche au clavier** des titres (cases `role="checkbox"`, Entrée/Espace, focus visible), balayage **ARIA** complet (cases, onglets/catégories/filtres en `aria-pressed`, barre de progression `role="progressbar"`, libellés de titres, régions live), **lien d'évitement** « aller au contenu », **contrastes** recalculés sur les 28 thèmes (accent-texte, boutons, pastilles de date — tous ≥ 4,5), et respect de **`prefers-reduced-motion`** (animations et défilements réduits). Le lien ▶ « où regarder » a été sorti de la case à cocher pour éviter l'imbrication de contrôles.
 - [x] **Vignettes / affiches des films (tous les univers)** — chaque carte affiche une petite affiche à gauche de la date. Les affiches réelles sont servies par le CDN public **metahub** (par identifiant IMDb, sans clé API), avec une **tuile de secours** automatique (dégradé aux couleurs de l'univers + titre) si l'image manque, est indisponible ou hors ligne. Table `POSTERS` dédiée. Couverture : **Marvel (84) + les 27 autres univers (287 titres, identifiants IMDb vérifiés par recherche)** ; seuls les films à venir (sans page IMDb) gardent la tuile de secours. Doublons (Dune, Scream, La Planète des singes) gérés par clé « titre|année ».
 - [x] **Pastilles de plateformes de streaming (SVOD)** — chaque titre déjà sorti affiche une petite pastille de la plateforme d'abonnement où le voir (Disney+, Netflix…), hors location / VOD. Indicatif pour la France ; la plateforme est déduite de l'univers (Disney+ pour le contenu Disney/MCU/Fox/séries Netflix rapatriées, Netflix pour Sony et Spider-Man hors-MCU), avec possibilité d'exceptions par titre (table `WATCH`). Le bouton ▶ (JustWatch) reste la source exacte. Pas de pastille sur les titres pas encore sortis.
