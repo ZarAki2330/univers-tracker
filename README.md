@@ -1,4 +1,6 @@
-<h1 align="center">Univers Tracker</h1>
+<p align="center">
+  <img src="univers-tracker-logo.svg" alt="Univers Tracker" width="420">
+</p>
 
 <p align="center">
   <b>Suis ton visionnage des grandes sagas — dans l'ordre de l'histoire ou de sortie.</b><br>
@@ -8,12 +10,21 @@
 </p>
 
 <p align="center">
-  <img alt="HTML5" src="https://img.shields.io/badge/HTML5-E34F26?logo=html5&logoColor=white">
-  <img alt="CSS3" src="https://img.shields.io/badge/CSS3-1572B6?logo=css3&logoColor=white">
-  <img alt="JavaScript" src="https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=black">
-  <img alt="Sans dépendance" src="https://img.shields.io/badge/d%C3%A9pendances-0-brightgreen">
-  <img alt="Accessibilité" src="https://img.shields.io/badge/WCAG_2.1_A%2FAA-0_violation-brightgreen">
+  <img alt="HTML, CSS et JavaScript" src="https://img.shields.io/badge/HTML%20%C2%B7%20CSS%20%C2%B7%20JS-vanilla-7C5CFF?style=flat-square&labelColor=0B0D13&logo=javascript&logoColor=white">
+  <img alt="Sans dépendance" src="https://img.shields.io/badge/d%C3%A9pendances-0-4BD5FF?style=flat-square&labelColor=0B0D13">
+  <img alt="28 univers" src="https://img.shields.io/badge/univers-28-F0B429?style=flat-square&labelColor=0B0D13">
+  <img alt="Accessibilité" src="https://img.shields.io/badge/WCAG%202.1%20A%2FAA-0%20violation-4BD5FF?style=flat-square&labelColor=0B0D13">
 </p>
+
+<p align="center">
+  <a href="#fonctionnalités"><b>Fonctionnalités</b></a> ·
+  <a href="#utilisation"><b>Utilisation</b></a> ·
+  <a href="#ajouter-un-univers"><b>Ajouter un univers</b></a> ·
+  <a href="TODO.md"><b>Feuille de route</b></a>
+</p>
+
+> [!TIP]
+> Aucune installation : on télécharge le dossier et on ouvre `univers-tracker.html` dans son navigateur.
 
 ## Fonctionnalités
 
